@@ -1,30 +1,30 @@
 export type User = {
-  id: string;
-  name: string;
-};
+  id: string
+  name: string
+}
 
-type MakeChangeFunc = (user: User) => User;
+type MakeChangeFunc = (user: User) => User
 
 const modifyUser = (users: User[], id: string, makeChange: MakeChangeFunc) => {
   return users.map((u) => {
     if (u.id === id) {
-      return makeChange(u);
+      return makeChange(u)
     }
-    return u;
-  });
-};
+    return u
+  })
+}
 
 const users: User[] = [
   { id: "1", name: "John" },
   { id: "2", name: "Jane" },
-];
+]
 
 modifyUser(users, "1", (user) => {
-  return { ...user, name: "Waqas" };
-});
+  return { ...user, name: "Waqas" }
+})
 
 const results = modifyUser(users, "1", (user) => {
-  return { ...user, name: (123).toString() };
-});
+  return { ...user, name: (123).toString() }
+})
 
-console.log(results);
+// console.log(results);
