@@ -1,17 +1,17 @@
-import { Expect, Equal } from "@total-typescript/helpers";
-import { expect, it } from "vitest";
+import { Expect, Equal } from "@total-typescript/helpers"
+import { expect, it } from "vitest"
 
 // CODE
 interface User {
-  first: string;
-  last?: string;
+  first: string
+  last?: string
 }
 const concatName = (user: User) => {
   if (!user.last) {
-    return user.first;
+    return user.first
   }
-  return `${user.first} ${user.last}`;
-};
+  return `${user.first} ${user.last}`
+}
 
 // TESTS
 
@@ -19,19 +19,19 @@ it("should return the full name", () => {
   const result = concatName({
     first: "John",
     last: "Doe",
-  });
+  })
 
-  type test = Expect<Equal<typeof result, string>>;
+  type test = Expect<Equal<typeof result, string>>
 
-  expect(result).toEqual("John Doe");
-});
+  expect(result).toEqual("John Doe")
+})
 
 it("should only return the first name if last name not provided", () => {
   const result = concatName({
     first: "John",
-  });
+  })
 
-  type test = Expect<Equal<typeof result, string>>;
+  type test = Expect<Equal<typeof result, string>>
 
-  expect(result).toEqual("John");
-});
+  expect(result).toEqual("John")
+})

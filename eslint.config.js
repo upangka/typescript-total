@@ -1,7 +1,7 @@
-import js from "@eslint/js";
-import tseslint from "typescript-eslint";
-import prettier from "eslint-config-prettier";
-import { defineConfig } from "eslint/config";
+import js from "@eslint/js"
+import tseslint from "typescript-eslint"
+import prettier from "eslint-config-prettier"
+import { defineConfig } from "eslint/config"
 
 export default defineConfig([
   {
@@ -45,4 +45,4 @@ export default defineConfig([
     },
   },
   prettier, // ⚠️ 必须永远放最后
-]);
+])

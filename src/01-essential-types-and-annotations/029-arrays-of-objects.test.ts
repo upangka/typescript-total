@@ -1,17 +1,17 @@
 type Recipe = {
-  title: string;
-  instructions: string;
-  ingredients: Array<Ingredient>;
-};
+  title: string
+  instructions: string
+  ingredients: Array<Ingredient>
+}
 
 interface Ingredient {
-  name: string;
-  quantity: string;
+  name: string
+  quantity: string
 }
 
 const processRecipe = (recipe: Recipe) => {
   // Do something with the recipe in here
-};
+}
 
 processRecipe({
   title: "Chocolate Chip Cookies",
@@ -20,4 +20,4 @@ processRecipe({
     { name: "Sugar", quantity: "1 cup" },
   ],
   instructions: "...",
-});
+})

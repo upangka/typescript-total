@@ -1,9 +1,9 @@
-import { Expect, Equal } from "@total-typescript/helpers";
+import { Expect, Equal } from "@total-typescript/helpers"
 
 const goToLocation = (coordinates: [number, number, number?]) => {
-  const latitude = coordinates[0];
-  const longitude = coordinates[1];
-  const elevation = coordinates[2];
+  const latitude = coordinates[0]
+  const longitude = coordinates[1]
+  const elevation = coordinates[2]
 
   // Do something with latitude, longitude, and elevation in here
 
@@ -11,8 +11,8 @@ const goToLocation = (coordinates: [number, number, number?]) => {
     Expect<Equal<typeof latitude, number>>,
     Expect<Equal<typeof longitude, number>>,
     Expect<Equal<typeof elevation, number | undefined>>,
-  ];
-};
+  ]
+}
 
-goToLocation([10, 20]);
-goToLocation([10, 20, 30]);
+goToLocation([10, 20])
+goToLocation([10, 20, 30])

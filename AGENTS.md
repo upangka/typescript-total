@@ -14,12 +14,12 @@ Total TypeScript 配套练习仓库。核心目标是**通过类型层与运行�
 
 ## 环境速查
 
-| 项目       | 值                                         |
-| ---------- | ------------------------------------------ |
-| 包管理器   | pnpm                                       |
-| Node       | ≥ 20                                      |
+| 项目       | 值                                       |
+| ---------- | ---------------------------------------- |
+| 包管理器   | pnpm                                     |
+| Node       | ≥ 20                                     |
 | TypeScript | ^5.9（只做类型检查，`noEmit`）           |
-| 测试       | Vitest 5 + jsdom                           |
+| 测试       | Vitest 5 + jsdom                         |
 | Lint       | ESLint 10（flat config +`defineConfig`） |
 | 格式化     | Prettier 3（`semi: false`、单引号）      |
 | 分支       | `main`                                   |
@@ -46,15 +46,15 @@ pnpm build            # tsc -b 构建检查
 每道练习必须同时通过两层校验：
 
 ```ts
-import { Expect, Equal } from "@total-typescript/helpers";
-import { expect, it } from "vitest";
+import { Expect, Equal } from "@total-typescript/helpers"
+import { expect, it } from "vitest"
 
 it("should return the full name", () => {
-  const result = concatName("John", "Doe");
+  const result = concatName("John", "Doe")
 
-  type test = Expect<Equal<typeof result, string>>; // ← 类型层，tsc 判卷
-  expect(result).toEqual("John Doe");               // ← 运行层，Vitest 判卷
-});
+  type test = Expect<Equal<typeof result, string>> // ← 类型层，tsc 判卷
+  expect(result).toEqual("John Doe") // ← 运行层，Vitest 判卷
+})
 ```
 
 - 类型层断言**不会生成任何运行时代码**，只在 `pnpm typecheck` 时生效
@@ -107,8 +107,8 @@ Git 提示 `LF will be replaced by CRLF` 属于正常现象，不是错误。
 <type>(<scope>): <描述>
 ```
 
-| type         | 用途                                     |
-| ------------ | ---------------------------------------- |
+| type       | 用途                                     |
+| ---------- | ---------------------------------------- |
 | `feat`     | 新功能                                   |
 | `fix`      | 修 bug                                   |
 | `refactor` | 不改变行为的重构（改名、提取、改默认值） |
