@@ -2,14 +2,16 @@
 
 - [x] Understanding How TypeScript Works in Your IDE
 - [x] Introspecting Variables and Declarations in TypeScript
-- [ ] Hovering Over a Function Call
-- [ ] Adding Documentation for Hovers
-- [ ] Manually Triggering Autocomplete
-- [ ] TypeScript's Approach to Errors
-- [ ] Quick Renaming in VS Code
-- [ ] Navigating Code with "Go to Definition"
-- [ ] Fast Imports in VS Code
-- [ ] Organizing Imports in Large Files
-- [ ] Quick Fix Refactoring
-- [ ] Automatic Code Formatting with Prettier
-- [ ] Restarting the TypeScript Server in VS Code
+- [x] Hovering Over a Function Call
+- [x] Adding Documentation for Hovers
+- [x] Manually Triggering Autocomplete
+- [x] TypeScript's Approach to Errors
+- [x] Quick Renaming in VS Code
+- [x] Navigating Code with "Go to Definition"
+- [x] Fast Imports in VS Code
+- [x] Organizing Imports in Large Files
+- [x] Quick Fix Refactoring
+- [x] Automatic Code Formatting with Prettier
+- [x] Restarting the TypeScript Server in VS Code
+
+非常简单基本上就是vscode中的常规操作
