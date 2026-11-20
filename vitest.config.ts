@@ -1,5 +1,4 @@
 import { defineConfig } from "vitest/config";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
   test: {
@@ -10,5 +9,5 @@ export default defineConfig({
     passWithNoTests: true,
     environment: "jsdom",
   },
-  plugins: [tsconfigPaths()],
+  resolve: { tsconfigPaths: true },
 });
