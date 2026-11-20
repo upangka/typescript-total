@@ -1,24 +1,26 @@
 ## Essential Types And Notations
 
-- [ ] Understanding Function Errors
-- [ ] Annotating Empty Parameters
-- [ ] Basic Types in TypeScript
-- [ ] Optional Function Parameters
-- [ ] Default Parameters in JavaScript Functions
-- [ ] Typing Object Literals
-- [ ] Making Object Property Types Optional
-- [ ] A Single Source of Truth for Type Definitions
-- [ ] Add an Array to an Object
-- [ ] Arrays of Objects in TypeScript
-- [ ] Rest Parameters in TypeScript
-- [ ] Tuples for Precise Array Structures in TypeScript
-- [ ] Using Optional Tuple Members in TypeScript
-- [ ] The Controversial `any` Type
-- [ ] Function Types
-- [ ] Typing an Event Listener
-- [ ] Restricting `Set` Types
-- [ ] Type Checking Maps
-- [ ] Debugging JSON Parsing
-- [ ] Typing Fetch API Responses in Async Functions
+- [ ] [Note](./notes/01-Essential%20Types%20And%20Notations.md)
+
+* [x] Understanding Function Errors
+* [x] Annotating Empty Parameters
+* [x] Basic Types in TypeScript
+* [x] Optional Function Parameters
+* [x] Default Parameters in JavaScript Functions
+* [x] Typing Object Literals
+* [x] Making Object Property Types Optional
+* [x] A Single Source of Truth for Type Definitions
+* [x] Add an Array to an Object
+* [x] Arrays of Objects in TypeScript
+* [x] Rest Parameters in TypeScript
+* [x] Tuples for Precise Array Structures in TypeScript
+* [x] Using Optional Tuple Members in TypeScript
+* [x] The Controversial `any` Type
+* [x] Function Types
+* [x] Typing an Event Listener
+* [x] Restricting `Set` Types
+* [x] Type Checking Maps
+* [x] Debugging JSON Parsing
+* [x] Typing Fetch API Responses in Async Functions
 
 Integrated Development Environments Superpowers
