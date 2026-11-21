@@ -2,11 +2,17 @@
 
 ## 核心总结
 
+1. 扩展属性
+
+`&`Intersection Type 交叉类型 From [081-extend-object-using-intersections.test.ts](./081-extend-object-using-intersections.test.ts)
+
+`interface` [082-extend-object-using-interfaces.test.ts](./082-extend-object-using-interfaces.test.ts)
+
 ## 目录
 
-- [ ] Extending Objects in TypeScript
-- [ ] Extend an Object Using Interfaces in TypeScript
-- [ ] Extending Incompatible Properties
+- [x] Extending Objects in TypeScript
+- [x] Extend an Object Using Interfaces in TypeScript
+- [x] Extending Incompatible Properties
 - [ ] Comparing Intersection and Interface Extends in TypeScript
 - [ ] Allow Dynamic Keys in TypeScript Types
 - [ ] Allow Any String Key while Supporting Default Properties
