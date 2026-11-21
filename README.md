@@ -7,7 +7,4 @@
 
 # 补充
 
-**TS 有「类型层」和「值层」两套平行宇宙** ：
-
-- **值层** ：`const a = "a"` → 编译后保留，真的会跑
-- **类型层** ：`type A = "a"` → 只在编译期存在，用于检查，**编译后彻底消失**
+[ts playground](https://www.typescriptlang.org/play/)

@@ -1,4 +1,4 @@
-- [ ] Unions and Narrowing
+# Unions and Narrowing
 
 **TS 有「类型层」和「值层」两套平行宇宙**
 
@@ -10,7 +10,15 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 
 2. Type Narrowing
 
+> 一个联合类型，在某个代码路径上变窄了
+
 `typeof`+ `if statement`收窄类型
+
+`map.has`不足以收紧`map.get`
+
+`throw` 式的控制流收窄
+
+`in` 控制
 
 - [x] Handling Null Values in TypeScript
 - [x] Diving Deeper into Unions and Assignability
@@ -19,12 +27,12 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 - [x] Combining Union Types in TypeScript
 - [x] How Big Can a Union Be?
 - [x] Resolving Literal Types to Wider Types
-- [ ] Narrowing Unions with `typeof`
-- [ ] Conditional Narrowing in TypeScript
-- [ ] Narrowing with Boolean Won't Work
-- [ ] Gotchas When Narrowing a Map in TypeScript
-- [ ] Narrowing by Throwing Errors
-- [ ] Narrowing with `in` Statements
+- [x] Narrowing Unions with `typeof`
+- [x] Conditional Narrowing in TypeScript
+- [x] Narrowing with Boolean Won't Work
+- [x] Gotchas When Narrowing a Map in TypeScript
+- [x] Narrowing by Throwing Errors
+- [x] Narrowing with `in` Statements
 - [ ] Introducing the Unknown Type in TypeScript
 - [ ] Dealing with Unknown Errors in TypeScript
 - [ ] Narrowing Unknown in a Large Conditional Statement
