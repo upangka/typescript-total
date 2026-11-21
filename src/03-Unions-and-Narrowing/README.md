@@ -86,4 +86,4 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 - [x] Refining Types with Discriminated Unions of Tuples
 - [x] Discriminated Booleans
 - [x] Adding Defaults to a Discriminated Union
-- [ ] Should You Provide Function Return Types?
+- [x] Should You Provide Function Return Types?
