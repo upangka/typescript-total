@@ -6,7 +6,8 @@
 - [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
 - [Objects](./src/04-Objects/README.md)
 
-# 补充
+# 快捷链接
 
 - [ts playground](https://www.typescriptlang.org/play/)
 - [totaltypescript/workshop](https://www.totaltypescript.com/workshops)
+- [My Gitee Repo](https://gitee.com/pkmer/typescript-total)
