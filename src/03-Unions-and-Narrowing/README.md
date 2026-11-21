@@ -42,9 +42,19 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 
 6. `Discriminated Union（可辨识联合）`
 
+   - Discriminated Object
+
 **判别符（discriminant）** ：一个所有成员**共有**的属性 [074-intro-to-discriminated-unions.test.ts](./074-intro-to-discriminated-unions.test.ts)
 
 先收窄，再解构 [075-destructuring-a-discriminated-union.test.ts](./075-destructuring-a-discriminated-union.test.ts)
+
+- Discriminated Tuple
+
+解构会有关联性 `typeApiResponse= ["success", User[]] | ["error", string]` From [078-destructuring-a-discriminated-tuple.test.ts](./078-destructuring-a-discriminated-tuple.test.ts)
+
+- Discriminated 默认行为: [080-adding-defaults-to-discriminated-union.test.ts](./080-adding-defaults-to-discriminated-union.test.ts)
+
+---
 
 ## 目录
 
@@ -71,9 +81,9 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 - [x] Reusable Type Guards
 - [x] Handling Separate But Related Types
 - [x] Destructuring a Discriminated Union in TypeScript
-- [ ] Narrowing a Discriminated Union with a Switch
-- [ ] The switch (true) Pattern in TypeScript
-- [ ] Refining Types with Discriminated Unions of Tuples
-- [ ] Discriminated Booleans
-- [ ] Adding Defaults to a Discriminated Union
+- [x] Narrowing a Discriminated Union with a Switch
+- [x] The switch (true) Pattern in TypeScript
+- [x] Refining Types with Discriminated Unions of Tuples
+- [x] Discriminated Booleans
+- [x] Adding Defaults to a Discriminated Union
 - [ ] Should You Provide Function Return Types?
