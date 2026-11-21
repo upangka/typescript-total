@@ -1,5 +1,7 @@
 # Unions and Narrowing
 
+## 核心总结
+
 **TS 有「类型层」和「值层」两套平行宇宙**
 
 1. Literal types
@@ -20,6 +22,32 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 
 `in` 控制
 
+3. `unknown`
+
+往**上**走自由（任何值 → `unknown` 合法），往**下**走必须证明。
+
+**先证明，再使用** ，而证明的工具就是 `typeof` / `instanceof` / `in` 这三把。`typeof`、`instanceof`、`in`——三个都是运行时真会执行的运算符。区别只在：JS 里它们返回个 boolean 给你自己用，TS 里编译器多看了一眼，顺手把类型**收窄**了。
+
+4. `never`
+
+`never` 处于最底层，能赋给任何人，但是反过来不行。
+
+在联合类型中`never会被消除`: `type Example = string | never`。用于返回`constid=params.id||throwError("No id provided")` from [067-introduction-to-never.test.ts](./067-introduction-to-never.test.ts)
+
+![](./images/never-unknown.png)
+
+5. 不同作用域收窄
+
+把属性接成 const，锁死，定义成不变性 [071-narrowing-in-different-scopes.test.ts](./071-narrowing-in-different-scopes.test.ts)
+
+6. `Discriminated Union（可辨识联合）`
+
+**判别符（discriminant）** ：一个所有成员**共有**的属性 [074-intro-to-discriminated-unions.test.ts](./074-intro-to-discriminated-unions.test.ts)
+
+先收窄，再解构 [075-destructuring-a-discriminated-union.test.ts](./075-destructuring-a-discriminated-union.test.ts)
+
+## 目录
+
 - [x] Handling Null Values in TypeScript
 - [x] Diving Deeper into Unions and Assignability
 - [x] Restricting Function Parameters
@@ -33,16 +61,16 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 - [x] Gotchas When Narrowing a Map in TypeScript
 - [x] Narrowing by Throwing Errors
 - [x] Narrowing with `in` Statements
-- [ ] Introducing the Unknown Type in TypeScript
-- [ ] Dealing with Unknown Errors in TypeScript
-- [ ] Narrowing Unknown in a Large Conditional Statement
-- [ ] Introducing the `never` Type in TypeScript
-- [ ] Solving the Never Type in TypeScript
-- [ ] Narrowing Return Types with TypeScript
-- [ ] Narrowing in Different Scopes
-- [ ] Reusable Type Guards
-- [ ] Handling Separate But Related Types
-- [ ] Destructuring a Discriminated Union in TypeScript
+- [x] Introducing the Unknown Type in TypeScript
+- [x] Dealing with Unknown Errors in TypeScript
+- [x] Narrowing Unknown in a Large Conditional Statement
+- [x] Introducing the `never` Type in TypeScript
+- [x] Solving the Never Type in TypeScript
+- [x] Narrowing Return Types with TypeScript
+- [x] Narrowing in Different Scopes
+- [x] Reusable Type Guards
+- [x] Handling Separate But Related Types
+- [x] Destructuring a Discriminated Union in TypeScript
 - [ ] Narrowing a Discriminated Union with a Switch
 - [ ] The switch (true) Pattern in TypeScript
 - [ ] Refining Types with Discriminated Unions of Tuples
