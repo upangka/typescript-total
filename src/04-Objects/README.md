@@ -1,12 +1,16 @@
 # Objects
 
+## 内置
+
+`Record`,`Pick`,`Omit`,`PropertyKey`
+
 ## 核心总结
 
 1. 扩展属性
 
 `&`Intersection Type 交叉类型 From [081-extend-object-using-intersections.test.ts](./081-extend-object-using-intersections.test.ts)
 
-`interface` [082-extend-object-using-interfaces.test.ts](./082-extend-object-using-interfaces.test.ts)
+`interface` [082-extend-object-using-interfaces.test.ts](./082-extend-object-using-interfaces.test.ts) **缺点：** 如果有多个同名的`interface`会导致覆盖,而不是报错
 
 2. 索引签名（`Index Signature`）
 
@@ -57,6 +61,16 @@ type Configurations = {
 }
 ```
 
+5. `Pick`
+
+Partial Data from a Type 从一个对象类型中提取部分属性，与原对象类型（`Source Of Truth`）强相关 [089-pick-type-helper.test.ts](./089-pick-type-helper.test.ts)
+
+6. `Omit`
+
+去掉一个对象类型中的属性，也有`Source of Truth`溯源的原理 [091-omit-type-helper.test.ts](./091-omit-type-helper.test.ts)
+
+**缺点**Omit 遇联合拍扁：遇联合会「先取公共键交集、再删键」，独有字段在取交集那一步就丢了 [093-omit-cant-distribute.test.ts](./093-omit-cant-distribute.test.ts) 使用联合分发 [093-omit-distribute.test.ts](./093-omit-distribute.test.ts)
+
 ## 目录
 
 - [x] Extending Objects in TypeScript
@@ -66,12 +80,12 @@ type Configurations = {
 - [x] **Allow Dynamic Keys in TypeScript Types**
 - [x] Allow Any String Key while Supporting Default Properties
 - [x] Supporting Different Types of Keys in TypeScript
-- [ ] Restricting Object Keys in TypeScript
-- [ ] An Issue with Duplicate Interfaces
-- [ ] Working with Partial Data from a Type
-- [ ] Exclude a Property from an Interface
-- [ ] A Quirk of Omit in TypeScript
-- [ ] Understanding Distributive Omit and Pick in TypeScript
+- [x] Restricting Object Keys in TypeScript
+- [x] An Issue with Duplicate Interfaces
+- [x] Working with Partial Data from a Type
+- [x] Exclude a Property from an Interface
+- [x] A Quirk of Omit in TypeScript
+- [x] Understanding Distributive Omit and Pick in TypeScript
 - [ ] Excluding Fields from a TypeScript Type
 - [ ] Making Type Properties Required in TypeScript
 - [ ] Specifying a Type with Shared Properties in TypeScript
