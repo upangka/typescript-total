@@ -19,6 +19,7 @@
 
 3. `as const`深度readonly
    `Object.freeze` 是“运行期浅冻 + 类型只加第一层 readonly、不锁字面量”；`as const` 是“编译期深只读 + 锁字面量、运行期零作用” [102-as-const-vs-object-freeze.test.ts](./102-as-const-vs-object-freeze.test.ts)
+   把数组字面量推断成只读元组 [106-2-as-const-to-make-functions-infer-a-tuple.test.ts](./106-2-as-const-to-make-functions-infer-a-tuple.test.ts)
 
 ## 目录
 
@@ -31,6 +32,6 @@
 - [x] Prevent Array Mutation in TypeScript
 - [x] Distinguishing Assignability Between Read-Only and Mutable Arrays
 - [x] Fixing Unsafe Tuples
-- [ ] Use the ts-reset Library to Improve Readonly Array Handling in TypeScript
-- [ ] Improve Type Inference for an Async Function
-- [ ] Infer Strings as Their Literal Types in Objects with as const
+- [x] Use the ts-reset Library to Improve Readonly Array Handling in TypeScript
+- [x] Improve Type Inference for an Async Function
+- [x] Infer Strings as Their Literal Types in Objects with as const
