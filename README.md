@@ -8,6 +8,7 @@
 - [Mutability](./src/05-Mutability/README.md)
 - [Typescript Classes](./src/06-Typescript-Classes/README.md)
 - [TypeScript Only Features](./src/07-TypeScript-Only-Features/README.md)
+- [Deriving Types From Values](./src/08-Deriving-Types-From-Values/README.md)
 
 # 快捷链接
 
