@@ -94,6 +94,7 @@ class CanvasNode {
   x
   y
   constructor(opts?: { x: number; y: number }) {
+    // ?? 空值合并运算符
     this.x = opts?.x ?? 0
     this.y = opts?.y ?? 0
   }
@@ -105,13 +106,53 @@ class CanvasNode {
 }
 ```
 
+### getter
+
+`get/set` 是 ES5 就有的 JS 原生语法（对象访问器属性），ES6 的 `class` 又把它搬进了类里。TS 只是“借用”并加上类型检查——纯 JS 里一模一样能用。
+
+```TypeScript
+class CanvasNode{
+    // ...
+    get position() {
+        return {
+        x: this.x,
+        y: this.y,
+        }
+    }
+}
+
+// 使用
+const canvasNode = new CanvasNode()
+expect(canvasNode.position).toEqual({ x: 0, y: 0 })
+```
+
+### setter
+
+### public private
+
+只针对TS中，js中私有是`#`.其中默认是`public`
+
+[112-public-and-private-properties.test.ts](./112-public-and-private-properties.test.ts)
+
+```typescript
+class CanvasNode {
+  private x: number
+  private y: number
+
+  constructor(position?: { x: number; y: number }) {
+    this.x = position?.x ?? 0
+    this.y = position?.y ?? 0
+  }
+}
+```
+
 ## 目录
 
 - [x] Classes in TypeScript
 - [x] Implement Class Methods in TypeScript
 - [x] Creating Constructors for Classes in TypeScript
-- [ ] Getter Methods in TypeScript
-- [ ] Public and Private Properties in TypeScript
+- [x] Getter Methods in TypeScript
+- [x] Public and Private Properties in TypeScript
 - [ ] Setter Methods in TypeScript
 - [ ] Extending Classes in TypeScript
 - [ ] Overriding Methods in TypeScript
