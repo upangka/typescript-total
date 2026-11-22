@@ -2,7 +2,7 @@
 
 ## 内置
 
-`Record`,`Pick`,`Omit`,`PropertyKey`
+`Record`,`Pick`,`Omit`,`PropertyKey`,`Partial`,`Required`
 
 ## 核心总结
 

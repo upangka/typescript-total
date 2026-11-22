@@ -5,6 +5,7 @@
   ](./src/02-Integrated-Development-Environments-Superpowers/README.md)
 - [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
 - [Objects](./src/04-Objects/README.md)
+- [Mutability](./src/05-Mutability/README.md)
 
 # 快捷链接
 
