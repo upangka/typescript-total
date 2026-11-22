@@ -2,6 +2,8 @@
 
 ## 重点
 
+> 以下都是TS的特性，但是不建议使用，还是优先JS的特性优先
+
 enum特性会产生中间产物
 
 ## 核心
@@ -46,8 +48,8 @@ class CanvasNode {
 - [x] Parameter Properties in TypeScript
 - [x] Working with Enums in TypeScript
 - [x] String Enums in TypeScript
-- [ ] Const Enums in TypeScript
-- [ ] Namespaces in TypeScript
-- [ ] Merging Namespaces in TypeScript
-- [ ] Declaration Merging with Interfaces Inside of Namespaces
-- [ ] When to Prefer ES Features to TS Features
+- [x] Const Enums in TypeScript
+- [x] Namespaces in TypeScript
+- [x] Merging Namespaces in TypeScript
+- [x] Declaration Merging with Interfaces Inside of Namespaces
+- [x] When to Prefer ES Features to TS Features

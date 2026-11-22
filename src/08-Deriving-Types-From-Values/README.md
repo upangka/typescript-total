@@ -1,11 +1,37 @@
 # Deriving Types From Values
 
+## 重点
+
+> 基于单一事实来源（Single Soures of Truth），派生(derive)出其他类型
+
 ## 核心
+
+### `keyof`
+
+如流水一样将key提取出来
+
+[125-keyof.test.ts](./125-keyof.test.ts)
+
+```TypeScript
+interface FormValues {
+  name: string
+  email: string
+  password: string
+}
+
+type InputsType = Record<
+  keyof FormValues,  // 如流水一样key提取出来
+  {
+    initialValue: string
+    label: string
+  }
+>
+```
 
 ## 目录
 
-- [ ] Introduction to Deriving Types in TypeScript
-- [ ] The keyof Operator
+- [x] Introduction to Deriving Types in TypeScript
+- [x] The keyof Operator
 - [ ] The typeof Operator
 - [ ] No Creating Runtime Values from Types
 - [ ] Deriving Types with Classes

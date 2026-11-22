@@ -53,7 +53,8 @@ it("Should not log if the level is lower than the global log level", () => {
 it("Should give you a TS error if you pass an invalid log level", () => {
   log({
     globalLogLevel: LogLevel.INFO,
-    level: 1,
+    // @ts-expect-error Should use enum
+    level: 123,
     message: "Hello!",
   })
 })
