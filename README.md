@@ -6,6 +6,7 @@
 - [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
 - [Objects](./src/04-Objects/README.md)
 - [Mutability](./src/05-Mutability/README.md)
+- [Typescript Classes](./src/06-Typescript-Classes/README.md)
 
 # 快捷链接
 
