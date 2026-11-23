@@ -2,7 +2,7 @@
 
 类型注解与类型断言
 
-让TypeScript编译器更好的理解开发者的意图
+> 让TypeScript编译器更好的理解开发者的意图
 
 ## 核心
 
@@ -153,3 +153,9 @@ type Environment = keyof typeof configurations
 - [x] Using satisfies with keyof and typeof in TypeScript
 - [x] Comparing as, satisfies, and Variable Annotations in TypeScript
 - [x] The satisfies Keyword and Deeply Read-Only Objects in TypeScript
+
+### 小结
+
+1. **能推的别注，推不动的（参数）才注。**
+2. **能收窄就别断言，`!` 和 `as` 是免责声明不是日常工具。**
+3. **`:` 套模子、`satisfies` 验货、`as` 盖章——要精确就 `satisfies`。**
