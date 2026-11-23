@@ -106,6 +106,85 @@ const printUser = printObj
 
 [154.9-evolving-any-arrays.test.ts](./154.9-evolving-any-arrays.test.ts)
 
+### 回调函数（参数比较）
+
+function parameter comparisons
+
+> 核心规则：传入的回调，参数可以「比要求的少」
+
+[./155-function-parameter-comparisons.test.ts](./155-function-parameter-comparisons.test.ts)
+
+#### 函数联合调用
+
+核心规则:调用「函数的联合」时,**参数取交集**
+
+[156-unions-of-functions-with-object-params.test.ts](./156-unions-of-functions-with-object-params.test.ts)
+
+#### correlated union(关联联合)
+
+> 从上面可以知道：调用一个「函数类型的联合」时,实参必须同时满足联合里每个签名,即参数类型取交集。而`string & number & boolean`得到的类型是`never`
+
+[157-unions-of-functions.test.ts](./157-unions-of-functions.test.ts)
+
+never 能赋给任何类型，任何类型也能 as 成 never
+
+「编译器你别管了，我担保这个 `input` 塞进这个 `formatter` 一定安全——你本来就推不出这层关联，我替你按死。」
+
+```TypeScript
+formatter(input as never)
+```
+
+#### 入参一样返回值不同
+
+[158-unions-of-function-return-types.test.ts](./158-unions-of-function-return-types.test.ts)
+
+### 处理函数抛出的异常
+
+方式一[158.5-annotating-errors-a-function-throws.test.ts](./158.5-annotating-errors-a-function-throws.test.ts)： 手动收窄 + 断言/守卫
+
+```typescript
+try {
+  const user = getUserFromLocalStorage("user-1")
+} catch (e) {
+  if (e instanceof SyntaxError) {
+    void e // ✅ 收窄成 SyntaxError
+  } else if (e instanceof DOMException) {
+    void e // ✅ 收窄成 DOMException
+  } else {
+    // 既不是 SyntaxError 也不是 DOMException —— 兜底
+    throw e // 重新抛出未知错误
+  }
+}
+```
+
+方式2[158.52-annotating-errors-a-function-throws.test.ts](./158.52-annotating-errors-a-function-throws.test.ts)，采用Go语言的风格，别抛，返回「结果对象」（最推荐）
+
+```TypeScript
+type PossibleErrors = SyntaxError | DOMException
+
+type Result<T> =
+  | {
+      ok: true
+      data: T
+    }
+  | {
+      ok: false
+      error: PossibleErrors
+    }
+
+// 这里的返回声明了返回类型
+const getUserFromLocalStorage = (id: string): Result<unknown> => {
+  try {
+    const user = localStorage.getItem(id)
+    if (!user) return { ok: false, error: new DOMException("Not found") }
+    return { ok: true, data: JSON.parse(user) } // 若 parse 抛，下面 catch 兜住
+  } catch (e) {
+    if (e instanceof SyntaxError) return { ok: false, error: e }
+    throw e // 非预期错误照抛
+  }
+}
+```
+
 ## 目录
 
 - [x] Accept Anything Except Null or Undefined
@@ -115,9 +194,9 @@ const printUser = printObj
 - [x] Object.keys and Object.entries in TypeScript
 - [x] Iterating Over Object Keys in TypeScript
 - [x] Evolving Types using the `any` type
-- [ ] The Evolving `any` and Arrays
-- [ ] Function Parameter Comparisons in TypeScript
-- [ ] Typing Functions with Object Params
-- [ ] Properly Typing an Object of Functions
-- [ ] Unions of Function Return Types
-- [ ] Annotating the Errors Thrown by a Function
+- [x] The Evolving `any` and Arrays
+- [x] Function Parameter Comparisons in TypeScript
+- [x] Typing Functions with Object Params
+- [x] Properly Typing an Object of Functions
+- [x] Unions of Function Return Types
+- [x] Annotating the Errors Thrown by a Function
