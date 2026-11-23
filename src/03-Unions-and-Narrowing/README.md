@@ -4,31 +4,28 @@
 
 **TS 有「类型层」和「值层」两套平行宇宙**
 
-1. Literal types
+### Literal types
 
 **模板字面量类型** （Template Literal Types），TS 4.1 引入。`${}` 里只能放类型，不能放值,遇到联合类型会**自动做笛卡尔积展开**
 
 Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，但骗过类型缩减，让前面的字面量不被吞掉」。它的唯一作用就是保留 IDE 自动补全，运行时和普通 string 毫无区别
 
-2. Type Narrowing
+### Type Narrowing
 
 > 一个联合类型，在某个代码路径上变窄了
 
-`typeof`+ `if statement`收窄类型
+1. `typeof`+ `if statement`收窄类型
+2. `map.has`不足以收紧`map.get`
+3. `throw` 式的控制流收窄
+4. `in` 控制
 
-`map.has`不足以收紧`map.get`
-
-`throw` 式的控制流收窄
-
-`in` 控制
-
-3. `unknown`
+### `unknown`
 
 往**上**走自由（任何值 → `unknown` 合法），往**下**走必须证明。
 
 **先证明，再使用** ，而证明的工具就是 `typeof` / `instanceof` / `in` 这三把。`typeof`、`instanceof`、`in`——三个都是运行时真会执行的运算符。区别只在：JS 里它们返回个 boolean 给你自己用，TS 里编译器多看了一眼，顺手把类型**收窄**了。
 
-4. `never`
+### `never`
 
 `never` 处于最底层，能赋给任何人，但是反过来不行。
 
@@ -36,13 +33,13 @@ Literal type与宽类型`(string & {})` `string & {}` = 「仍然是 string，�
 
 ![](./images/never-unknown.png)
 
-5. 不同作用域收窄
+###. 不同作用域收窄
 
 把属性接成 const，锁死，定义成不变性 [071-narrowing-in-different-scopes.test.ts](./071-narrowing-in-different-scopes.test.ts)
 
-6. `Discriminated Union（可辨识联合）`
+### `Discriminated Union（可辨识联合）`
 
-   - Discriminated Object
+- Discriminated Object
 
 **判别符（discriminant）** ：一个所有成员**共有**的属性 [074-intro-to-discriminated-unions.test.ts](./074-intro-to-discriminated-unions.test.ts)
 

@@ -24,6 +24,23 @@ class CanvasNode {
 }
 ```
 
+自动申明了`constructor`,再来一个简单的案例
+
+```typescript
+class CanvasNode {
+  x = 0
+  y = 0
+}
+
+// 翻译成的js
+class CanvasNode {
+  constructor() {
+    this.x = 0
+    this.y = 0
+  }
+}
+```
+
 ### 声明方法
 
 社区共识：原型方法（`move2`）是默认，箭头字段（`move1`）只在“要被当回调传出去”时才用

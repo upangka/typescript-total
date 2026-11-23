@@ -28,13 +28,29 @@ type InputsType = Record<
 >
 ```
 
+### `typeof`
+
+`typeof` 不是 JS 的 `typeof`（那个返回 "object" 等类型的字符串），是 TS 的`类型查询` [126-typeof-keyword.test.ts](./126-typeof-keyword.test.ts)
+
+1. `typeof` work on value
+2. `keyof` work on type
+
+```typescript
+type Configurations = typeof configurations
+type Environment = keyof Configurations
+```
+
+### Class作为类型
+
+类名本身就是类型（TS 里 class 声明同时产生“值”和“类型”两个身份） [129-classes-cross-value-and-type-world.test.ts](./129-classes-cross-value-and-type-world.test.ts)
+
 ## 目录
 
 - [x] Introduction to Deriving Types in TypeScript
 - [x] The keyof Operator
-- [ ] The typeof Operator
-- [ ] No Creating Runtime Values from Types
-- [ ] Deriving Types with Classes
+- [x] The typeof Operator
+- [x] No Creating Runtime Values from Types
+- [x] Deriving Types with Classes
 - [ ] Enums as Types and Values in TypeScript
 - [ ] The this Keyword in TypeScript
 - [ ] Using the Same Name for Values and Types in TypeScript
