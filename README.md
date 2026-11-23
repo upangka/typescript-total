@@ -4,17 +4,16 @@
 
 # Toc
 
-- [Essential Types And Notations](./src/01-essential-types-and-annotations/README.md)
-- [Integrated Development Environments Superpowers
-  ](./src/02-Integrated-Development-Environments-Superpowers/README.md)
-- [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
-- [Objects](./src/04-Objects/README.md)
-- [Mutability](./src/05-Mutability/README.md)
-- [Typescript Classes](./src/06-Typescript-Classes/README.md)
-- [TypeScript Only Features](./src/07-TypeScript-Only-Features/README.md)
-- [Deriving Types From Values](./src/08-Deriving-Types-From-Values/README.md)
-- [Annotations and Assertions](./src/09-Annotations-and-Assertions/README.md)
-- [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
+1. [Essential Types And Notations](./src/01-essential-types-and-annotations/README.md)
+2. [Integrated Development Environments Superpowers](./src/02-Integrated-Development-Environments-Superpowers/README.md)
+3. [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
+4. [Objects](./src/04-Objects/README.md)
+5. [Mutability](./src/05-Mutability/README.md)
+6. [Typescript Classes](./src/06-Typescript-Classes/README.md)
+7. [TypeScript Only Features](./src/07-TypeScript-Only-Features/README.md)
+8. [Deriving Types From Values](./src/08-Deriving-Types-From-Values/README.md)
+9. [Annotations and Assertions](./src/09-Annotations-and-Assertions/README.md)
+10. [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
 
 # 快捷链接
 
