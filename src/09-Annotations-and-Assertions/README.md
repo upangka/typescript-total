@@ -72,6 +72,73 @@ const getObj = () => {
 | @ts-expect-error | 下一行   | 压错+声明"预期有错" | 反报 Unused directive 催删 | 首选（测试常用）       |
 | @ts-nocheck      | 整个文件 | 全文件关检查        | 不适用（全关没对账）       | 最后手段，仅限迁移救火 |
 
+### ✅️`satisfies`
+
+> satisfies 校验一个值符合某类型、但不改变它的推断类型——既守住约束（写错形状/访问不存在的键照样报错），又保住精确形状
+
+既要约束形状、又不想丢精确类型 [146-satisfies.test.ts](./146-satisfies.test.ts)
+
+#### 保留`keyof`的信息
+
+[146.5-typeof-keyof-and-satisfies-keyword.test.ts](./146.5-typeof-keyof-and-satisfies-keyword.test.ts)
+
+`satisfies`与在前面声明类型的区别
+
+```typescript
+type Configuration = Record<
+  string,
+  {
+    apiBaseUrl: string
+    timeout: number
+  }
+>
+
+const configurations = {
+  development: {
+    apiBaseUrl: "http://localhost:8080",
+    timeout: 5000,
+  },
+  // ...
+} satisfies Configuration
+
+// 保留完整的信息：type Environment = "development" | "production" | "staging"
+type Environment = keyof typeof configurations
+
+// 与
+const configurations: Configuration = {
+  development: {
+    apiBaseUrl: "http://localhost:8080",
+    timeout: 5000,
+  },
+  // ...
+}
+
+// 丢失了精确推导，只剩string: type Environment = string
+type Environment = keyof typeof configurations
+```
+
+#### ✅️`as const satisfies`
+
+1. 要深只读 + 字面量精确
+2. 满足属性约束
+
+[148-satisfies-with-as-const.test.ts](./148-satisfies-with-as-const.test.ts)
+
+#### `variable annotations` vs `satisfies` vs `as`
+
+[147-satisfies-vs-as-vs-variable-annotations.test.ts](./147-satisfies-vs-as-vs-variable-annotations.test.ts)
+
+|                   | 变量注解`: T`                  | `satisfies T`                      | `as T`                             |
+| ----------------- | ------------------------------ | ---------------------------------- | ---------------------------------- |
+| **本质**          | 声明「这变量是 T」             | 校验「这值符合 T」                 | 断言「我担保它是 T」               |
+| **改不改类型**    | **钉成 T**（覆盖推断）         | **不动**（保留原推断）             | **改成 T**（强制覆盖）             |
+| **检查不检查**    | ✅ 赋值时查                    | ✅ 校验时查                        | ❌ 不查，你说了算                  |
+| **精确形状**      | ❌ 丢失（联合/索引签名吞细节） | ✅**保住**（字面量、具体键、分支） | ❌ 丢失                            |
+| **多余键/拼错键** | 索引签名下漏网                 | ✅ 拦得住                          | 索引签名下漏网                     |
+| **语义**          | 套模子                         | 验货                               | 盖章                               |
+| **风险**          | 读时类型模糊                   | **最安全**                         | 骗编译器，运行时不保               |
+| **正解场景**      | 动态加键、主动要宽类型         | 写死的配置、既要约束又要精确       | 值运行时必然符合、编译器推断够不着 |
+
 ## 目录
 
 - [x] Required vs Unnecessary Annotations
@@ -82,7 +149,7 @@ const getObj = () => {
 - [x] The @ts-ignore Directive in TypeScript
 - [x] The @ts-expect-error Directive in TypeScript
 - [x] The @ts-nocheck Directive in TypeScript
-- [ ] Improve Type Annotations with the satisfies Operator
-- [ ] Using satisfies with keyof and typeof in TypeScript
-- [ ] Comparing as, satisfies, and Variable Annotations in TypeScript
-- [ ] The satisfies Keyword and Deeply Read-Only Objects in TypeScript
+- [x] Improve Type Annotations with the satisfies Operator
+- [x] Using satisfies with keyof and typeof in TypeScript
+- [x] Comparing as, satisfies, and Variable Annotations in TypeScript
+- [x] The satisfies Keyword and Deeply Read-Only Objects in TypeScript
