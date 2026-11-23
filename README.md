@@ -1,3 +1,7 @@
+# Target
+
+学「用类型系统精确表达业务约束」这件事，类型建模才是终点
+
 # Toc
 
 - [Essential Types And Notations](./src/01-essential-types-and-annotations/README.md)

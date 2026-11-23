@@ -9,4 +9,5 @@ if (!appElement) {
 
 // 已经收窄
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 type Test = Expect<Equal<typeof appElement, HTMLElement>>

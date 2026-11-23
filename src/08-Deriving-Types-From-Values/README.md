@@ -4,6 +4,8 @@
 
 > 基于单一事实来源（Single Soures of Truth），派生(derive)出其他类型
 
+单源真理（Single Source of Truth）：对象改了，类型自动更新，不用手写 repeat
+
 ## 核心
 
 ### `keyof`
@@ -44,6 +46,39 @@ type Environment = keyof Configurations
 
 类名本身就是类型（TS 里 class 声明同时产生“值”和“类型”两个身份） [129-classes-cross-value-and-type-world.test.ts](./129-classes-cross-value-and-type-world.test.ts)
 
+### 值与类型同名共存✅
+
+同名不冲突，是因为 TS 有`声明空间`这回事：`const` 占的是值空间，`type` 占的是类型空间，两个空间互不干扰，所以同名合法。
+
+[131-naming-values-and-types-the-same.explainer.1.ts](./131-naming-values-and-types-the-same.explainer.1.ts)
+
+```TypeScript
+export const Logger = { log: ..., info: ... };  // 值空间：一个对，叫 Logger
+export type Logger = typeof Logger;              // 类型空间：一个形状，也叫 Logger
+```
+
+使用: 同一个名字，两种身份
+[131-naming-values-and-types-the-same.explainer.2.ts](./131-naming-values-and-types-the-same.explainer.2.ts)
+
+```typescript
+import { Logger } from "./logger"
+
+Logger.log("hi") // ← 当值用：走值空间的 const Logger
+const x: Logger = Logger // ← 当类型用：走类型空间的 type Logger
+```
+
+### `Parameters`
+
+TS内置了一个工具类型`Parameters` 从一个函数类型 T 中，提取出它的参数列表，返回一个元组类型。[132-parameters-type-helper.test.ts](./132-parameters-type-helper.test.ts)
+
+### `ReturnType`
+
+`ReturnType<T>` 是 TS 内置工具类型，传入一个函数类型 T，返回这个函数的返回值类型；[133-return-type.test.ts](./133-return-type.test.ts)
+
+#### `Awaited`
+
+拆掉 `Promise` 包装 [134-awaited-type-helper.test.ts](./134-awaited-type-helper.test.ts)
+
 ## 目录
 
 - [x] Introduction to Deriving Types in TypeScript
@@ -51,12 +86,12 @@ type Environment = keyof Configurations
 - [x] The typeof Operator
 - [x] No Creating Runtime Values from Types
 - [x] Deriving Types with Classes
-- [ ] Enums as Types and Values in TypeScript
-- [ ] The this Keyword in TypeScript
-- [ ] Using the Same Name for Values and Types in TypeScript
-- [ ] Creating Types from Complex Function Parameters
-- [ ] Extracting Return Types from Functions
-- [ ] Extract the Return Type from an Async Function
+- [x] Enums as Types and Values in TypeScript
+- [x] The this Keyword in TypeScript
+- [x] Using the Same Name for Values and Types in TypeScript
+- [x] Creating Types from Complex Function Parameters
+- [x] Extracting Return Types from Functions
+- [x] Extract the Return Type from an Async Function
 - [ ] Access Specific Values in an as const Object
 - [ ] Pass a Union to an Indexed Access Type
 - [ ] Extract a Union of All Values from an Object
