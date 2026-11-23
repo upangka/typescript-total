@@ -13,6 +13,8 @@
 - [Typescript Classes](./src/06-Typescript-Classes/README.md)
 - [TypeScript Only Features](./src/07-TypeScript-Only-Features/README.md)
 - [Deriving Types From Values](./src/08-Deriving-Types-From-Values/README.md)
+- [Annotations and Assertions](./src/09-Annotations-and-Assertions/README.md)
+- [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
 
 # 快捷链接
 
