@@ -42,6 +42,14 @@ class CanvasNode {
 [118-enums.test.ts](./118-enums.test.ts)
 [119-string-enums.test.ts](./119-string-enums.test.ts)
 
+用[值与类型同名共存 + 索引访问类型](../08-Deriving-Types-From-Values/137-pass-keyof-into-an-indexed-access-type.test.ts)来替代`enum`
+
+```typescript
+const Method = { GET: "GET", POST: "POST" } as const
+type Method = (typeof Method)[keyof typeof Method] // "GET" | "POST"
+Method.GET
+```
+
 ## 目录
 
 - [x] Intro to TypeScript-only Features

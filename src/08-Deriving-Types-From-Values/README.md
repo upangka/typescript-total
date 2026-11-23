@@ -79,6 +79,51 @@ TS内置了一个工具类型`Parameters` 从一个函数类型 T 中，提取�
 
 拆掉 `Promise` 包装 [134-awaited-type-helper.test.ts](./134-awaited-type-helper.test.ts)
 
+### `Indexed Access Types`（索引访问类型）
+
+用 `Type["key"]` 的方括号语法，从对象类型里按键名取出对应属性的类型 [135-indexed-access-types.test.ts](./135-indexed-access-types.test.ts)
+
+#### 联合键
+
+方括号里传联合，它会把每个成员分别取一遍，再把结果合起来 [136-pass-unions-to-indexed-access-types.test.ts](./136-pass-unions-to-indexed-access-types.test.ts)
+
+```TypeScript
+type Key = "PLANNED_ONE_ON_ONE" | "PLANNED_SELF_DIRECTED"
+type PlannedPrograms = ProgramModeMap[Key]
+```
+
+#### 访问所有键
+
+[137-pass-keyof-into-an-indexed-access-type.test.ts](./137-pass-keyof-into-an-indexed-access-type.test.ts)
+
+`可以用来替代enum`
+
+```typescript
+// type ProgramModeMap = typeof programModeEnumMap
+// type AllPrograms = ProgramModeMap[keyof ProgramModeMap]
+
+type AllPrograms = (typeof programModeEnumMap)[keyof typeof programModeEnumMap]
+```
+
+#### 数组(`as const`)`[number]`
+
+从`as const`数组中创建联合类型
+
+[138-create-a-union-from-an-as-const-array.test.ts](./138-create-a-union-from-an-as-const-array.test.ts)
+
+```typescript
+export const programModes = [
+  "group",
+  "announcement",
+  "1on1",
+  "selfDirected",
+  "planned1on1",
+  "plannedSelfDirected",
+] as const
+
+type AllPrograms = (typeof programModes)[number]
+```
+
 ## 目录
 
 - [x] Introduction to Deriving Types in TypeScript
@@ -92,7 +137,7 @@ TS内置了一个工具类型`Parameters` 从一个函数类型 T 中，提取�
 - [x] Creating Types from Complex Function Parameters
 - [x] Extracting Return Types from Functions
 - [x] Extract the Return Type from an Async Function
-- [ ] Access Specific Values in an as const Object
-- [ ] Pass a Union to an Indexed Access Type
-- [ ] Extract a Union of All Values from an Object
-- [ ] Create a Union from an as const Array
+- [x] Access Specific Values in an as const Object
+- [x] Pass a Union to an Indexed Access Type
+- [x] Extract a Union of All Values from an Object
+- [x] Create a Union from an as const Array
