@@ -16,6 +16,7 @@
 10. [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
 11. [Modules Scripts and Declaration Files](./src/11-Modules-Scripts-and-Declaration-Files/README.md)
 12. [Types You Don&#39;t Control](./src/12-Types-You-Dont-Control/README.md)
+13. [Configuring TypeScript](./src/13-Configuring-TypeScript/README.md)
 
 # 快捷链接
 

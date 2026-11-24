@@ -181,6 +181,35 @@ declare module "*.png" {
 // }
 ```
 
+### `SkipLibCheck`不检查`d.ts`
+
+`Skips type checking of declaration files`——跳过对所有 `.d.ts` 文件的类型检查
+
+> 换来的收益：编译提速（声明文件往往占了大头）、以及免疫「你管不着的第三方声明报错」。社区实测里，关掉时检查声明要几百毫秒、开着时几乎归零。
+
+[176.5-skip-lib-check-true.problem/src/index.d.ts](176.5-skip-lib-check-true.problem/src/index.d.ts)
+
+```typescript
+/**
+ * 本身在这里声明是一种错误的形式
+ * 但是在tsconfig.json中配置了： "skipLibCheck": true
+ * 则不会检查
+ */
+export const myFunc = () => {}
+// string写成sssssstring也不报错
+export type Ex = sssssssstring
+```
+
+### 关于`.d.ts`文件
+
+`.d.ts`描述Javascript，用于全局global scope的修改或者补环境( `ambient context`)，**❌️但是不用于存放类型（types）**
+
+| **正当用途**                                                           | **写法**                                                                                                                                                            | **你哪节练的**                                                          |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **① 给「你控制不了」的东西补类型**（模块不存在 / 无类型 / 非代码资源） | `declare module "my-module"`（精确名，模块压根不存在）<br>`declare module "legacy-lib"`（第三方 JS 库无 @types）<br>`declare module "*.png"`（通配符，非代码资源）  | my-module 那节、通配符那节                                              |
+| **② 给 JavaScript 文件补类型**（实现在、类型缺，同源同目录伴随声明）   | `// utils.js` 真实存在 + 同名 `utils.d.ts`：<br>`export function formatDate(d: Date): string;`<br>`export const VERSION: string;`<br>（CommonJS 模块用 `export =`） | [d.ts给js补类型](../11-Modules-Scripts-and-Declaration-Files/README.md) |
+| **③ 修改全局作用域**（扩全局接口 / 注入环境变量）                      | `declare global { interface Window { myApp: {...} } }`<br>`declare global { namespace NodeJS { interface ProcessEnv { MY_VAR: string } } }`                         | Global Scope、process 那两节                                            |
+
 ## 目录
 
 - [x] Configuring the lib Compiler Option
@@ -193,5 +222,5 @@ declare module "*.png" {
 - [x] Types that Ship With Libraries
 - [x] Declaring Module Types in TypeScript
 - [x] Importing and Typing Non-Code Files in TypeScript
-- [ ] TSConfig Options and Declaration Files
-- [ ] Should You Use Declaration Files to Store Your Types?
+- [x] TSConfig Options and Declaration Files
+- [x] Should You Use Declaration Files to Store Your Types?

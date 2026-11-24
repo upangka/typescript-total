@@ -1,3 +1,3 @@
-const str = "Hello, world!";
+const str = "Hello, world!"
 
-str.replaceAll("Hello", "Goodbye");
+str.replaceAll("Hello", "Goodbye")

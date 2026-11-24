@@ -107,7 +107,11 @@ moduleDetection 是项目级的总闸——不用一个个文件加 export {}，
 
 ### Declare
 
-declare 是「凭空给一个已存在的值贴上类型标签」——你不负责创建它，只负责描述它。
+TS 里 `declare` 关键字引入的东西，统统叫 **ambient declaration（环境声明）** 。它的本质一句话：
+
+> 描述一个「运行时已经存在、但 TS 不知道」的东西的形状，只为类型检查服务，编译后被完全擦除、不生成任何 JS 代码
+
+1. declare 是「凭空给一个已存在的值贴上类型标签」——你不负责创建它，只负责描述它。
 
 [166-ambient-context-and-declare-const.solution/src/index.ts](./166-ambient-context-and-declare-const.solution/src/index.ts)
 

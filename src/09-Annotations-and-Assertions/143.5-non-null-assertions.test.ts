@@ -10,8 +10,8 @@ const findUsersByName = (
 ) => {
   if (searchParams.name) {
     return users.filter((user) => {
-      // user.name.includes(searchParams.name as string)
-      user.name.includes(searchParams.name!)
+      // return user.name.includes(searchParams.name as string)
+      return user.name.includes(searchParams.name!)
     })
   }
 
