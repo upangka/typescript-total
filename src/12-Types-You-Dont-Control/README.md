@@ -23,12 +23,91 @@ target 一抬，lib 自动跟着升。现代项目基本都这么干。[172-lib-
 
 会有`lib.es2021.string.d.ts`
 
+`target: "ES2022"` 的意思是「我这个运行环境支持到 ES2022 及之前的所有特性」，不是「只准用 ES2022 这一年新增的东西」。replaceAll 是 ES2021 那年加进标准的，所以它的类型声明就住在 `lib.es2021.string.d.ts` 里，永远不会被搬到一个不存在的 `lib.es2022.string.d.ts`。
+
+#### DOM lib案例
+
+1. 默认（不写 lib）→ TS 推断 lib = ["DOM", "ES2022", "DOM.Iterable"]，DOM 是在的，document 正常。
+2. 一旦你手写了 lib，TS 就取消自动推断，你写啥用啥——如果你手写 lib 时漏了 "DOM"，那 document、window 立刻全军覆没。
+
+[173-lib-dom.problem/tsconfig.json](./173-lib-dom.problem/tsconfig.json)
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"]   // ← 把 DOM 补回来
+  }
+}
+
+{
+  "compilerOptions": {
+    "target": "ES2022"
+    // 不写 lib → 自动推断出 ["ES2022", "DOM", "DOM.Iterable"]
+  }
+}
+```
+
+一个关键判断：到底需不需要 DOM
+
+| **运行环境**                              | **要不要`lib: ["DOM"]`**                                                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **浏览器** （前端页面、这截图里的场景）   | ✅**要** ——`document`/`window`是主战场                                                                            |
+| **Node.js 后端** （纯服务端，不碰浏览器） | ❌**不要** ——装了反而会让你误用`document`（Node 里根本没有），应该配`@types/node`拿`process`/`Buffer`等 Node 全局 |
+| **同构** （Next.js 等前后端都跑）         | 两边都要，靠`/// <reference lib="dom" />`或分开配                                                                 |
+
+### 修改Global Scope
+
+为全局的window类型添加其他类型
+
+Window 接口在 `lib.dom.d.ts` 里已经定义了一大堆（`document`、`location`、`addEventListener`……）
+
+TS 的规则是：`同名interface` 会自动合并成员。（必须处理成全局而不是模块scope）
+
+[174.5-modifying-window.problem/src/global.d.ts](./174.5-modifying-window.problem/src/global.d.ts)
+
+> 给已有的 Window 接口做声明合并（declaration merging）
+
+```typescript
+// global.d.ts
+export {} // 让文件成为模块
+
+declare global {
+  interface Window {
+    DEBUG: {
+      getState(): { id: string }
+    }
+  }
+}
+```
+
+```typescript
+// global.d.ts（无 import/export，是脚本）
+interface Window {
+  DEBUG: {
+    getState(): { id: string }
+  }
+}
+```
+
+### 为第三方库添加类型
+
+diff 是「不自带类型的纯 JS 库」,需要安装第三发types。
+
+[175-definitely-typed.problem/src/index.ts](./175-definitely-typed.problem/src/index.ts) diff版本有更新，按照v5版本实验
+
+| **情况**                   | **举例**                                     | **类型从哪来**                                                  |
+| -------------------------- | -------------------------------------------- | --------------------------------------------------------------- |
+| TS 自带的 lib 声明         | `replaceAll`、`document`                     | TS 安装目录的`lib.*.d.ts`，靠`lib`开关                          |
+| **库自带类型**             | 现代库如`zod`、`vue`、`@reduxjs/toolkit`     | **库自己的包里就带`.d.ts`** ，`package.json`的`types`字段指向它 |
+| **库不自带类型（本截图）** | 老牌纯 JS 库如`diff`、`lodash`(旧)、`jquery` | **得去`@types/xxx`（DefinitelyTyped）单独装**                   |
+
 ## 目录
 
 - [x] Configuring the lib Compiler Option
-- [ ] DOM Typing Configuration in TypeScript
-- [ ] Update DOM Typing to Include Iterable
-- [ ] Modifying TypeScript Global Scope
+- [x] DOM Typing Configuration in TypeScript
+- [x] Update DOM Typing to Include Iterable
+- [x] Modifying TypeScript Global Scope
 - [ ] Adding Type Definitions for External Libraries
 - [ ] Integrating TypeScript with Node
 - [ ] Modifying process.env Typing in TypeScript

@@ -27,3 +27,22 @@
 
 1. `ESLint: Restart ESLint Server`
 2. `TypeScript: Restart TS Server`
+
+# pnpm常用命令
+
+```Shell
+pnpm add diff              # 运行时依赖
+pnpm add -D @types/diff     # 类型依赖
+
+#  -D 放前放后都行
+pnpm add @types/diff -D        # 添加依赖，写进 devDependencies
+pnpm i @types/diff -D          # 完全等价，i 就是 install 的缩写
+```
+
+# tsx直接执行ts
+
+tsx 是 TS 执行器：它内部用 esbuild 把 TS 秒转译成 JS 再用 Node 跑起来，跳过 tsc 编译那一步。你不用先 tsc 生成 .js 再 node xxx.js，直接 tsx xxx.ts 一把梭。
+
+```Shell
+npx tsx .\index.ts
+```

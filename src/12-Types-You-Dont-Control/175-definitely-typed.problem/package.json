@@ -1,0 +1,16 @@
+{
+  "name": "exercise",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "diff": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/diff": "5.2.1",
+    "tsx": "^4.23.15"
+  }
+}
