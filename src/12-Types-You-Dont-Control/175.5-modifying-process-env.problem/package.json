@@ -1,0 +1,14 @@
+{
+  "name": "175.5-modifying-process-env.problem",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsc --watch"
+  },
+  "keywords": [],
+  "author": "Matt Pocock",
+  "devDependencies": {
+    "@types/node": "^20.9.0"
+  }
+}

@@ -31,6 +31,7 @@
 # pnpm常用命令
 
 ```Shell
+pnpm i # 根据package.json安装包
 pnpm add diff              # 运行时依赖
 pnpm add -D @types/diff     # 类型依赖
 

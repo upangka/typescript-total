@@ -102,15 +102,29 @@ diff 是「不自带类型的纯 JS 库」,需要安装第三发types。
 | **库自带类型**             | 现代库如`zod`、`vue`、`@reduxjs/toolkit`     | **库自己的包里就带`.d.ts`** ，`package.json`的`types`字段指向它 |
 | **库不自带类型（本截图）** | 老牌纯 JS 库如`diff`、`lodash`(旧)、`jquery` | **得去`@types/xxx`（DefinitelyTyped）单独装**                   |
 
+### node process.env设置变量
+
+[175.5-modifying-process-env.problem/src/process.d.ts](./175.5-modifying-process-env.problem/src/process.d.ts)
+
+node对应的ts类型包`@types/node`
+
+```typescript
+declare namespace NodeJS {
+  interface ProcessEnv {
+    MY_ENV_VAR: string | undefined
+  }
+}
+```
+
 ## 目录
 
 - [x] Configuring the lib Compiler Option
 - [x] DOM Typing Configuration in TypeScript
 - [x] Update DOM Typing to Include Iterable
 - [x] Modifying TypeScript Global Scope
-- [ ] Adding Type Definitions for External Libraries
-- [ ] Integrating TypeScript with Node
-- [ ] Modifying process.env Typing in TypeScript
+- [x] Adding Type Definitions for External Libraries
+- [x] Integrating TypeScript with Node
+- [x] Modifying process.env Typing in TypeScript
 - [ ] Types that Ship With Libraries
 - [ ] Declaring Module Types in TypeScript
 - [ ] Importing and Typing Non-Code Files in TypeScript
