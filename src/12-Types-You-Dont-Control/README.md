@@ -116,6 +116,29 @@ declare namespace NodeJS {
 }
 ```
 
+### declare module
+
+对「有实现、没类型」的真实库：.d.ts 补类型、库自己补实现，拼起来 = 既有类型安全、又能真跑。这是 declare module 的实用价值，也是绝大多数真实用途。
+
+[global.d.ts](./176.2-declare-module.problem/src/global.d.ts)
+
+```typescript
+declare module "my-module" {
+  export function myModuleFunc(): void
+}
+```
+
+使用的时候，不是类型而是值，现实里你 declare module "某个真实存在的库"，那个库运行时是真的有 JS 实现的，只是作者没写类型。
+
+```typescript
+import { myModuleFunc } from "my-module"
+// 真的可以调用
+myModuleFunc()
+
+// 从typeof 也可以看出是值
+Expect<Equal<typeof myModuleFunc, () => void>>
+```
+
 ## 目录
 
 - [x] Configuring the lib Compiler Option
@@ -125,8 +148,8 @@ declare namespace NodeJS {
 - [x] Adding Type Definitions for External Libraries
 - [x] Integrating TypeScript with Node
 - [x] Modifying process.env Typing in TypeScript
-- [ ] Types that Ship With Libraries
-- [ ] Declaring Module Types in TypeScript
+- [x] Types that Ship With Libraries
+- [x] Declaring Module Types in TypeScript
 - [ ] Importing and Typing Non-Code Files in TypeScript
 - [ ] TSConfig Options and Declaration Files
 - [ ] Should You Use Declaration Files to Store Your Types?
