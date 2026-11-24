@@ -52,7 +52,7 @@ moduleDetection 是项目级的总闸——不用一个个文件加 export {}，
 1. 声明文件也分`Module` 和 `Scripts`
 2. 但是重点是可以为`js`声明类型`.d.ts`
 
-#### 处理js
+#### 给js补类型
 
 `include` 负责「让 `.d.ts`被看见」，`allowJs` 负责「让`.js`能被解析、并接受`.d.ts` 配对」。缺一个都不成立。
 
