@@ -17,6 +17,8 @@
 11. [Modules Scripts and Declaration Files](./src/11-Modules-Scripts-and-Declaration-Files/README.md)
 12. [Types You Don&#39;t Control](./src/12-Types-You-Dont-Control/README.md)
 13. [Configuring TypeScript](./src/13-Configuring-TypeScript/README.md)
+14. [Designing Your Types](./src/14-Designing-Your-Types/README.md)
+15. [The Utils Folder](./src/15-The-Utils-Folder/README.md)
 
 # 快捷链接
 
