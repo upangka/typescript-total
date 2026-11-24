@@ -139,6 +139,48 @@ myModuleFunc()
 Expect<Equal<typeof myModuleFunc, () => void>>
 ```
 
+#### Module specifier
+
+模块标识符(`Module Specifier`)
+
+```TypeScript
+declare module "???" {   // ← 引号里这个 ??? 就是要填的 module specifier
+  const content: string;
+  export default content;
+}
+```
+
+| **形态**                           | **例子**                                           | **走哪条解析路径**                                |
+| ---------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| **相对 specifier**                 | `./example1.png`、`../utils`                       | 相对当前文件的位置找                              |
+| **裸 specifier（bare specifier）** | `diff`、`@types/node`、`@total-typescript/helpers` | 去`node_modules`里找包                            |
+| **模式 specifier**                 | `*.png`、`*.svg`                                   | **只能用在`declare module`里** ，通配符匹配一整类 |
+
+#### png案例
+
+[176.3-wildcard-in-declare-module.problem/src/gloabal.d.ts](./176.3-wildcard-in-declare-module.problem/src/gloabal.d.ts)
+
+这里断言要 `string`，是因为（`Vite/Webpack` 这类）打包器把 `import png from './x.png'` 处理成图片 URL 字符串。所以声明写 string
+
+```typescript
+// 使用脚本的模式
+declare module "*.png" {
+  const png: string
+  export { png as default, png }
+}
+
+// 此时文件已经是一个模块了
+// export {}
+
+// declare module "*.png" 与「文件是模块」无法共存
+// declare global {
+//   module "*.png" {
+//     const png: string
+//     export { png as default, png }
+//   }
+// }
+```
+
 ## 目录
 
 - [x] Configuring the lib Compiler Option
@@ -150,6 +192,6 @@ Expect<Equal<typeof myModuleFunc, () => void>>
 - [x] Modifying process.env Typing in TypeScript
 - [x] Types that Ship With Libraries
 - [x] Declaring Module Types in TypeScript
-- [ ] Importing and Typing Non-Code Files in TypeScript
+- [x] Importing and Typing Non-Code Files in TypeScript
 - [ ] TSConfig Options and Declaration Files
 - [ ] Should You Use Declaration Files to Store Your Types?
