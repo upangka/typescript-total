@@ -15,10 +15,15 @@
 9. [Annotations and Assertions](./src/09-Annotations-and-Assertions/README.md)
 10. [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
 11. [Modules Scripts and Declaration Files](./src/11-Modules-Scripts-and-Declaration-Files/README.md)
-12. [Types You Don't Control](./src/12-Types-You-Dont-Control/README.md)
+12. [Types You Don&#39;t Control](./src/12-Types-You-Dont-Control/README.md)
 
 # 快捷链接
 
 - [ts playground](https://www.typescriptlang.org/play/)
 - [totaltypescript/workshop](https://www.totaltypescript.com/workshops)
 - [My Gitee Repo](https://gitee.com/pkmer/typescript-total)
+
+# vscode常用command
+
+1. `ESLint: Restart ESLint Server`
+2. `TypeScript: Restart TS Server`
