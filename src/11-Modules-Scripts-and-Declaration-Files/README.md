@@ -105,6 +105,71 @@ moduleDetection 是项目级的总闸——不用一个个文件加 export {}，
 - 不满足：文件身份错判，导出对不上
 ```
 
+### Declare
+
+declare 是「凭空给一个已存在的值贴上类型标签」——你不负责创建它，只负责描述它。
+
+[166-ambient-context-and-declare-const.solution/src/index.ts](./166-ambient-context-and-declare-const.solution/src/index.ts)
+
+> **关键分辨** ：
+>
+> 1. `declare` 后面跟的是「 **值** 」的名字（`declare const DEBUG`、`declare function f`、`declare module "x"`），
+> 2. `type` 后面跟的是「 **类型** 」的名字（`type ID = string`、`type User = {...}`）。**一个描述值的形状，一个描述类型的形状。**
+
+`Type Variables Declared Elsewhere`（类型在别处声明的变量）」 的意思：
+
+1. **值**：在「别处」已经存在了——可能是全局脚本注入的、可能是构建工具（webpack DefinePlugin、vite 的 import.meta.env）在编译期替换的、可能是 `<script>` 标签挂到 window 上的、可能是某个没有类型的老 JS 库提供的。
+2. **类型**：TS 静态期看不到那个「别处」，不知道 DEBUG 是啥。于是你用 declare 补一句「它长这样」，TS 就信了。
+
+```TypeScript
+declare const DEBUG: { getState(): { id: string } };  // 值由全局脚本注入
+declare function greet(name: string): string;         // 函数在某个 <script> 里
+declare const __DEV__: boolean;                       // 构建工具编译期替换
+declare module "*.svg" {                              // 打包器运行时合成的值
+  const src: string;
+  export default src;
+}
+```
+
+### declare global
+
+declare global 是「模块的全局后门」
+
+> `declare global` **只能在模块文件里用(无论是在ts还是.d.ts文件中)**
+
+[167-declare-global.solution.1/src/index.ts](./167-declare-global.solution.1/src/index.ts)
+
+```typescript
+declare global {
+  const DEBUG: {
+    getState(): { id: string }
+  }
+}
+```
+
+#### 利用.d.ts文件特性
+
+`.d.ts`脚本天然具备全局特性，不受moduleDetection的影响
+
+注意不能将该[debug.d.ts](./167-declare-global.solution.2/src/debug.d.ts)变成模块，必须始终保持为脚本。若`.d.ts`已经变成了模块则使用，`declare global`
+
+> `declare global` **只能在模块文件里用**
+
+```TypeScript
+// 当.d.ts是模块的时候
+export type User = Record<string, string>
+declare global {
+  const DEBUG: {
+    getState(): { id: string }
+  }
+}
+
+// 当.d.ts是脚本时候
+declare const DEBUG: {
+  getState(): { id: string }
+}
+```
+
 ## 目录
 
 - [x] Understanding Modules and Scripts in TypeScript
@@ -112,5 +177,5 @@ moduleDetection 是项目级的总闸——不用一个个文件加 export {}，
 - [x] Declaration Files in TypeScript
 - [x] Declaration Files Can Be Modules or Scripts
 - [x] Using Declaration Files with JavaScript in TypeScript
-- [ ] Type Variables Declared Elsewhere
-- [ ] Global Scope Declarations in TypeScript
+- [x] Type Variables Declared Elsewhere
+- [x] Global Scope Declarations in TypeScript
