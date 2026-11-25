@@ -6,6 +6,7 @@
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | moduleDetection                      | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
 | target/lib                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+| skiplibcheck                         | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
 | isolatedModules/verbatimModuleSyntax |                                                                                                                   |
 
 ## 核心
