@@ -196,6 +196,24 @@ export type User = {
 [181.4-declaration-maps.problem](./181.4-declaration-maps.problem/test.ts)
 `declarationMap` 就是给编译产物 `.d.ts` 再配一份 `.d.ts.map`，让调试时“跳进类型定义”能反跳到源码 `.ts`，而不是停在生成的 `.d.ts` 上。
 
+### 多个`tsconfig.json`的作用
+
+[183-multiple-tsconfig-json-files](./183-multiple-tsconfig-json-files.problem/src/client/tsconfig.json)
+
+1. 就近原则 = 一个文件归哪个 tsconfig 管，看「离它最近的那个 tsconfig」——向上找，撞到第一个就停，不再往上。 `client可以使用document但是server中不能有document`
+2. “一个 tsconfig = 一个独立全局世界” `只给server设置的全局变量`
+
+```
+src/
+├── client/
+│   ├── index.ts        ┐
+│   └── tsconfig.json   ┘ → Program A（客户端的全局世界）
+└── server/
+    ├── index.ts        ┐
+    ├── server.d.ts     ├ → Program B（服务端的全局世界）
+    └── tsconfig.json   ┘
+```
+
 ## 目录
 
 - [x] Recommended Base Configuration
@@ -210,8 +228,8 @@ export type User = {
 - [x] Understanding lib and target in TypeScript Configuration
 - [x] Bundle Your Code for Library Use
 - [x] Navigate to Source Files Instead of Declaration Files
-- [ ] Configure JSX Support in TypeScript
-- [ ] Multiple TypeScript Configurations
-- [ ] Globals are Tied to a Single Configuration
+- [x] Configure JSX Support in TypeScript
+- [x] Multiple TypeScript Configurations
+- [x] Globals are Tied to a Single Configuration
 - [ ] Share Configuration Across Multiple tsconfig Files
 - [ ] TypeScript Project References

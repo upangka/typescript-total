@@ -11,6 +11,7 @@ export default defineConfig([
       "eslint.config.js",
       "prettier.config.js",
       "vitest.config.ts",
+      "**/*.d.ts",
     ],
   },
   js.configs.recommended,
@@ -18,7 +19,9 @@ export default defineConfig([
   {
     languageOptions: {
       parserOptions: {
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["*.d.ts"], // 放行未被 tsconfig 收编的 .d.ts
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
