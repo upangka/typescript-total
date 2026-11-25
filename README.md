@@ -50,3 +50,26 @@ tsx 是 TS 执行器：它内部用 esbuild 把 TS 秒转译成 JS 再用 Node �
 ```Shell
 npx tsx .\index.ts
 ```
+
+# vitest
+
+[package.json](./package.json)
+
+```json
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+```
+
+```Shell
+# 单独测试某个文件下的ts文件
+pnpm test:run src/14-Designing-Your-Types
+
+# 测试文件名有13的ts
+# ✓ src/14-Designing-Your-Types/213-as-in-mapped-types.test.ts (0 test) 6ms
+# ✓ src/13-Configuring-TypeScript/178.5-isolated-modules.explainer/src/types.test.ts (0 test) 6ms
+pnpm test:run 13
+```
+
+# End
