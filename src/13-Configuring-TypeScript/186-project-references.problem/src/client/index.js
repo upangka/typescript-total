@@ -1,5 +1,5 @@
-"use strict";
+"use strict"
 document.addEventListener("DOMContentLoaded", () => {
-    const app = document.querySelector("#app");
-    app.innerHTML = "Hello World!";
-});
+  const app = document.querySelector("#app")
+  app.innerHTML = "Hello World!"
+})
