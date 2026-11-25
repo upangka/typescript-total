@@ -11,6 +11,7 @@
 | noUncheckedIndexedAccess               |                                                                                                                   |
 | noEmit                                 |                                                                                                                   |
 | module/moduleResolution                |                                                                                                                   |
+| declaration/declarationMap             |                                                                                                                   |
 
 ## 核心
 
@@ -172,6 +173,29 @@ import { value, type SomeInterface } from "./module"
 import { type OnlyType } from "./side-effect"
 ```
 
+### `declaration`
+
+[181.2-creating-declaration-files.problem](./181.2-creating-declaration-files.problem/tsconfig.json)
+
+```typescript
+// index.ts
+export const myFunc = (input: string) => {}
+export type User = {
+  name: string
+}
+
+// 生成的index.d.ts
+export declare const myFunc: (input: string) => void
+export type User = {
+  name: string
+}
+```
+
+#### `declarationMap`
+
+[181.4-declaration-maps.problem](./181.4-declaration-maps.problem/test.ts)
+`declarationMap` 就是给编译产物 `.d.ts` 再配一份 `.d.ts.map`，让调试时“跳进类型定义”能反跳到源码 `.ts`，而不是停在生成的 `.d.ts` 上。
+
 ## 目录
 
 - [x] Recommended Base Configuration
@@ -183,9 +207,9 @@ import { type OnlyType } from "./side-effect"
 - [x] NodeNext vs. Preserve Module Resolution in TypeScript
 - [x] Enforcing Import Syntax
 - [x] Verbatim Module Syntax Enforces Import Type
-- [ ] Understanding lib and target in TypeScript Configuration
-- [ ] Bundle Your Code for Library Use
-- [ ] Navigate to Source Files Instead of Declaration Files
+- [x] Understanding lib and target in TypeScript Configuration
+- [x] Bundle Your Code for Library Use
+- [x] Navigate to Source Files Instead of Declaration Files
 - [ ] Configure JSX Support in TypeScript
 - [ ] Multiple TypeScript Configurations
 - [ ] Globals are Tied to a Single Configuration
