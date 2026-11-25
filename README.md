@@ -4,6 +4,8 @@
 
 # Toc
 
+## Pro Essential
+
 1. [Essential Types And Notations](./src/01-essential-types-and-annotations/README.md)
 2. [Integrated Development Environments Superpowers](./src/02-Integrated-Development-Environments-Superpowers/README.md)
 3. [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
