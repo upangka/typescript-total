@@ -2,12 +2,33 @@
 
 ## `tsconfig.json`属性汇总
 
-| 属性            | 笔记                                                                                                              |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| moduleDetection | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
-| target/lib      | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+| 属性                                 | 笔记                                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| moduleDetection                      | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
+| target/lib                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+| isolatedModules/verbatimModuleSyntax |                                                                                                                   |
 
-核心
+## 核心
+
+### isolatedModules
+
+[178.5-isolated-modules.explainer](./178.5-isolated-modules.explainer/tsconfig.json)
+
+`isolatedModules: true` 就是让 tsc 提前帮你把「`单文件转译器（esbuild/swc/Babel）看不懂、会半夜炸」的写法红出来，不让它溜到生`产。
+
+**转译器（babel / esbuild / swc / `ts.transpileModule`）** ：它 **根本不做类型检查** 。它只干一件事——把你这个文件的 TS 语法擦掉、`import`/`export` 原样留下，吐出 JS。
+
+[vite 模版](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-vanilla-ts/tsconfig.json)
+
+**`verbatimModuleSyntax` 是 `isolatedModules` 的超集；启用 `verbatimModuleSyntax` 时，`isolatedModules` 会被隐含开启。**
+
+```JSON
+{
+  "compilerOptions": {
+    "verbatimModuleSyntax": true,
+  },
+}
+```
 
 ## 目录
 

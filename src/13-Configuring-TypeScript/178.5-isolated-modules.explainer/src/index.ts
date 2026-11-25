@@ -1,10 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-declare const enum Numbers {
+const enum Numbers {
   Zero,
   One,
   Two,
 }
 
+// declare const enum Numbers {
+//   Zero,
+//   One,
+//   Two,
+// }
 const example = Numbers.Zero
 
 // It was added to support Babel:
