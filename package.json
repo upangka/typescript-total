@@ -17,6 +17,7 @@
     "@total-typescript/helpers": "^0.0.1",
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "^26.6.6",
+    "@types/react": "^19.3.2",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
     "jsdom": "^31.0.1",
@@ -27,6 +28,7 @@
     "vitest": "^5.1.1"
   },
   "dependencies": {
+    "react": "^19.3.1",
     "zod": "^4.6.7"
   }
 }

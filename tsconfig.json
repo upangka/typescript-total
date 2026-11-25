@@ -75,5 +75,6 @@
   // tsconfig 说了算的范围：只有 src 下的文件会被类型检查
   // .tsx 留给课程后期的 01-explainer.tsx
   // .js / .jsx 配合 allowJs，让根目录配置文件能被 projectService 识别
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx"],
+  "exclude": ["dist", "node_modules"]
 }

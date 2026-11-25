@@ -6,7 +6,7 @@ import { defineConfig } from "eslint/config"
 export default defineConfig([
   {
     ignores: [
-      "dist",
+      "dist/**",
       "node_modules",
       "eslint.config.js",
       "prettier.config.js",
