@@ -1,11 +1,18 @@
 # Configuring TypeScript
 
+## `tsconfig.json`属性汇总
+
+| 属性            | 笔记                                                                                                              |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| moduleDetection | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
+| target/lib      | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+
 核心
 
 ## 目录
 
-- [ ] Recommended Base Configuration
-- [ ] Understanding Isolated Modules in TypeScript
+- [x] Recommended Base Configuration
+- [x] Understanding Isolated Modules in TypeScript
 - [ ] Index Access Settings
 - [ ] Using TypeScript as a Linter
 - [ ] Module NodeNext with Extensions

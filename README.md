@@ -22,7 +22,7 @@
 
 # 快捷链接
 
-- [ts playground](https://www.typescriptlang.org/play/)
+- [ts playground](https://www.typescriptlang.org/play/v2/)
 - [totaltypescript/workshop](https://www.totaltypescript.com/workshops)
 - [My Gitee Repo](https://gitee.com/pkmer/typescript-total)
 

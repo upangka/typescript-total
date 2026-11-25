@@ -1,0 +1,11 @@
+{
+  "name": "178.5-isolated-modules.explainer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsc --watch"
+  },
+  "keywords": [],
+  "author": "Matt Pocock"
+}
