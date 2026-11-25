@@ -2,16 +2,17 @@
 
 ## `tsconfig.json`属性汇总
 
-| 属性                                     | 笔记                                                                                                           |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| moduleDetection                          | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
-| target/lib                               | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
-| skiplibcheck                             | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
-| isolatedModules/`verbatimModuleSyntax` |                                                                                                                |
-| noUncheckedIndexedAccess                 |                                                                                                                |
-| noEmit                                   |                                                                                                                |
-| module/moduleResolution                  |                                                                                                                |
-| declaration/declarationMap               |                                                                                                                |
+| 属性                                   | 笔记                                                                                                              |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| moduleDetection                        | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
+| target/lib                             | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+| skiplibcheck                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
+| isolatedModules/`verbatimModuleSyntax` |                                                                                                                   |
+| noUncheckedIndexedAccess               |                                                                                                                   |
+| noEmit                                 |                                                                                                                   |
+| module/moduleResolution                |                                                                                                                   |
+| declaration/declarationMap             |                                                                                                                   |
+| composite                              |                                                                                                                   |
 
 ## 核心
 
@@ -60,13 +61,13 @@ TS 本来是干两活的——给 JS 加类型 + 编译成 JS。这里让你把�
 
 ### module vs moduleResolution
 
-| 特性                                 | `module: "NodeNext"`                                                       | `module: "ESNext"`                                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| **设计目标**                   | **忠实模拟 Node.js 的模块行为** ，确保编译后的代码能在 Node 中直接运行 | **仅表示使用最新的 ECMAScript 模块语法** ，不规定模块如何被解析或加载。 |
-| **适用场景**                   | **Node.js 项目** （直接运行`tsc`编译产物或使用`ts-node`）          | **打包器项目** （Vite, webpack, esbuild）或浏览器原生 ES 模块           |
-| **相对导入扩展名**             | **必须显式添加`.js`扩展名** （即使源文件是`.ts`）                  | **允许省略扩展名** ，由打包器负责解析。                                 |
-| **`.mts`/`.cts`文件**      | **严格区分** ，并据此输出 ESM 或 CJS 格式的代码                        | **不特殊处理** ，`.mts`/`.cts`的语义不会被`ESNext`单独识别        |
-| **隐含的`moduleResolution`** | 自动设为`"nodenext"` ，严格遵循 Node 的解析算法。                         | 无隐含值，**通常需手动搭配`"bundler"`** （打包器场景）。              |
+| 特性                         | `module: "NodeNext"`                                                   | `module: "ESNext"`                                                      |
+| ---------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **设计目标**                 | **忠实模拟 Node.js 的模块行为** ，确保编译后的代码能在 Node 中直接运行 | **仅表示使用最新的 ECMAScript 模块语法** ，不规定模块如何被解析或加载。 |
+| **适用场景**                 | **Node.js 项目** （直接运行`tsc`编译产物或使用`ts-node`）              | **打包器项目** （Vite, webpack, esbuild）或浏览器原生 ES 模块           |
+| **相对导入扩展名**           | **必须显式添加`.js`扩展名** （即使源文件是`.ts`）                      | **允许省略扩展名** ，由打包器负责解析。                                 |
+| **`.mts`/`.cts`文件**        | **严格区分** ，并据此输出 ESM 或 CJS 格式的代码                        | **不特殊处理** ，`.mts`/`.cts`的语义不会被`ESNext`单独识别              |
+| **隐含的`moduleResolution`** | 自动设为`"nodenext"` ，严格遵循 Node 的解析算法。                      | 无隐含值，**通常需手动搭配`"bundler"`** （打包器场景）。                |
 
 #### NodeNext
 
@@ -74,12 +75,12 @@ TS 本来是干两活的——给 JS 加类型 + 编译成 JS。这里让你把�
 
 > Node.js 的“模块行为”如下:
 
-| **文件后缀** | **最近的 package.json`type`字段** | **运行时身份** | **产物后缀**        |
-| ------------------ | ----------------------------------------- | -------------------- | ------------------------- |
-| `.ts`            | 无 /`commonjs`                          | **CJS**        | `.js`（内容用 require） |
-| `.ts`            | `module`                                | **ESM**        | `.js`（内容用 import）  |
-| `.mts`           | **无视 type**                       | **强制 ESM**   | **`.mjs`**        |
-| `.cts`           | **无视 type**                       | **强制 CJS**   | **`.cjs`**        |
+| **文件后缀** | **最近的 package.json`type`字段** | **运行时身份** | **产物后缀**            |
+| ------------ | --------------------------------- | -------------- | ----------------------- |
+| `.ts`        | 无 /`commonjs`                    | **CJS**        | `.js`（内容用 require） |
+| `.ts`        | `module`                          | **ESM**        | `.js`（内容用 import）  |
+| `.mts`       | **无视 type**                     | **强制 ESM**   | **`.mjs`**              |
+| `.cts`       | **无视 type**                     | **强制 CJS**   | **`.cjs`**              |
 
 第二个就是: `相对导入必须写完整扩展名，比如 ./utils.js，不能写 ./utils；`
 
@@ -132,12 +133,12 @@ import { dog } from "./animals.js"
 
 #### moduleResolution
 
-| **场景**             | **module** | **moduleResolution** |
-| -------------------------- | ---------------- | -------------------------- |
-| Node 服务 / npm 库         | `NodeNext`     | `NodeNext`（自动隐含）   |
-| Vite / Next / Webpack 前端 | `Preserve`     | `Bundler`（自动隐含）    |
-| 老前端项目（历史包袱）     | `ESNext`       | `Bundler`（手动配）      |
-| Node ≤ 12 老古董          | `CommonJS`     | `node10`（已废弃，别碰） |
+| **场景**                   | **module** | **moduleResolution**     |
+| -------------------------- | ---------- | ------------------------ |
+| Node 服务 / npm 库         | `NodeNext` | `NodeNext`（自动隐含）   |
+| Vite / Next / Webpack 前端 | `Preserve` | `Bundler`（自动隐含）    |
+| 老前端项目（历史包袱）     | `ESNext`   | `Bundler`（手动配）      |
+| Node ≤ 12 老古董           | `CommonJS` | `node10`（已废弃，别碰） |
 
 ### `verbatimModuleSyntax`
 
@@ -261,11 +262,11 @@ src/
 }
 ```
 
-| **字段**               | **作用**                                                                    |
-| ---------------------------- | --------------------------------------------------------------------------------- |
-| `"files": []`              | **故意留空** ——声明「本文件不编译任何源码」，只当指挥官                   |
-| `"references"`             | 列出**子项目** （client、server），告诉 tsc「构建时要按依赖顺序去构建它们」 |
-| 根目录 + 子目录各带 tsconfig | 典型的「一个解决方案统管多个子工程」结构                                          |
+| **字段**                     | **作用**                                                                    |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `"files": []`                | **故意留空** ——声明「本文件不编译任何源码」，只当指挥官                     |
+| `"references"`               | 列出**子项目** （client、server），告诉 tsc「构建时要按依赖顺序去构建它们」 |
+| 根目录 + 子目录各带 tsconfig | 典型的「一个解决方案统管多个子工程」结构                                    |
 
 ---
 
@@ -303,20 +304,20 @@ package.json `tsc -b --watch` 要有b，这是build mode
 
 ## 目录
 
-- [X] Recommended Base Configuration
-- [X] Understanding Isolated Modules in TypeScript
-- [X] Index Access Settings
-- [X] Using TypeScript as a Linter
-- [X] Module NodeNext with Extensions
-- [X] The moduleResolution Option in tsconfig.json
-- [X] NodeNext vs. Preserve Module Resolution in TypeScript
-- [X] Enforcing Import Syntax
-- [X] Verbatim Module Syntax Enforces Import Type
-- [X] Understanding lib and target in TypeScript Configuration
-- [X] Bundle Your Code for Library Use
-- [X] Navigate to Source Files Instead of Declaration Files
-- [X] Configure JSX Support in TypeScript
-- [X] Multiple TypeScript Configurations
-- [X] Globals are Tied to a Single Configuration
-- [X] Share Configuration Across Multiple tsconfig Files
-- [X] TypeScript Project References
+- [x] Recommended Base Configuration
+- [x] Understanding Isolated Modules in TypeScript
+- [x] Index Access Settings
+- [x] Using TypeScript as a Linter
+- [x] Module NodeNext with Extensions
+- [x] The moduleResolution Option in tsconfig.json
+- [x] NodeNext vs. Preserve Module Resolution in TypeScript
+- [x] Enforcing Import Syntax
+- [x] Verbatim Module Syntax Enforces Import Type
+- [x] Understanding lib and target in TypeScript Configuration
+- [x] Bundle Your Code for Library Use
+- [x] Navigate to Source Files Instead of Declaration Files
+- [x] Configure JSX Support in TypeScript
+- [x] Multiple TypeScript Configurations
+- [x] Globals are Tied to a Single Configuration
+- [x] Share Configuration Across Multiple tsconfig Files
+- [x] TypeScript Project References
