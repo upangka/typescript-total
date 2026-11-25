@@ -8,6 +8,7 @@
 | target/lib                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
 | skiplibcheck                         | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
 | isolatedModules/verbatimModuleSyntax |                                                                                                                   |
+| noUncheckedIndexedAccess             |                                                                                                                   |
 
 ## 核心
 
@@ -31,11 +32,15 @@
 }
 ```
 
+### `noUncheckedIndexedAccess`
+
+加了之后，`TS` 对所有索引访问（`array[i]、obj[key]`）都会自动在类型里补一个 `undefined`
+
 ## 目录
 
 - [x] Recommended Base Configuration
 - [x] Understanding Isolated Modules in TypeScript
-- [ ] Index Access Settings
+- [x] Index Access Settings
 - [ ] Using TypeScript as a Linter
 - [ ] Module NodeNext with Extensions
 - [ ] The moduleResolution Option in tsconfig.json
