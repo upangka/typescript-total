@@ -9,10 +9,11 @@
 | skiplibcheck                         | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
 | isolatedModules/verbatimModuleSyntax |                                                                                                                   |
 | noUncheckedIndexedAccess             |                                                                                                                   |
+| noEmit                               |                                                                                                                   |
 
 ## 核心
 
-### isolatedModules
+### `isolatedModules`
 
 [178.5-isolated-modules.explainer](./178.5-isolated-modules.explainer/tsconfig.json)
 
@@ -36,12 +37,58 @@
 
 加了之后，`TS` 对所有索引访问（`array[i]、obj[key]`）都会自动在类型里补一个 `undefined`
 
+[179-no-unchecked-indexed-access.problem](./179-no-unchecked-indexed-access.problem/tsconfig.json)
+
+### `noEmit`
+
+> Using TypeScript as a Linter
+> emit的中文是生成 / 输出
+
+TS 本来是干两活的——给 JS 加类型 + 编译成 JS。这里让你把“编译成 JS”这活扔给别人（esbuild/Vite）
+
+`noEmit: true` —— 只报错，不吐 JS。TS 从一个“编译器”退化成一个“只管挑错的工具”。编译交给更快的家伙，检查交给 TS。
+
+```JSON
+{
+  "compilerOptions": {
+    "noEmit": true,
+  }
+}
+```
+
+### module vs moduleResolution
+
+| 特性                         | `module: "NodeNext"`                                                   | `module: "ESNext"`                                                      |
+| ---------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **设计目标**                 | **忠实模拟 Node.js 的模块行为** ，确保编译后的代码能在 Node 中直接运行 | **仅表示使用最新的 ECMAScript 模块语法** ，不规定模块如何被解析或加载。 |
+| **适用场景**                 | **Node.js 项目** （直接运行`tsc`编译产物或使用`ts-node`）              | **打包器项目** （Vite, webpack, esbuild）或浏览器原生 ES 模块           |
+| **相对导入扩展名**           | **必须显式添加`.js`扩展名** （即使源文件是`.ts`）                      | **允许省略扩展名** ，由打包器负责解析。                                 |
+| **`.mts`/`.cts`文件**        | **严格区分** ，并据此输出 ESM 或 CJS 格式的代码                        | **不特殊处理** ，`.mts`/`.cts`的语义不会被`ESNext`单独识别              |
+| **隐含的`moduleResolution`** | 自动设为`"nodenext"` ，严格遵循 Node 的解析算法。                      | 无隐含值，**通常需手动搭配`"bundler"`** （打包器场景）。                |
+
+#### NodeNext
+
+**NodeNext模拟 Node.js 的模块行为** ，确保编译后的代码能在 Node 中直接运行
+
+| **文件后缀** | **最近的 package.json`type`字段** | **运行时身份** | **产物后缀**            |
+| ------------ | --------------------------------- | -------------- | ----------------------- |
+| `.ts`        | 无 /`commonjs`                    | **CJS**        | `.js`（内容用 require） |
+| `.ts`        | `module`                          | **ESM**        | `.js`（内容用 import）  |
+| `.mts`       | **无视 type**                     | **强制 ESM**   | **`.mjs`**              |
+| `.cts`       | **无视 type**                     | **强制 CJS**   | **`.cjs`**              |
+
+#### esnext
+
+官方的推荐配置是 `"module": "esnext"` 配合 `"moduleResolution": "bundler"`，这告诉 TypeScript：“你只负责类型检查和语法转换，模块解析交给打包器处理”。
+
+此时，`tsc` 通常只用于生成类型声明（`noEmit` 或 `emitDeclarationOnly`），实际的代码转换由打包器完成。
+
 ## 目录
 
 - [x] Recommended Base Configuration
 - [x] Understanding Isolated Modules in TypeScript
 - [x] Index Access Settings
-- [ ] Using TypeScript as a Linter
+- [x] Using TypeScript as a Linter
 - [ ] Module NodeNext with Extensions
 - [ ] The moduleResolution Option in tsconfig.json
 - [ ] NodeNext vs. Preserve Module Resolution in TypeScript

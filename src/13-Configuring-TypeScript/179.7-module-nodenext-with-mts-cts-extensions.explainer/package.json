@@ -1,0 +1,9 @@
+{
+  "name": "179.7-module-nodenext-with-mts-cts-extensions.explainer",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch"
+  }
+}
