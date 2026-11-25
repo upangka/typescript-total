@@ -2,15 +2,15 @@
 
 ## `tsconfig.json`属性汇总
 
-| 属性                                 | 笔记                                                                                                              |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| moduleDetection                      | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
-| target/lib                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
-| skiplibcheck                         | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
-| isolatedModules/verbatimModuleSyntax |                                                                                                                   |
-| noUncheckedIndexedAccess             |                                                                                                                   |
-| noEmit                               |                                                                                                                   |
-| module/moduleResolution              |                                                                                                                   |
+| 属性                                   | 笔记                                                                                                              |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| moduleDetection                        | [11-Modules-Scripts-and-Declaration-Files](../11-Modules-Scripts-and-Declaration-Files/README.md#moduledetection) |
+| target/lib                             | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#lib)                                           |
+| skiplibcheck                           | [12-Types-You-Dont-Control](../12-Types-You-Dont-Control/README.md#skiplibcheck不检查dts)                         |
+| isolatedModules/`verbatimModuleSyntax` |                                                                                                                   |
+| noUncheckedIndexedAccess               |                                                                                                                   |
+| noEmit                                 |                                                                                                                   |
+| module/moduleResolution                |                                                                                                                   |
 
 ## 核心
 
@@ -137,6 +137,40 @@ import { dog } from "./animals.js"
 | Vite / Next / Webpack 前端 | `Preserve` | `Bundler`（自动隐含）    |
 | 老前端项目（历史包袱）     | `ESNext`   | `Bundler`（手动配）      |
 | Node ≤ 12 老古董           | `CommonJS` | `node10`（已废弃，别碰） |
+
+### `verbatimModuleSyntax`
+
+> 对于module是NodeNext的情况
+
+默认情况（`verbatimModuleSyntax: false`）：TypeScript 会充当翻译官。如果你在会被编译为 CJS 的文件里写了 ESM 的 import，它会帮你改写成 require()。
+
+开启后（verbatimModuleSyntax: true）：TypeScript 不再翻译。如果它判断当前文件是 CommonJS（CJS），而你又写了 ESM 的 import 或 export 语法，它会直接报错 TS1286，而不是帮你转换。
+
+[180.4-verbatim-module-syntax-enforces-proper-import-syntax.problem](./180.4-verbatim-module-syntax-enforces-proper-import-syntax.problem/src/example.cts)
+
+---
+
+> 核心规则：是否带 type 修饰符
+
+[index.ts](./180.4-verbatim-module-syntax-enforces-proper-import-syntax.problem/src/index.ts)
+
+开启该选项后，规则变得非常清晰：
+
+1. **不带 `type` 修饰符的导入/导出** ：**原样保留**在输出的 JavaScript 中。
+2. **带 `type` 修饰符的导入/导出** ： **完全删除** ，不生成任何 JavaScript 代码。
+
+它强制你显式声明一个导入是“仅用于类型”还是“运行时值”。
+
+```typescript
+// 会被完全删除（不产生任何 JS 代码）
+import type { SomeType } from "./types"
+
+// 会被改写为 import { value } from "./module"（type 部分被移除）
+import { value, type SomeInterface } from "./module"
+
+// 会保留为 import {} from "./side-effect"（仅保留副作用）
+import { type OnlyType } from "./side-effect"
+```
 
 ## 目录
 
