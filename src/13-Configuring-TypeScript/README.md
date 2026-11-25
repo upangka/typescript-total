@@ -123,11 +123,20 @@ import { dog } from "./animals.ts"
 import { dog } from "./animals.js"
 ```
 
-#### esnext
+#### ESNext
 
 官方的推荐配置是 `"module": "esnext"` 配合 `"moduleResolution": "bundler"`，这告诉 TypeScript：“你只负责类型检查和语法转换，模块解析交给打包器处理”。
 
 此时，`tsc` 通常只用于生成类型声明（`noEmit` 或 `emitDeclarationOnly`），实际的代码转换由打包器完成。
+
+#### moduleResolution
+
+| **场景**                   | **module** | **moduleResolution**     |
+| -------------------------- | ---------- | ------------------------ |
+| Node 服务 / npm 库         | `NodeNext` | `NodeNext`（自动隐含）   |
+| Vite / Next / Webpack 前端 | `Preserve` | `Bundler`（自动隐含）    |
+| 老前端项目（历史包袱）     | `ESNext`   | `Bundler`（手动配）      |
+| Node ≤ 12 老古董           | `CommonJS` | `node10`（已废弃，别碰） |
 
 ## 目录
 
@@ -136,10 +145,10 @@ import { dog } from "./animals.js"
 - [x] Index Access Settings
 - [x] Using TypeScript as a Linter
 - [x] Module NodeNext with Extensions
-- [ ] The moduleResolution Option in tsconfig.json
-- [ ] NodeNext vs. Preserve Module Resolution in TypeScript
-- [ ] Enforcing Import Syntax
-- [ ] Verbatim Module Syntax Enforces Import Type
+- [x] The moduleResolution Option in tsconfig.json
+- [x] NodeNext vs. Preserve Module Resolution in TypeScript
+- [x] Enforcing Import Syntax
+- [x] Verbatim Module Syntax Enforces Import Type
 - [ ] Understanding lib and target in TypeScript Configuration
 - [ ] Bundle Your Code for Library Use
 - [ ] Navigate to Source Files Instead of Declaration Files
