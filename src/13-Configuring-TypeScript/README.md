@@ -10,6 +10,7 @@
 | isolatedModules/verbatimModuleSyntax |                                                                                                                   |
 | noUncheckedIndexedAccess             |                                                                                                                   |
 | noEmit                               |                                                                                                                   |
+| module/moduleResolution              |                                                                                                                   |
 
 ## 核心
 
@@ -70,12 +71,57 @@ TS 本来是干两活的——给 JS 加类型 + 编译成 JS。这里让你把�
 
 **NodeNext模拟 Node.js 的模块行为** ，确保编译后的代码能在 Node 中直接运行
 
+> Node.js 的“模块行为”如下:
+
 | **文件后缀** | **最近的 package.json`type`字段** | **运行时身份** | **产物后缀**            |
 | ------------ | --------------------------------- | -------------- | ----------------------- |
 | `.ts`        | 无 /`commonjs`                    | **CJS**        | `.js`（内容用 require） |
 | `.ts`        | `module`                          | **ESM**        | `.js`（内容用 import）  |
 | `.mts`       | **无视 type**                     | **强制 ESM**   | **`.mjs`**              |
 | `.cts`       | **无视 type**                     | **强制 CJS**   | **`.cjs`**              |
+
+第二个就是: `相对导入必须写完整扩展名，比如 ./utils.js，不能写 ./utils；`
+
+##### package.json是node宪法
+
+🕵️ Node.js 的“向上查找”机制 (Directory Traversal)
+
+当在 `dist` 目录下敲下 `node main.js` 时，Node.js 看到 `main.js` 的后缀是 `.js`。它的脑子里立刻跳出一个问题：
+
+> “这到底是一个 CommonJS 文件，还是一个 ES Module 文件？”
+
+为了回答这个问题，Node.js 会执行以下标准动作：
+
+1. 先看当前目录（`dist`）下有没有 `package.json`。
+2. 没找到？ **去上一级目录找！** （也就是你项目的根目录）。
+3. 找到根目录的 `package.json`，读取里面的 `"type"` 字段。
+
+[179.7-module-nodenext-with-mts-cts-extensions.explainer1](./179.7-module-nodenext-with-mts-cts-extensions.explainer1/package.json)
+
+##### import ts文件
+
+相比于导入js文件，TS 5.7+
+
+[179.8-module-nodenext-with-mts-cts-extensions.explainer2](./179.8-module-nodenext-with-mts-cts-extensions.explainer2/tsconfig.json)
+
+```json
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "allowImportingTsExtensions": true, // 允许 import 写 .ts
+    "rewriteRelativeImportExtensions": true // 编译时把 .ts 改写成 .js
+  }
+}
+```
+
+这样配置以后
+
+```typescript
+// main.ts
+import { dog } from "./animals.ts"
+// tsc处理之后会变成 main.js
+import { dog } from "./animals.js"
+```
 
 #### esnext
 
@@ -89,7 +135,7 @@ TS 本来是干两活的——给 JS 加类型 + 编译成 JS。这里让你把�
 - [x] Understanding Isolated Modules in TypeScript
 - [x] Index Access Settings
 - [x] Using TypeScript as a Linter
-- [ ] Module NodeNext with Extensions
+- [x] Module NodeNext with Extensions
 - [ ] The moduleResolution Option in tsconfig.json
 - [ ] NodeNext vs. Preserve Module Resolution in TypeScript
 - [ ] Enforcing Import Syntax

@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    /**
+     * For when you're using 'tsc' to transpile:
+     */
+    "module": "NodeNext",
+    "allowImportingTsExtensions": true, // 允许 import 写 .ts
+    "rewriteRelativeImportExtensions": true, // 编译时把 .ts 改写成 .js
+    // implies: "moduleResolution": "NodeNext",
+    /**
+     * For when another bundler is transpiling your code:
+     */
+    // "module": "Preserve",
+    // implies: "moduleResolution": "Bundler",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  }
+}
