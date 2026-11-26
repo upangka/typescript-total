@@ -28,6 +28,16 @@
 
 ---
 
+## Advanced TypeScript Patterns
+
+<div align="center">
+  <img src="./images/advanced-typescript-patterns.png" style="width: 60%;" alt="Advanced TypeScript Patterns">
+</div>
+
+1. [Branded Types](./src/Advanced-TypeScript-Patterns/01-Branded-Types/README.md)
+2. [Globals](./src/Advanced-TypeScript-Patterns/02-Globals/README.md)
+3. [Type Predicates and Assertion Functions](./src/Advanced-TypeScript-Patterns/03-Type-Predicates-and-Assertion-Functions/README.md)
+
 # 快捷链接
 
 - [ts playground](https://www.typescriptlang.org/play/v2/)
