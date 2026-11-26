@@ -203,6 +203,39 @@ async (...args: TArgs) => { ... }
 ()                           ↔   []   （空元组 = 无参）
 ```
 
+### 类型谓词(Type Predicate)
+
+[221-type-predicates](./221-type-predicates.test.ts)
+
+「这个函数返回 `true` 时，TS 就把 `参数名` 收窄成 `类型`」
+
+**关键认知** ：这个函数的 **真实返回值是 `boolean`** （函数体最后 `return` 的一定是真/假）。但你在类型层**声明**它返回 `value is {...}`——等于告诉 TS：
+
+> 「我这个函数不光返回真假， **当你拿到 `true` 时，请顺手把 `value` 当成 `{ data: { id: string } }` 来用** 。」
+
+```typescript
+const hasDataAndId = (
+  value: unknown,
+): value is { data: { id: string } } => { ... }
+//  ↑     ↑      └────────┬────────┘
+//  参数名  谓词关键字      收窄目标类型
+```
+
+**这就是它跟普通 `boolean` 函数的本质区别** ——普通 `boolean` 返回 `true` 啥也不会发生；类型谓词返回 `true`，调用处那个变量就被**收窄**了。
+
+Unsafe不安全，因为没有`keep in sync`，如果写成下面这样，虽然骗过了TS的检查，但是在运行的时候会报错。（最大的坑：TS 完全信任你，不校验函数体）
+
+```typescript
+// Unsafe不安全，因为没有keep in sync
+const hasDataAndId = (
+  value: unknown,
+): value is {
+  data: {
+    id: string
+  }
+} => true
+```
+
 ## 目录
 
 - [x] Introduction to the Utilities Folder
