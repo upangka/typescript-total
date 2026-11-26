@@ -42,6 +42,7 @@
 
 - [ts playground](https://www.typescriptlang.org/play/v2/)
 - [totaltypescript/workshop](https://www.totaltypescript.com/workshops)
+- [The Modern JavaScript](https://javascript.info/)
 - [My Gitee Repo](https://gitee.com/pkmer/typescript-total)
 
 # vscode常用command

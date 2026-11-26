@@ -30,9 +30,27 @@ type InputsType = Record<
 >
 ```
 
-### `typeof`
+### `typeof`👍
 
 `typeof` 不是 JS 的 `typeof`（那个返回 "object" 等类型的字符串），是 TS 的`类型查询` [126-typeof-keyword.test.ts](./126-typeof-keyword.test.ts)
+
+`typeof`就像是一个时空之门：连通着值系统和类型系统
+
+```typescript
+// index.ts
+const id = Symbol("user id")
+// 类型系统
+type extype = typeof id
+// 值系统
+const exvalue = typeof id
+
+// -----------------------------------
+
+//  转换后
+const id = Symbol("user id")
+// 值系统
+const exvalue = typeof id
+```
 
 1. `typeof` work on value
 2. `keyof` work on type

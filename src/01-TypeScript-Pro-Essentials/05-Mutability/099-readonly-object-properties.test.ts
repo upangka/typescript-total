@@ -11,3 +11,5 @@ const updateUser = (user: User) => {
   // @ts-expect-error Should not be able to modify readonly
   user.id = 1
 }
+
+export {}
