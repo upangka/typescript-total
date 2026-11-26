@@ -4,7 +4,7 @@
 
 # Toc
 
-## Pro Essential
+## TypeScript Pro Essential
 
 <div align="center">
   <img src="./images/ts-pro-essential.png" style="width: 60%;" alt="TypeScript Pro Essentials">
