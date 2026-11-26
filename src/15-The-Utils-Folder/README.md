@@ -36,7 +36,7 @@ const createStringMap = <T = string>() => {
 }
 ```
 
-#### TS推断类型
+### 泛型函数TS推断类型
 
 把 `T` 挂到入参上，TS 立刻就能从传的数组自动反推出 `T`——再也不用写 `uniqueArray<number>(...)` 了
 
@@ -56,7 +56,7 @@ const result = uniqueArray([1, 1, 2, 3, 4, 4, 5])
 const result = uniqueArray(["a", "b", "b", "c", "c", "c"])
 ```
 
-#### constraint类型参数
+### constraint类型参数
 
 [218-type-parameter-constraints-with-generic-functions](./218-type-parameter-constraints-with-generic-functions.test.ts)
 
@@ -72,14 +72,52 @@ const addCodeToError = <TError extends { message: string; code?: number }>(
 }
 ```
 
-高阶函数
+### ✅️Combining 泛型函数+泛型类型
+
+[219-combining-generic-types-with-generic-functions](./219-combining-generic-types-with-generic-functions.test.ts)
+
+```TypeScript
+// 泛型类型
+type PromiseFunc<T> = () => Promise<T>
+
+// 泛型函数，这里是一个高阶函数，👍接受一个函数，并返回一个新的函数👍
+const safeFunction =
+  <T>(func: PromiseFunc<T>) =>
+  async () => {
+    try {
+      const result = await func()
+      return result
+    } catch (e) {
+      if (e instanceof Error) {
+        return e
+      }
+      throw e
+    }
+  }
+```
+
+> 把一个「泛型类型」当作「泛型函数」的入参/出参约束来用，而且两边用同一个类型参数 `TReturn` **贯通**——函数从实参抓到 `TReturn`，喂给 `PromiseFunc<TReturn>` 去约束入参，一路不丢。
+
+```TypeScript
+// const fnex: () => Promise<number | Error>
+const fnex = safeFunction(async () => 123)
+
+safeFunction(async () => 123)
+//           ↑ 实参返回 number
+//  → 泛型函数推断 TReturn = number
+//  → 顺手喂给 PromiseFunc<number>
+//  → 入参被约束成 () => Promise<number>
+//  → 返回值推断成 () => Promise<number | Error>
+```
+
+#### 补充：JS的高阶函数
 
 ```JavaScript
 // 高阶函数
 const f = (start) => () => console.log(start++)
 ```
 
-一个更复杂的案例 [currying.js](./currying.js) 带有`async`
+一个更复杂的案例 [currying.js](./currying.js) 带有`async`，吃进一个函数，返回一个新函数
 
 ```JavaScript
 const f = (callback) => async () => await callback()
@@ -103,7 +141,7 @@ console.log(r) // node currying.js 1秒之后输出 3
 - [x] Default Parameter Types for Generic Functions
 - [x] Inference in Generic Functions
 - [x] Type Parameter Constraints with Generic Functions
-- [ ] Combining Generic Types with Generic Functions
+- [x] Combining Generic Types with Generic Functions
 - [ ] Multiple Type Arguments in Generic Functions
 - [ ] Using Type Predicates to Create Reusable Type Guards
 - [ ] Understanding Assertion Functions in TypeScript

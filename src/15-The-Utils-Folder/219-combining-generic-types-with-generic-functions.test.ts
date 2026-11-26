@@ -1,8 +1,10 @@
 import { Equal, Expect } from "@total-typescript/helpers"
 import { expect, it } from "vitest"
 
+// 泛型类型
 type PromiseFunc<T> = () => Promise<T>
 
+// 泛型函数，这里是一个高阶函数
 const safeFunction =
   <T>(func: PromiseFunc<T>) =>
   async () => {
