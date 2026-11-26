@@ -6,21 +6,27 @@
 
 ## Pro Essential
 
-1. [Essential Types And Notations](./src/01-essential-types-and-annotations/README.md)
-2. [Integrated Development Environments Superpowers](./src/02-Integrated-Development-Environments-Superpowers/README.md)
-3. [Union And Narrowing](./src/03-Unions-and-Narrowing/README.md)
-4. [Objects](./src/04-Objects/README.md)
-5. [Mutability](./src/05-Mutability/README.md)
-6. [Typescript Classes](./src/06-Typescript-Classes/README.md)
-7. [TypeScript Only Features](./src/07-TypeScript-Only-Features/README.md)
-8. [Deriving Types From Values](./src/08-Deriving-Types-From-Values/README.md)
-9. [Annotations and Assertions](./src/09-Annotations-and-Assertions/README.md)
-10. [The Weird Parts of TypeScript](./src/10-The-Weird-Parts-of-TypeScript/README.md)
-11. [Modules Scripts and Declaration Files](./src/11-Modules-Scripts-and-Declaration-Files/README.md)
-12. [Types You Don&#39;t Control](./src/12-Types-You-Dont-Control/README.md)
-13. [Configuring TypeScript](./src/13-Configuring-TypeScript/README.md)
-14. [Designing Your Types](./src/14-Designing-Your-Types/README.md)
-15. [The Utils Folder](./src/15-The-Utils-Folder/README.md)
+<div align="center">
+  <img src="./images/ts-pro-essential.png" style="width: 60%;" alt="TypeScript Pro Essentials">
+</div>
+
+1. [Essential Types And Notations](./src/01-TypeScript-Pro-Essentials/01-essential-types-and-annotations/README.md)
+2. [Integrated Development Environments Superpowers](./src/01-TypeScript-Pro-Essentials/02-Integrated-Development-Environments-Superpowers/README.md)
+3. [Union And Narrowing](./src/01-TypeScript-Pro-Essentials/03-Unions-and-Narrowing/README.md)
+4. [Objects](./src/01-TypeScript-Pro-Essentials/04-Objects/README.md)
+5. [Mutability](./src/01-TypeScript-Pro-Essentials/05-Mutability/README.md)
+6. [Typescript Classes](./src/01-TypeScript-Pro-Essentials/06-Typescript-Classes/README.md)
+7. [TypeScript Only Features](./src/01-TypeScript-Pro-Essentials/07-TypeScript-Only-Features/README.md)
+8. [Deriving Types From Values](./src/01-TypeScript-Pro-Essentials/08-Deriving-Types-From-Values/README.md)
+9. [Annotations and Assertions](./src/01-TypeScript-Pro-Essentials/09-Annotations-and-Assertions/README.md)
+10. [The Weird Parts of TypeScript](./src/01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md)
+11. [Modules Scripts and Declaration Files](./src/01-TypeScript-Pro-Essentials/11-Modules-Scripts-and-Declaration-Files/README.md)
+12. [Types You Don&#39;t Control](./src/01-TypeScript-Pro-Essentials/12-Types-You-Dont-Control/README.md)
+13. [Configuring TypeScript](./src/01-TypeScript-Pro-Essentials/13-Configuring-TypeScript/README.md)
+14. [Designing Your Types](./src/01-TypeScript-Pro-Essentials/14-Designing-Your-Types/README.md)
+15. [The Utils Folder](./src/01-TypeScript-Pro-Essentials/15-The-Utils-Folder/README.md)
+
+---
 
 # 快捷链接
 
