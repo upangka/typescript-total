@@ -18,7 +18,7 @@ code
 
 #### `interface`
 
-[082-extend-object-using-interfaces.test.ts](./082-extend-object-using-interfaces.test.ts) **缺点：** 如果有多个同名的`interface`会导致覆盖,而不是报错
+[082-extend-object-using-interfaces.test.ts](./082-extend-object-using-interfaces.test.ts) **副作用：** 如果有多个同名的`interface`会合并
 
 ### 索引签名（`Index Signature`）
 

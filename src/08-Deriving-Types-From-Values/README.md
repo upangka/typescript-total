@@ -42,6 +42,21 @@ type Configurations = typeof configurations
 type Environment = keyof Configurations
 ```
 
+`typeof`只能用作标示符，不能作用在运算
+
+```typescript
+type Ex = typeof (Promise.resolve(3))
+//               ↑ 括号 + 函数调用 = 表达式，不是名字 → 炸❌
+
+const p = Promise.resolve(3)   // 值先落到一个名字上
+type Ex = typeof p             // ✅ Promise<number>
+
+//  类型层 typeof：类型查询，只吃标识符，返回类型
+type Ex = typeof p            // ✅ p 是名字
+type Ex = typeof (1 + 2)      // ❌ 表达式，炸
+type Ex = typeof (foo())      // ❌ 函数调用，炸
+```
+
 ### Class作为类型
 
 类名本身就是类型（TS 里 class 声明同时产生“值”和“类型”两个身份） [129-classes-cross-value-and-type-world.test.ts](./129-classes-cross-value-and-type-world.test.ts)

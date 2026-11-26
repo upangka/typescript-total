@@ -19,6 +19,11 @@ const safeFunction =
     }
   }
 
+// safeFunction(() => Promise.resolve(3))
+
+const r = Promise.resolve(3)
+type Ex = typeof r
+
 it("should return an error if the function throws", async () => {
   const func = safeFunction(async () => {
     if (Math.random() > 0.5) {

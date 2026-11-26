@@ -98,6 +98,8 @@ const safeFunction =
 
 > 把一个「泛型类型」当作「泛型函数」的入参/出参约束来用，而且两边用同一个类型参数 `TReturn` **贯通**——函数从实参抓到 `TReturn`，喂给 `PromiseFunc<TReturn>` 去约束入参，一路不丢。
 
+`贯通`是关键词。看 `TReturn` 的流动：
+
 ```TypeScript
 // const fnex: () => Promise<number | Error>
 const fnex = safeFunction(async () => 123)
@@ -108,6 +110,22 @@ safeFunction(async () => 123)
 //  → 顺手喂给 PromiseFunc<number>
 //  → 入参被约束成 () => Promise<number>
 //  → 返回值推断成 () => Promise<number | Error>
+```
+
+---
+
+```
+你传入:  async () => 123           类型 () => Promise<number>
+                  │
+                  ▼ 被 PromiseFunc<number> 约束（箭头①）
+        safeFunction 的函数体
+                  │
+     ┌────────────┴────────────┐
+  try: return result          catch: return e
+     │ (number)                  │ (Error)
+     └────────────┬────────────┘
+                  ▼ 两条 return 合并（箭头②）
+返回新函数: () => Promise<number | Error>
 ```
 
 #### 补充：JS的高阶函数
@@ -134,6 +152,57 @@ let r = await f(
 console.log(r) // node currying.js 1秒之后输出 3
 ```
 
+### `...args: TArgs`参数列表也能被推断
+
+`TArgs extends unknown[]`约束类型 + rest 参数 `...args: TArgs`展开
+
+[220-multiple-type-arguments-in-generic-functions](./220-multiple-type-arguments-in-generic-functions.test.ts)
+
+```TypeScript
+type PromiseFunc<TArgs extends unknown[], TResult> = (
+  ...args: TArgs
+) => Promise<TResult>
+
+const safeFunction =
+  <TArgs extends unknown[], TResult>(func: PromiseFunc<TArgs, TResult>) =>
+  async (...args: TArgs) => {
+    try {
+      const result = await func(...args)
+      return result
+    } catch (e) {
+      if (e instanceof Error) {
+        return e
+      }
+      throw e
+    }
+  }
+```
+
+类型推断：`(name: string, id: number) => Promise<string | Error>` 传递进去的参数，TS原样推断出来了
+
+```typescript
+// typeof func 是 const func: (name: string, id: number) => Promise<string | Error>
+const func = safeFunction((name: string, id: number) => {
+  return Promise.resolve(`hello ${name} - ${id}`)
+})
+```
+
+关键点在`...args`:
+
+```typescript
+async (...args: TArgs) => { ... }
+//     ↑↑ 这个 ... 就是关键：把元组「展开」成一串独立参数
+```
+
+**元组 `[name: string, id: number]` 是「一整包」** ；`...args` 里的三点把这包 **拆开、倒成一排** ，变成 `name: string, id: number` 两个独立参数。
+
+```TypeScript
+// 参数列表                       对应的元组类型
+(name: string, id: number)   ↔   [name: string, id: number]
+(a: boolean)                 ↔   [a: boolean]
+()                           ↔   []   （空元组 = 无参）
+```
+
 ## 目录
 
 - [x] Introduction to the Utilities Folder
@@ -142,7 +211,7 @@ console.log(r) // node currying.js 1秒之后输出 3
 - [x] Inference in Generic Functions
 - [x] Type Parameter Constraints with Generic Functions
 - [x] Combining Generic Types with Generic Functions
-- [ ] Multiple Type Arguments in Generic Functions
+- [x] Multiple Type Arguments in Generic Functions
 - [ ] Using Type Predicates to Create Reusable Type Guards
 - [ ] Understanding Assertion Functions in TypeScript
 - [ ] Adapt a Function to Handle Different Types of Arguments
