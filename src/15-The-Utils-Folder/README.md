@@ -1,14 +1,108 @@
 # The Utils Folder
 
-核心
+1. TS 根本推断不出来,需要显示传递类型
+2. TS能够根据传递参数内容或返回值推断出类型
+
+## 核心
+
+### 泛型函数-Without Inference
+
+> 这个函数 **没有「推断」这条捷径可走** ，你只能像用类型函数那样，手动写 `createStringMap<number>()`。
+>
+> 不传类型参数时，`T` 没被推断、也没给默认值 → TS 兜底成 `unknown`
+
+[215-generic-functions-without-inference](./215-generic-functions-without-inference.test.ts)
+
+```typescript
+const createStringMap = <T>() => {
+  return new Map<string, T>()
+}
+
+// 或者
+function createStringMap<T>() {
+  return new Map<string, T>()
+}
+```
+
+#### 默认类型
+
+给泛型函数的类型参数一个兜底，调用方不传时不再退化成 unknown，而是用你指定的默认类型。
+
+[216-type-parameter-defaults-in-generic-functions](./216-type-parameter-defaults-in-generic-functions.test.ts)
+
+```typescript
+const createStringMap = <T = string>() => {
+  return new Map<string, T>()
+}
+```
+
+#### TS推断类型
+
+把 `T` 挂到入参上，TS 立刻就能从传的数组自动反推出 `T`——再也不用写 `uniqueArray<number>(...)` 了
+
+[217-generic-functions-with-inference](./217-generic-functions-with-inference.test.ts)
+
+```typescript
+// 入参为空，T 只在返回位 → 推不出来
+const createStringMap = <T>() => new Map<string, T>()
+
+// 本节：T 挂在入参 arr 上 → 能推！
+const uniqueArray = <T>(arr: T[]) => Array.from(new Set(arr))
+//                         ↑↑↑↑ 抓手就在这
+
+// typeof result 推断出来是number[]
+const result = uniqueArray([1, 1, 2, 3, 4, 4, 5])
+// typeof result 推断出来是string[]
+const result = uniqueArray(["a", "b", "b", "c", "c", "c"])
+```
+
+#### constraint类型参数
+
+[218-type-parameter-constraints-with-generic-functions](./218-type-parameter-constraints-with-generic-functions.test.ts)
+
+```TypeScript
+// ? 就是为「兼容无 code 输入」存在
+const addCodeToError = <TError extends { message: string; code?: number }>(
+  error: TError,
+) => {
+  return {
+    ...error,
+    code: error.code ?? UNKNOWN_CODE,
+  }
+}
+```
+
+高阶函数
+
+```JavaScript
+// 高阶函数
+const f = (start) => () => console.log(start++)
+```
+
+一个更复杂的案例 [currying.js](./currying.js) 带有`async`
+
+```JavaScript
+const f = (callback) => async () => await callback()
+
+let r = await f(
+  async () =>
+    await new Promise((r) =>
+      setTimeout(() => {
+        r(3)
+      }, 1000),
+    ),
+)()
+
+console.log(r) // node currying.js 1秒之后输出 3
+```
 
 ## 目录
 
-- [ ] Introduction to the Utilities Folder
-- [ ] Generic Functions Without Inference
-- [ ] Default Parameter Types for Generic Functions
-- [ ] Inference in Generic Functions
-- [ ] Type Parameter Constraints with Generic Functions
+- [x] Introduction to the Utilities Folder
+- [x] Generic Functions Without Inference
+- [x] Default Parameter Types for Generic Functions
+- [x] Inference in Generic Functions
+- [x] Type Parameter Constraints with Generic Functions
 - [ ] Combining Generic Types with Generic Functions
 - [ ] Multiple Type Arguments in Generic Functions
 - [ ] Using Type Predicates to Create Reusable Type Guards
