@@ -149,7 +149,7 @@ console.log(c === d) // false
 // ***********************<END>字符串字面量类型（string literal type）<END/>***********************
 ```
 
-### string &
+### string & `{...}`
 
 [string-union](./string-union.ts) 这里为演示string类型扩展其他功能（幽灵功能），为品牌类型建立心智模型，而不是真的扩展功能，因为品牌类型只是在编译期间约束，运行时会被擦除。
 
