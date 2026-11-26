@@ -256,6 +256,59 @@ const handleRequest = (user: User | AdminUser) => {
 }
 ```
 
+### `overload`重载
+
+入参形态分叉，用多套签名分别描述
+
+[223-function-overloads.test.ts](./223-function-overloads.test.ts)
+
+```typescript
+// 多态签名
+function sum(valuesOrA: { a: number; b: number }): number // 暴露给用户的函数签名
+function sum(valuesOrA: number, b: number): number // 暴露给用户的函数签名
+function sum(valuesOrA: { a: number; b: number } | number, b?: number): number {
+	...
+}
+```
+
+```typescript
+// 对外只暴露这两个：
+//   sum(valuesOrA: { a: number; b: number }): number
+//   sum(valuesOrA: number, b: number): number
+// 调用者【看不到】实现签名的 b?: number（可选）和联合类型！
+```
+
+#### 实现签名的规律
+
+实现签名 = 把所有重载签名的对应参数「取并集(联合))」，把必选「降级为可选」
+
+```
+重载①: sum(valuesOrA: { a: number; b: number }): number
+重载②: sum(valuesOrA: number, b: number): number
+```
+
+第 1 步：按「参数位置」对齐
+
+| **位置**               | **重载① 的类型**           | **重载② 的类型** |
+| ---------------------- | -------------------------- | ---------------- |
+| 第 1 个参数`valuesOrA` | `{ a: number; b: number }` | `number`         |
+| 第 2 个参数`b`         | （没有）                   | `number`         |
+
+第 2 步：同一位置的类型「取并集」
+
+- 第 1 个参数：① 是对象、② 是 number → **合成联合** `{ a: number; b: number } | number`
+- 第 2 个参数：① 没有、② 是 number → 只有一种，但**因为①没这个参数，所以它必须可选** → `b?: number`
+
+第 3 步：返回类型取一样的（几个重载返回都得一致）
+
+两个重载都返回 `number` → 实现签名也返回 `number`。
+
+最终得到:
+
+```TypeScript
+function sum(valuesOrA: { a: number; b: number } | number, b?: number): number
+```
+
 ## 目录
 
 - [x] Introduction to the Utilities Folder
@@ -267,4 +320,4 @@ const handleRequest = (user: User | AdminUser) => {
 - [x] Multiple Type Arguments in Generic Functions
 - [x] Using Type Predicates to Create Reusable Type Guards
 - [x] Understanding Assertion Functions in TypeScript
-- [ ] Adapt a Function to Handle Different Types of Arguments
+- [x] Adapt a Function to Handle Different Types of Arguments
