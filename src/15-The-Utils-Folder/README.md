@@ -203,7 +203,7 @@ async (...args: TArgs) => { ... }
 ()                           ↔   []   （空元组 = 无参）
 ```
 
-### 类型谓词(Type Predicate)
+### 类型谓词(`Type Predicate`)
 
 [221-type-predicates](./221-type-predicates.test.ts)
 
@@ -236,6 +236,26 @@ const hasDataAndId = (
 } => true
 ```
 
+### 断言函数（`Assertion Function`）
+
+谓词是「返回 true 才收窄」，断言是「不满足就抛错、能走到后面就说明已收窄」
+
+[222-assertion-functions](./222-assertion-functions.test.ts)
+
+```TypeScript
+function assertIsAdminUser(user: User | AdminUser): asserts user is AdminUser {
+  //                                                └────┬────┘ └───┬───┘
+  //                                                asserts 关键字   收窄目标
+```
+
+```TypeScript
+const handleRequest = (user: User | AdminUser) => {
+  assertIsAdminUser(user)
+  // 能走到这里，说明user已经是AdminUser类型了
+  void user.roles
+}
+```
+
 ## 目录
 
 - [x] Introduction to the Utilities Folder
@@ -245,6 +265,6 @@ const hasDataAndId = (
 - [x] Type Parameter Constraints with Generic Functions
 - [x] Combining Generic Types with Generic Functions
 - [x] Multiple Type Arguments in Generic Functions
-- [ ] Using Type Predicates to Create Reusable Type Guards
-- [ ] Understanding Assertion Functions in TypeScript
+- [x] Using Type Predicates to Create Reusable Type Guards
+- [x] Understanding Assertion Functions in TypeScript
 - [ ] Adapt a Function to Handle Different Types of Arguments
