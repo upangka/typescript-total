@@ -167,11 +167,53 @@ function f(brand: Brand) {
 }
 ```
 
-### TODO
-
-品牌类型的两种写法
-
 ## 核心
+
+### `Branded Type`品牌类型
+
+关键认知： **`as` 是你主动跟编译器说"信我，我知道我在干嘛"，它本来就是逃生舱。** 任何类型系统都挡不住你用 `as` 硬闯，这是设计如此，不是漏洞。
+`as` 的真实身份是：类型断言（`type assertion`）= 你在编译期对编译器说的一句"闭嘴，我比你懂，就当它是这个类型"。它不是像Java那样的强制类型转换
+Brand 的全部意义：**它把"随手就能传"变成"必须显式表态"。**
+
+Brand 和 `as` 是**锁和钥匙**的关系：
+
+- Brand 是 **锁** ——默认关着，普通值进不来。
+- `as` 是 **钥匙** ——但 Brand 的意义是让你 **把钥匙收进唯一一个造币厂函数里** ，其余地方一把都不发。
+
+Brand 的真正用法不是让你在调用处到处 `as`，而是—— **把 `as` 收拢到唯一一个"造币厂"函数里，其他任何地方都不许 as** ：
+
+[Brand.ts](./Brand.ts)
+
+```typescript
+// 造一把只在这个模块里存在的烙铁，不导出、不运行、编译后消失。
+declare const brand: unique symbol
+
+type Brand<T, TBrand> = T & { [brand]: TBrand }
+
+// 带 Password 身份标签的 string 类型（仅编译期存在，运行时仍是裸 string）
+type Password = Brand<string, "Password">
+
+function f(password: Password) {
+  void password
+}
+
+// @ts-expect-error 普通字符串，没有配被烙印，拒绝接受
+f("xxxx")
+f("xxxx" as Password) // 类型断言，盖上 Password 印记的 string
+
+//*****************************<START>正确用法:不让as散落,收拢到一个函数</START>***************************
+function makePassword(password: string) {
+  if (password.length < 8) {
+    throw new Error("Password Too Short")
+  }
+
+  // 盖印：盖上 Password 印记的 string
+  return password as Password
+}
+
+f(makePassword("xxx"))
+//*****************************<END>正确用法:不让as散落,收拢到一个函数</END>*****************************
+```
 
 ## 目录
 
