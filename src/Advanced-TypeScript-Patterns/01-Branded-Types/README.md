@@ -238,12 +238,131 @@ const validateValues = (values: { email: string; password: string }) => {
 }
 ```
 
+#### 实体ID
+
+```
+  ✅ 编译期：UserId 和 PostId 不能混用
+  ✅ 运行时：它们还是普通 string，零开销，能直接比较、序列化、传给 API
+```
+
+[03-entity-fetching](./03-entity-fetching.test.ts)
+
+```TypeScript
+type UserId = Brand<string, "UserId">
+
+// Branded Type
+interface User {
+  id: UserId
+  name: string
+}
+
+// 更加常见的类型
+interface User {
+  id: string
+  name: string
+}
+```
+
+> 选择：
+
+Brand 是"用类型复杂度换运行时安全"的交易。ID 种类越多、交叉越频繁、传错越致命、项目越长寿，这笔交易越划算。
+
+真实项目通常"核心层 Brand + 边界层 string"分层用, `id: string` 是省心默认，`id: UserId` 是付费保险
+
+```TypeScript
+// 领域核心层：用 Brand，守住边界
+type UserId = Brand<string, "UserId">
+interface User { id: UserId; name: string }
+
+// 与外界对接的边界层（API / DB 反序列化）：用裸 string + 造币厂盖印
+function toUser(row: { id: string; name: string }): User {
+  return { id: row.id as UserId, name: row.name } // 唯一盖章处
+}
+```
+
+| **情况**     | **选`id: string`** | **选`id: UserId`（Brand）** |
+| ------------ | ------------------ | --------------------------- |
+| 项目规模     | 小、原型、脚本     | 中大型、长期维护            |
+| ID 种类      | 就一两种           | 一堆同形 ID                 |
+| 是否交叉传参 | 几乎不             | 频繁                        |
+| 传错代价     | 低（能快速发现）   | 高（事故级）                |
+| 生态对接     | 重度依赖 ORM/JSON  | 能自控边界、造币厂集中      |
+| 团队         | 小、熟练度不一     | 能守住"as 只在一处"         |
+
+#### Reusable 可复用
+
+Brand 从"烙字段"进化到"烙整个对象":
+
+1. `Brand<string, "X">`——给**原始类型**烙印。
+2. `Valid<T> = Brand<T, "Valid">` 玩的是给**整个对象**烙印
+
+[04-reusable-valid-brand](./04-reusable-valid-brand.test.ts)
+
+```typescript
+type Valid<T> = Brand<T, "Valid">
+
+interface PasswordValues {
+  password: string
+  confirmPassword: string
+}
+
+const validatePassword = (values: PasswordValues) => {
+  if (values.password !== values.confirmPassword) {
+    throw new Error("Passwords do not match")
+  }
+
+  return values as Valid<PasswordValues>
+}
+```
+
+#### 多个烙印协作
+
+多门多印合流
+
+**想调用 `performConversion`，必须同时拿着"授权印"和"转换印"，缺一个都进不来。** 这就是 `&` 交叉类型思路在"多参数"上的展开——不是给一个对象烙多个印，而是给**两个不同的东西各烙各的印，在函数签名处汇合**
+
+[05-currency-conversion](./05-currency-conversion.test.ts)
+
+```TypeScript
+performConversion(user: AuthorizedUser, to: string, amount: ConvertedAmount)
+//                      ↑ 门1：用户得授权（授权印）           ↑ 门2：金额得转换(转换印)
+```
+
+注意 `ensureUserCanConvert(user, convertedAmount)` 在正解里传的是 `convertedAmount` 而不是原始 `amount`——因为授权的判断依据是"转换后的金额有没有超限额"，不是原始金额。这题悄悄在教你：`Brand` 之间还能有数据流依赖——先转换出 `ConvertedAmount`，再拿这个已转换的值去授权，两道流水线不是完全平行的，前一道的产物是后一道的输入
+
+```TypeScript
+// Conversion：转换, Conversion Rate “转化率/转换率
+const getConversionRateFromApi = async (
+  amount: number,
+  from: string,
+  to: string,
+) => {
+  // 收拢，从业务角度说，从这里才能获得ConvertAmount。数据流
+  return Promise.resolve((amount * 0.82) as ConvertedAmount)
+}
+```
+
+#### 索引签名的 key 类型可以是 Brand
+
+```typescript
+db[postId]  → 命中 [id: PostId] 槽 → Post
+db[userId]  → 命中 [id: UserId] 槽 → User
+db[postId] = user  → 槽要 Post，给了 User → 拦
+```
+
+[06-index-signatures](./06-index-signatures.test.ts)
+
+```typescript
+const db: Record<UserId, User> & Record<PostId, Post> = {}
+const db: { [userId: UserId]: User; [postId: PostId]: Post } = {}
+```
+
 ## 目录
 
 - [x] Advanced Workshop Welcome
 - [x] What is a Branded Type?
-- [ ] Form Validation with Branded Types
-- [ ] Using Branded Types as Entity Id's
-- [ ] Creating Reusable Validity Checks with Branded Types and Type Helpers
-- [ ] Creating Validation Boundaries with Branded Types
-- [ ] Using Index Signatures with Branded Types
+- [x] Form Validation with Branded Types
+- [x] Using Branded Types as Entity Id's
+- [x] Creating Reusable Validity Checks with Branded Types and Type Helpers
+- [x] Creating Validation Boundaries with Branded Types
+- [x] Using Index Signatures with Branded Types
