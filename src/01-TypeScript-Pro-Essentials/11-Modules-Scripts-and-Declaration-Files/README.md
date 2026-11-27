@@ -137,6 +137,8 @@ declare module "*.svg" {                              // 打包器运行时合�
 
 ### declare global
 
+[Advanced-TypeScript-Patterns/02-Globals](../../Advanced-TypeScript-Patterns/02-Globals/README.md)
+
 declare global 是「模块的全局后门」，global 块里的声明，会逃逸到全局作用域
 
 > `declare global` **只能在模块文件里用(无论是在ts还是.d.ts文件中)**
