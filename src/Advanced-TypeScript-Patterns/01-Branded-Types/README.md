@@ -173,7 +173,7 @@ function f(brand: Brand) {
 
 关键认知： **`as` 是你主动跟编译器说"信我，我知道我在干嘛"，它本来就是逃生舱。** 任何类型系统都挡不住你用 `as` 硬闯，这是设计如此，不是漏洞。
 `as` 的真实身份是：类型断言（`type assertion`）= 你在编译期对编译器说的一句"闭嘴，我比你懂，就当它是这个类型"。它不是像Java那样的强制类型转换
-Brand 的全部意义：**它把"随手就能传"变成"必须显式表态"。**
+Brand 的全部意义：**它把"随手就能传"变成"必须显式表态"。as 这里可以理解为盖章动作**
 
 Brand 和 `as` 是**锁和钥匙**的关系：
 
@@ -213,6 +213,29 @@ function makePassword(password: string) {
 
 f(makePassword("xxx"))
 //*****************************<END>正确用法:不让as散落,收拢到一个函数</END>*****************************
+```
+
+#### Form Validation
+
+校验通过盖印
+
+[02-form-validation](./02-form-validation.test.ts)
+
+```TypeScript
+const validateValues = (values: { email: string; password: string }) => {
+  if (!values.email.includes("@")) {
+    throw new Error("Email invalid")
+  }
+  if (values.password.length < 8) {
+    throw new Error("Password not long enough")
+  }
+
+  //   在校验通过处盖印
+  return {
+    email: values.email as Email,
+    password: values.password as Password,
+  }
+}
 ```
 
 ## 目录
