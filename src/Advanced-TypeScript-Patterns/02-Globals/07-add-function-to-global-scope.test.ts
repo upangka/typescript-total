@@ -14,8 +14,8 @@ globalThis.myVar = 1
 myFuncX()
 void myVar
 
-it("Should let you call myFunc without it being imported", () => {
-  expect(myFunc()).toBe(true)
+it("Should let you call myFuncX without it being imported", () => {
+  expect(myFuncX()).toBe(true)
   type test1 = Expect<Equal<typeof myFuncX, () => boolean>>
 })
 
