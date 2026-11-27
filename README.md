@@ -37,6 +37,10 @@
 1. [Branded Types](./src/Advanced-TypeScript-Patterns/01-Branded-Types/README.md)
 2. [Globals](./src/Advanced-TypeScript-Patterns/02-Globals/README.md)
 3. [Type Predicates and Assertion Functions](./src/Advanced-TypeScript-Patterns/03-Type-Predicates-and-Assertion-Functions/README.md)
+4. [Classes](./src/Advanced-TypeScript-Patterns/04-Classes/README.md)
+5. [External Libraries](./src/Advanced-TypeScript-Patterns/05-External-Libraries/README.md)
+6. [Identity Functions](./src/Advanced-TypeScript-Patterns/06-Identity-Functions/README.md)
+7. [Challenges](./src/Advanced-TypeScript-Patterns/07-Challenges/README.md)
 
 # 快捷链接
 
