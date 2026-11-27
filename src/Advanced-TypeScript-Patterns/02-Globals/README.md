@@ -124,7 +124,7 @@ UnionOfDispatchableEvents = LOG_IN 分支 | LOG_OUT 分支 | UPDATE_USERNAME 分
 
 `UnionOfDispatchableEvents`又是Mapped Types的优秀的案例,
 
-**新添加的inerface进行合并，然后mapped types进行动态计算**
+**新添加的inerface进行合并+mapped types进行动态计算+Index Access索引取值**
 
 第一步——映射类型，把接口的每个键变成一个对象形状：
 
