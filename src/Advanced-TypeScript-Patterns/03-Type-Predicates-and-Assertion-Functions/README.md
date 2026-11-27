@@ -42,12 +42,63 @@ assertUserIsAdmin(user)
 void user
 ```
 
+### 类型谓词与泛型结合
+
+从 `isDivElement`/`isBodyElement` 这个注入点被填实，沿着 `isNode` 产出、`transform` 消费两端流过 `filter→map` 整条链；
+
+```TypeScript
+declare global {
+  function isDivElement(node: unknown): node is HTMLDivElement
+  function isBodyElement(node: unknown): node is HTMLBodyElement
+}
+
+globalThis.isDivElement = (node) => node instanceof HTMLDivElement
+globalThis.isBodyElement = (node) => node instanceof HTMLBodyElement
+
+interface DOMNodeExtractorConfig<T, Result> {
+  isNode: (node: unknown) => node is T   // ① T 是"产出"——识别并认定某个 node 是 T
+  transform: (node: T) => Result          // ② T 是"消费"——接收一个已被认定的 T
+}
+
+const createDOMNodeExtractor = <T, TResult>(
+  config: DOMNodeExtractorConfig<T, TResult>,
+) => {
+  return (nodes: unknown[]): TResult[] => {
+    return nodes.filter(config.isNode).map(config.transform)
+  }
+}
+
+  const extractDivs = createDOMNodeExtractor({
+    isNode: isDivElement,
+    transform: (div) => {
+      type test1 = Expect<Equal<typeof div, HTMLDivElement>>
+      return div.innerText
+    },
+  })
+
+  const divs = extractDivs([document.createElement("div")])
+```
+
+```TypeScript
+isDivElement 传入
+   │  (node is HTMLDivElement 对上 node is T)
+   ▼
+T = HTMLDivElement  ←──── 注入点：调用方实参决定 T
+   │
+   ├──► isNode 产出：filter → HTMLDivElement[]
+   │
+   └──► transform 消费：(div: HTMLDivElement) => string
+                          │
+                          ▼
+              map → string[]  (TResult[])
+```
+
 ## 目录
 
 - [x] Filtering with Type Predicates
 - [x] Checking Types with Assertion Functions
 - [x] Avoiding TypeScript's Most Confusing Error
-- [ ] Combining Type Predicates with Generics
+- [x] Combining Type Predicates with Generics
 - [ ] Combining Brands and Type Predicates
 - [ ] Combining Brands with Assertion Functions
 
