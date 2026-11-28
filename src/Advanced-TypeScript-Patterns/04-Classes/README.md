@@ -8,6 +8,8 @@
 
 [17.8-classes-as-types-and-value](./17.8-classes-as-types-and-value.test.ts)
 
+`public code: number` 这个参数属性（parameter property）是颗糖——它同时干了三件事：声明构造参数、声明实例字段 code、赋值 `this.code = code`
+
 ```
 class CustomError extends Error {
   constructor(message: string, public code: number) { ... }
@@ -27,11 +29,66 @@ class CustomError extends Error {
 }
 ```
 
+#### 类型谓词与Class
+
+[18-type-predicates-and-classes](./18-type-predicates-and-classes.test.ts)
+
+`this is ThisClass & { 某个属性收窄 }` 是社区里约定俗成的写法——凡是要用 this 谓词去"把某个可选属性断言成必选"，就得把整类交叉进去，不能只写那个属性片段。
+
+```TypeScript
+class Form<TValues> {
+  error?: string
+
+  constructor(
+    public values: TValues,
+    private validate: (values: TValues) => string | void,
+  ) {}
+
+  isInvalid(): this is Form<TValues> & { error: string } {
+    const result = this.validate(this.values)
+
+    if (typeof result === "string") {
+      this.error = result
+      return true
+    }
+
+    this.error = undefined
+    return false
+  }
+}
+```
+
+#### 断言函数与Class
+
+[18.2-assertion-functions-and-classes](./18.2-assertion-functions-and-classes.test.ts)
+
+```TypeScript
+class SDK {
+  loggedInUser?: User
+
+  constructor(loggedInUser?: User) {
+    this.loggedInUser = loggedInUser
+  }
+
+  assertIsLoggedIn(): asserts this is SDK & { loggedInUser: User } {
+    if (!this.loggedInUser) {
+      throw new Error("Not logged in")
+    }
+  }
+
+  createPost(title: string, body: string) {
+    this.assertIsLoggedIn()
+    // 类型已经收窄
+    void this.loggedInUser
+  }
+}
+```
+
 ## 目录
 
 - [x] Classes as Types and Values
-- [ ] Dive into Classes with Type Predicates
-- [ ] Assertion Functions and Classes
+- [x] Dive into Classes with Type Predicates
+- [x] Assertion Functions and Classes
 - [ ] Class Implementation Following the Builder Pattern
 - [ ] TRPC's Creator on the Builder Pattern
 - [ ] Create a Type Safe Map with the Builder Pattern
