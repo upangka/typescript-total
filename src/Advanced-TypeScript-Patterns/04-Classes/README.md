@@ -88,6 +88,8 @@ class SDK {
 
 [19.3-builder-pattern-intro](./19.3-builder-pattern-intro.test.ts) 和Java的Builder模式没有什么区别，主要是类型的声明(可变元组类型的处理)
 
+`push`每次调用都返回“自己 + 更多类型信息”。
+
 ```typescript
 // 默认类型为[]
 class BuilderTuple<TList extends unknown[] = []> {
@@ -121,6 +123,23 @@ type B = [1, 2]
 type C = [...A, ...B, number]
 type D = [...C, string, true, boolean, "Pkmer"]
 // 最终type D = [1, 2, number, string, true, boolean, "Pkmer"]
+
+// TNum extends number 进行了收窄
+function f<TNum extends number>(n: TNum) {
+  return [1, 2, n] as [...B, TNum]
+}
+
+// 📌result的此时的类型是: [1, 2, 3]
+const result = f(3)
+
+
+// 没有收窄
+function f2<TNum>(n: TNum) {
+  return [1, 2, n] as [...B, TNum]
+}
+
+// 📌result的此时的类型是: [1, 2, number]
+const result2 = f2(3)
 ```
 
 ## 目录
@@ -129,7 +148,7 @@ type D = [...C, string, true, boolean, "Pkmer"]
 - [x] Dive into Classes with Type Predicates
 - [x] Assertion Functions and Classes
 - [x] **Class Implementation Following the Builder Pattern**
-- [ ] TRPC's Creator on the Builder Pattern
+- [x] TRPC's Creator on the Builder Pattern
 - [ ] Create a Type Safe Map with the Builder Pattern
 - [ ] Debugging the Builder Pattern
 - [ ] Building Chainable Middleware with the Builder Pattern
