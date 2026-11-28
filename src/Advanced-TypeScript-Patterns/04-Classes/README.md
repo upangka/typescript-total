@@ -142,6 +142,73 @@ function f2<TNum>(n: TNum) {
 const result2 = f2(3)
 ```
 
+#### ✅️Type Safe Map实战
+
+[`{}` 01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript](../../01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md)
+
+[20-type-safe-map.test.ts](./20-type-safe-map.test.ts)
+
+```TypeScript
+class TypeSafeStringMap<TMap extends Record<string, string> = {}> {
+  private map: TMap
+  constructor() {
+    this.map = {} as TMap
+  }
+
+  get(key: keyof TMap): string {
+    return this.map[key]
+  }
+
+  set<K extends string>(
+    key: K,
+    value: string,
+  ): TypeSafeStringMap<TMap & Record<K, string>> {
+    ;(this.map[key] as any) = value
+    // this.map[key] = value
+
+    // return this as TypeSafeStringMap<TMap & Record<K, string>>
+    return this
+  }
+}
+
+/*
+此时的类型,Build 模式不断返回更多的类型信息
+const map: {
+ map: Record<"city", string> & Record<"program", string> & Record<"name", string>;
+ get(key: "city" | "program" | "name"): string;
+ set<K extends string>(key: K, value: string): TypeSafeStringMap<Record<"city", string> & Record<"program", string> & Record<"name", string> & Record<K, string>>;
+}
+*/
+const map = new TypeSafeStringMap()
+  .set("city", "深圳")
+  .set("program", "typescript")
+  .set("name", "Pkmer")
+```
+
+##### 泛型“写入”天生不安全
+
+这两行的区别
+
+```typescript
+;(this.map[key] as any) = value
+this.map[key] = value // 会报错
+```
+
+```
+Type 'string' is not assignable to type 'TMap[K]'.              ← 结论：string 塞不进 TMap[K]
+  'string' is assignable to the constraint of type 'TMap[K]',   ← 承认：string 满足 TMap[K] 的“约束”
+  but 'TMap[K]' could be instantiated with a different subtype  ← 但：TMap[K] 可能是约束的某个更窄子类型
+  of constraint 'string'.
+```
+
+string 确实满足 `TMap[K]` 的约束（extends string），但 `TMap[K]` 具体内容是什么，函数体里不知道——调用方完全可能把它实例化成 string 的某个更窄子类型（比如字面量类型 "深圳"），那时候塞一个任意 string 就不安全了。
+
+```typescript
+// 调用方显式指定 TMap，把 city 的值类型钉死成字面量 "深圳"
+const m = new TypeSafeStringMap<{ city: "深圳" }>()
+m.set("city", "北京") // ← value 是 string "北京"
+```
+
 ## 目录
 
 - [x] Classes as Types and Values
@@ -149,7 +216,7 @@ const result2 = f2(3)
 - [x] Assertion Functions and Classes
 - [x] **Class Implementation Following the Builder Pattern**
 - [x] TRPC's Creator on the Builder Pattern
-- [ ] Create a Type Safe Map with the Builder Pattern
+- [x] Create a Type Safe Map with the Builder Pattern
 - [ ] Debugging the Builder Pattern
 - [ ] Building Chainable Middleware with the Builder Pattern
 - [ ] Subclassing in Zod
@@ -165,3 +232,7 @@ const result2 = f2(3)
 | **7. Debugging the Builder Pattern**                      | Builder 类型推导出错怎么调                         | 排错             |
 | **8. Building Chainable Middleware**                      | 链式中间件（`.use().use().use()`类型层层累加）     | Builder 进阶     |
 | **9. Subclassing in Zod**                                 | Zod 为什么用 class 继承，子类怎么扩类型            | 源码级收官       |
+
+```
+
+```

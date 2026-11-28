@@ -6,7 +6,7 @@
 
 ### `{}`类型
 
-{} 作为类型，语义不是「一个没有属性的空对象」，而是「任何可以被当成对象来用的值」——说人话：任何非 null、非 undefined 的值。
+`{}` 作为类型，语义不是「一个没有属性的空对象」，而是「任何可以被当成对象来用的值」——说人话：任何非 null、非 undefined 的值。
 
 [150-empty-object-type.test.ts](./150-empty-object-type.test.ts)
 
