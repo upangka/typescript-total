@@ -18,10 +18,10 @@ export class DynamicMiddleware<TInput, TOutput> {
     this.middleware.push(firstMiddleware)
   }
 
-  use<NewOuput>(middleware: Middleware<TOutput, NewOuput>) {
+  use<TNewOuput>(middleware: Middleware<TOutput, TNewOuput>) {
     this.middleware.push(middleware)
 
-    return this as unknown as DynamicMiddleware<TInput, NewOuput>
+    return this as unknown as DynamicMiddleware<TInput, TNewOuput>
   }
 
   async run(input: TInput): Promise<TOutput> {

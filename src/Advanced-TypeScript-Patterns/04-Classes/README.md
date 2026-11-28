@@ -233,6 +233,124 @@ m.set("city", "北京") // ← value 是 string "北京"
 > **Express/Koa/tRPC 的中间件模型** ：
 > 一个 `req` 对象，每过一个中间件就被 **加点东西** （先加 `userId`，再加 `user`），最后 `run()` 拿到一个"被加料加满"的对象。
 
+[22-dynamic-middleware.test.ts](./22-dynamic-middleware.test.ts)
+
+> 数据管道,只是在ts编译层面做变化，并不是在运行时创建了不同类型的对象
+
+```typescript
+export class DynamicMiddleware<TInput, TOutput> {
+  private middleware: Middleware<any, any>[] = []
+
+  constructor(firstMiddleware: Middleware<TInput, TOutput>) {
+    this.middleware.push(firstMiddleware)
+  }
+
+  // ✅️关键
+  use<TNewOuput>(middleware: Middleware<TOutput, TNewOuput>) {
+    this.middleware.push(middleware)
+
+    return this as unknown as DynamicMiddleware<TInput, TNewOuput>
+  }
+
+  async run(input: TInput): Promise<TOutput> {
+    let result: TOutput = input as any
+
+    for (const middleware of this.middleware) {
+      result = await middleware(result)
+    }
+
+    return result
+  }
+}
+```
+
+```
+入口 TInput = Request
+  → use1: (req: Request) => Request & { userId }
+  → use2: (req: Request & { userId }) => Request & { userId }        ← 能点 req.userId 全靠它
+  → use3: (req: DynamicMiddleware 上一步 TOutput) => ... & { user }
+  → run 返回 TOutput = Request & { userId } & { user }              ← result.user.id 能点
+```
+
+##### type接力的简单案例
+
+[22-dynamic-middleware.playground.test.ts](./22-dynamic-middleware.playground.test.ts)
+
+```
+① 入口固定：  TInput 永远是 string，从头到尾不变（接力的"起点"钉死）
+  ② 出口推进：  TOutput 每链一棒就前进一步  number → {id;tag} → {id;firstName;lastName}
+  ③ 棒棒相传：  第 N 棒的 input 类型 ≡ 第 N-1 棒的 TOutput
+                ────────────────────────────────────────────────
+                d1 吐 number  ──▶ d2 吃 number
+                d2 吐 {id;tag} ──▶ d3 吃 {id;tag}
+                d3 吐 {id;firstName;lastName} ──▶ run 返回它
+```
+
+```
+TInput 固定 = string（入口不变）
+                          ┌───────────────────────────────────────────┐
+                          │                                           │
+   new DynamicMiddleware  │  .use(...)                 │ .use(...)    │  .run("20261128")
+   ((strNum: string) =>   │  ((input) => {             │ (async(input)│
+     parseInt(strNum))    │    return {id, tag} })     │  => {...})   │
+                          │                            │              │
+                          ▼                            ▼              ▼
+        ┌─────────────┐        ┌─────────────────┐        ┌──────────────────────┐
+        │ d1          │        │ d2              │        │ d3                   │
+        │ <string,    │──use──▶│ <string,        │─use──▶ │ <string,             │
+        │  number>    │        │  {id:number;    │        │  {id:string;         │
+        │             │        │   tag:string}>  │        │   firstName:string;  │
+        └─────────────┘        └─────────────────┘        │   lastName:string}>  │
+              ▲                       ▲                     └──────────────────────┘
+              │                       │                              │
+         input: string          input: number                 input: {id:number;  │
+         (TInput=string)        (= 上一步 TOutput)             tag:string}          │
+                                                              (= 上一步 TOutput)    │
+                                                                                   │
+                                                        run 返回 Promise<TOutput> ─┘
+                                                        = Promise<{id; firstName; lastName}>
+```
+
+```TypeScript
+// d1: DynamicMiddleware<string, number>
+const d1 = new DynamicMiddleware((strNum: string) => parseInt(strNum))
+
+/*
+d2: DynamicMiddleware<string, {
+    id: number;
+    tag: string;
+}>
+*/
+const d2 = d1.use((input) => {
+  // input现在number类型
+  return {
+    id: input,
+    tag: "typescript",
+  }
+})
+
+/*
+d3: DynamicMiddleware<string, {
+    id: string;
+    firstName: string;
+    lastName: string;
+}>
+*/
+const d3 = d2.use(async (input) => {
+  // 现在input类型为 {id: number,tag: string}
+  return await fetchUser(`${input.id}`)
+})
+
+/*
+ result: Promise<{
+    id: string;
+    name: string;
+    slogon: string;
+}>
+ */
+const result = d3.run("20261128")
+```
+
 #### 小结
 
 1. BuilderTuple 累加的是元组

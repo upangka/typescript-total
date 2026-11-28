@@ -42,5 +42,6 @@ const d3 = d2.use(async (input) => {
 const result = d3.run("20261128")
 
 void result.then((output) => {
+  // >>> { id: '20261128', name: 'Pkmer', slogon: '爱拼才会赢' }
   console.log(">>>", output)
 })
