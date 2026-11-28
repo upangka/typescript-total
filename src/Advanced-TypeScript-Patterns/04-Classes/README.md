@@ -144,8 +144,6 @@ const result2 = f2(3)
 
 #### ✅️Type Safe Map实战
 
-[`{}` 01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript](../../01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md)
-
 [20-type-safe-map.test.ts](./20-type-safe-map.test.ts)
 
 ```TypeScript
@@ -173,16 +171,35 @@ class TypeSafeStringMap<TMap extends Record<string, string> = {}> {
 
 /*
 此时的类型,Build 模式不断返回更多的类型信息
-const map: {
- map: Record<"city", string> & Record<"program", string> & Record<"name", string>;
- get(key: "city" | "program" | "name"): string;
- set<K extends string>(key: K, value: string): TypeSafeStringMap<Record<"city", string> & Record<"program", string> & Record<"name", string> & Record<K, string>>;
-}
+const map: TypeSafeStringMap<Record<"city", string> & Record<"program", string> & Record<"name", string>>
 */
 const map = new TypeSafeStringMap()
   .set("city", "深圳")
   .set("program", "typescript")
   .set("name", "Pkmer")
+```
+
+##### 提供默认的类型`{}`
+
+需要提供默认类型，不然`get(keyof TMap)`会失效，退化为string,而不是具体的key
+
+```typescript
+class TypeSafeStringMap<TMap extends Record<string, string> = {}>
+```
+
+[`{}` 01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript](../../01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md)
+
+[union-conbine.ts](./union-conbine.ts)
+
+```typescript
+// Ex1 类型为 string
+type Ex1 = "Pkmer" | string
+// Ex2 类型为 string
+type Ex2 = keyof Record<"name", string> | keyof Record<string, string>
+// Ex3 类型为 never
+type Ex3 = keyof {}
+// Ex4 类型为 "name" | "amount"
+type Ex4 = keyof {} | keyof { name: string } | keyof { amount: number }
 ```
 
 ##### 泛型“写入”天生不安全
@@ -209,6 +226,19 @@ const m = new TypeSafeStringMap<{ city: "深圳" }>()
 m.set("city", "北京") // ← value 是 string "北京"
 ```
 
+#### 🔥模拟中间件模型
+
+模拟一个类型安全的中间件链，让 TS 精确追踪"数据每过一个中间件变成了什么形状"——第一步吃 `Request` 吐 `A`，第二步吃 `A` 吐 `B`，第三步吃 `B` 吐 `C`，`run` 最终返回 `C`
+
+> **Express/Koa/tRPC 的中间件模型** ：
+> 一个 `req` 对象，每过一个中间件就被 **加点东西** （先加 `userId`，再加 `user`），最后 `run()` 拿到一个"被加料加满"的对象。
+
+#### 小结
+
+1. BuilderTuple 累加的是元组
+2. TypeSafeStringMap 累加的是对象 key
+3. 累加: 管道里流动的数据类型本身
+
 ## 目录
 
 - [x] Classes as Types and Values
@@ -217,7 +247,7 @@ m.set("city", "北京") // ← value 是 string "北京"
 - [x] **Class Implementation Following the Builder Pattern**
 - [x] TRPC's Creator on the Builder Pattern
 - [x] Create a Type Safe Map with the Builder Pattern
-- [ ] Debugging the Builder Pattern
+- [x] Debugging the Builder Pattern
 - [ ] Building Chainable Middleware with the Builder Pattern
 - [ ] Subclassing in Zod
 
@@ -232,7 +262,3 @@ m.set("city", "北京") // ← value 是 string "北京"
 | **7. Debugging the Builder Pattern**                      | Builder 类型推导出错怎么调                         | 排错             |
 | **8. Building Chainable Middleware**                      | 链式中间件（`.use().use().use()`类型层层累加）     | Builder 进阶     |
 | **9. Subclassing in Zod**                                 | Zod 为什么用 class 继承，子类怎么扩类型            | 源码级收官       |
-
-```
-
-```
