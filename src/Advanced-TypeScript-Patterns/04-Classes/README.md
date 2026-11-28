@@ -248,7 +248,7 @@ m.set("city", "北京") // ← value 是 string "北京"
 - [x] TRPC's Creator on the Builder Pattern
 - [x] Create a Type Safe Map with the Builder Pattern
 - [x] Debugging the Builder Pattern
-- [ ] Building Chainable Middleware with the Builder Pattern
+- [x] Building Chainable Middleware with the Builder Pattern
 - [ ] Subclassing in Zod
 
 | **小节**                                                  | **解决什么**                                       | **跟前面的连接** |
