@@ -357,6 +357,68 @@ const result = d3.run("20261128")
 2. TypeSafeStringMap 累加的是对象 key
 3. 累加: 管道里流动的数据类型本身
 
+### zod: class作为类型
+
+Zod 选择 class 继承（subclassing）而不是交叉类型和接口继承：
+
+> "using subclasses can make generics look nice in intellisense."
+> 用子类，能让泛型在**编辑器智能提示**里显示得好看
+
+|                             | **`type A = B & C`（交叉）** | **`interface A extends B`** | _`class A extends B`_ |
+| --------------------------- | ---------------------------- | --------------------------- | --------------------- |
+| 描述形状                    | ✅                           | ✅                          | ✅                    |
+| 运行时实体（能 new/有原型） | ❌                           | ❌                          | ✅                    |
+| `instanceof`可用            | ❌                           | ❌                          | ✅                    |
+| IntelliSense 干净度         | 差（摊开泛型）               | 尚可                        | **最好（显示类名）**  |
+| 多态`this`返回子类          | ❌                           | ❌（不干净）                | ✅                    |
+| Zod 为什么选它              | 反面教材                     | 不行（没运行时）            | **✅ 正解**           |
+
+**用 `class extends` 而非 `interface extends`，是因为 Zod 需要 interface 给不了的四样东西** ：
+
+1. 运行时真能 `new`、方法有原型（interface 编译即消失）；
+2. 能 `instanceof`；
+3. 编辑器提示显示干净类名；
+4. 多态 `this` 让 `.min()` 返回子类、链式不断。interface 只能描述形状，class 既描述形状**又是运行时实体**
+
+[22.5-subclassing-in-zod.test.ts](./22.5-subclassing-in-zod.test.ts)
+
+```TypeScript
+// ********************<START>class extends</START>***************************
+class ZodType<T, ZodDef> {
+  parse!: (input: unknown) => T
+}
+
+class ZodString extends ZodType<string, {}> {
+  // ← extends 代替 &
+  min!: () => any
+  max!: () => any
+}
+// *********************<END>class extends</END>******************************
+
+// ********************<START>A & B</START>***********************************
+type ZodString = {
+  min: () => any
+  max: () => any
+} & ZodType<string, {}>
+
+type ZodType<T, ZodDef> = {
+  parse: (input: unknown) => T
+}
+// *********************<END>A & B</END>******************************************
+
+// ********************<START>interface extends</START>***************************
+interface ZodType<T, ZodDef> {
+  parse: (input: unknown) => T
+}
+
+interface ZodString extends ZodType<string, {}> {
+  // ← extends 代替 &
+  min: () => any
+  max: () => any
+}
+// *********************<END>interface extends</END>******************************
+```
+
 ## 目录
 
 - [x] Classes as Types and Values
@@ -367,7 +429,7 @@ const result = d3.run("20261128")
 - [x] Create a Type Safe Map with the Builder Pattern
 - [x] Debugging the Builder Pattern
 - [x] Building Chainable Middleware with the Builder Pattern
-- [ ] Subclassing in Zod
+- [x] Subclassing in Zod
 
 | **小节**                                                  | **解决什么**                                       | **跟前面的连接** |
 | --------------------------------------------------------- | -------------------------------------------------- | ---------------- |
