@@ -112,7 +112,7 @@ const builderAfterPush = builderBeforePush.push(1).push(2).push(3)
 
 [variadic-tuple-types](./variadic-tuple-types.ts)
 
-**「Variadic Tuple Types（可变元组类型）」。** 你以前见过的展开运算符 `...` 只在**值**的位置能写（展开数组），而 TS 把这个运算符 **也搬进了类型位置** ——于是你能在「类型」里做「展开、拼接元组」这件事。
+「`Variadic Tuple Types（可变元组类型）`」。以前见过的展开运算符 `...` 只在**值**的位置能写（展开数组），而 TS 把这个运算符 **也搬进了类型位置** ——于是能在「类型」里做「展开、拼接元组」这件事。
 
 ```TypeScript
 // 空元组类型
