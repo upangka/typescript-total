@@ -382,6 +382,8 @@ Zod 选择 class 继承（subclassing）而不是交叉类型和接口继承：
 
 [22.5-subclassing-in-zod.test.ts](./22.5-subclassing-in-zod.test.ts)
 
+![](./images/zod-class.png)
+
 ```TypeScript
 // ********************<START>class extends</START>***************************
 class ZodType<T, ZodDef> {
