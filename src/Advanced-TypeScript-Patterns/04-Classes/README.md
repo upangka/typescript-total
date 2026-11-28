@@ -84,12 +84,51 @@ class SDK {
 }
 ```
 
+### Builder Pattern
+
+[19.3-builder-pattern-intro](./19.3-builder-pattern-intro.test.ts) 和Java的Builder模式没有什么区别，主要是类型的声明(可变元组类型的处理)
+
+```typescript
+// 默认类型为[]
+class BuilderTuple<TList extends unknown[] = []> {
+  list: TList
+  constructor() {
+    this.list = [] as any
+  }
+
+  push<TNum extends number>(num: TNum) {
+    this.list.push(num)
+    return this as unknown as BuilderTuple<[...TList, TNum]>
+  }
+}
+
+//  类型：BuilderTuple<[]>
+const builderBeforePush = new BuilderTuple()
+// 类型: BuilderTuple<[1, 2, 3]>
+const builderAfterPush = builderBeforePush.push(1).push(2).push(3)
+```
+
+#### 👍可变元组类型
+
+[variadic-tuple-types](./variadic-tuple-types.ts)
+
+**「Variadic Tuple Types（可变元组类型）」。** 你以前见过的展开运算符 `...` 只在**值**的位置能写（展开数组），而 TS 把这个运算符 **也搬进了类型位置** ——于是你能在「类型」里做「展开、拼接元组」这件事。
+
+```TypeScript
+// 空元组类型
+type A = []
+type B = [1, 2]
+type C = [...A, ...B, number]
+type D = [...C, string, true, boolean, "Pkmer"]
+// 最终type D = [1, 2, number, string, true, boolean, "Pkmer"]
+```
+
 ## 目录
 
 - [x] Classes as Types and Values
 - [x] Dive into Classes with Type Predicates
 - [x] Assertion Functions and Classes
-- [ ] Class Implementation Following the Builder Pattern
+- [x] **Class Implementation Following the Builder Pattern**
 - [ ] TRPC's Creator on the Builder Pattern
 - [ ] Create a Type Safe Map with the Builder Pattern
 - [ ] Debugging the Builder Pattern
