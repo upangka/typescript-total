@@ -17,10 +17,57 @@ export const toString = (num: unknown) => {
 }
 ```
 
+### 校验接口
+
+1. Zod 的 `z.object` 默认会"剥掉"没声明的字段（strip）
+2. 面对不信任的外部数据，你不用描述它的全部，只需要描述你"要用"的那部分——object schema 会替你把剩下的挡干净。 这叫"够用即止"，是 Zod 在边界设卡的核心心法。
+
+[02-object.test.ts](./02-object.test.ts)
+
+```typescript
+const PersonResult = z.object({
+  name: z.string(),
+})
+
+export const fetchStarWarsPersonName = async (id: string) => {
+  const data = await fetch(
+    "https://www.totaltypescript.com/swapi/people/" + id + ".json",
+  ).then((res) => res.json())
+
+  console.log(">>>(data) ", data)
+  const parsedData = PersonResult.parse(data)
+  console.log(">>>(PersonResult) ", parsedData)
+
+  return parsedData.name
+}
+```
+
+`PersonResult.parse(data)`运行时真的新建一个对象，只把 schema 里声明的 name 拷过去，其余字段一并扔掉，返回这个新对象。 这个"扔"的动作，是 parse 函数运行时亲手干的，跟 TS 类型没有半毛钱关系。TS 类型编译期就没了，救不了你也砍不了你；真正动手剥字段的是 Zod 那段跑起来的 JS。
+
+```typescript
+>>>(data)  { name: 'Luke Skywalker', height: '172', mass: '77', ... }  // ← fetch 拿到的原始货，一个没少
+>>>(PersonResult)  { name: 'Luke Skywalker' }                          // ← parse 吐出来的，只剩 name
+```
+
+---
+
+如果api返回没有`zod.object({namenotexist: ...})`需要的字段，直接抛错：
+
+```typescript
+ZodError: [
+  {
+    expected: "string",
+    code: "invalid_type",
+    path: ["namenotexist"],
+    message: "Invalid input: expected string, received undefined",
+  },
+]
+```
+
 ## 目录
 
 - [x] Runtime Type Checking with Zod
-- [ ] Verify Unknown APIs with an Object Schema
+- [x] Verify Unknown APIs with an Object Schema
 - [ ] Create an Array of Custom Types
 - [ ] Extract a Type from a Parser Object
 - [ ] Make Schemas Optional
