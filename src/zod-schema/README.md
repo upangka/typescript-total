@@ -295,7 +295,7 @@ const User = ObjectWithId.extend({
 })
 ```
 
-### transform
+### 😊transform
 
 ` transform`拿到 `parse` 通过后的值，把它加工成任意别的东西返回
 
@@ -340,3 +340,14 @@ type StarWarsPeopleResultsType = z.infer<typeof StarWarsPeopleResults>
 - [x] Complex Schema Validation
 - [x] Reduce Duplicated Code by Composing Schemas
 - [x] Transform Data from Within a Schema
+
+## 小结
+
+| **阶段**     | **章节** | **你拿到的能力**                                                    |
+| ------------ | -------- | ------------------------------------------------------------------- |
+| **入门**     | 1-2      | `z.object`/`z.array`/`parse`，把不可信的`unknown`在边界验成可信类型 |
+| **类型打通** | 3-4      | `z.infer`一份 schema 派生两套类型，schema 是唯一事实源              |
+| **修饰器**   | 5-6      | `.optional()`留白、`.default()`兜底，还有 input/output 双类型的分家 |
+| **收窄**     | 7-8      | `union`+`literal`锁死取值、校验链 + 自定义 message 焊死文案         |
+| **组合**     | 9        | `.extend`/`.merge`/spread，一份定义多处复用，DRY                    |
+| **变形**     | 10       | `.transform`从"守门员"升级成"加工厂"，验完还能改形状                |

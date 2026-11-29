@@ -38,10 +38,10 @@ const StarWarsPeopleResults = z.object({
 
 /**
 type StarWarsPeopleResultsType = {
- results: {
- nameAsArray: string[];
- name: string;
- }[];
+  results: {
+    nameAsArray: string[];
+    name: string;
+  }[];
 }
  */
 type StarWarsPeopleResultsType = z.infer<typeof StarWarsPeopleResults>
