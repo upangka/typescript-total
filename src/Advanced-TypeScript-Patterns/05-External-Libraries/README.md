@@ -24,11 +24,11 @@ type ReturnTypeOfFetchUserWithFullName = Awaited<ReturnType<FetchUserFunc>> & {
 
 ### Lodash 类型定义分析
 
-1. `import _ from "lodash"` → TS 解析到 `@types/lodash/index.d.ts`
-2. 编译器扫到文件头这串指令`/// <reference path="./common/collection.d.ts" /> ` → 把 `common/*.d.ts` 全加载进来
-3. 每个子文件执行 `declare module "../index"` + `interface LoDashStatic` 合并
-4. 合并完，`LoDashStatic` 才长齐三百多个方法
-5. 你敲 `_.` 才有补全
+- `import _ from "lodash"` → TS 解析到 `@types/lodash/index.d.ts`
+- 编译器扫到文件头这串指令`/// <reference path="./common/collection.d.ts" /> ` → 把 `common/*.d.ts` 全加载进来
+- 每个子文件执行 `declare module "../index"` + `interface LoDashStatic` 合并
+- 合并完，`LoDashStatic` 才长齐三百多个方法
+- 你敲 `_.` 才有补全
 
 ```TypeScript
 // @types/lodash/common/util.d.ts
@@ -64,7 +64,7 @@ declare module "./index" {
 const r = mini.自定义方法(3)
 ```
 
-## 根据Lodash提供的类型约束类型
+### 根据Lodash提供的类型约束类型
 
 [24-lodash-groupby.test.ts](./24-lodash-groupby.test.ts)
 
@@ -76,13 +76,64 @@ const groupByAge = <T extends { age: number }>(array: T[]) => {
 }
 ```
 
+### 深挖express类型
+
+#### 🔥调用签名（call signature）
+
+不带名字的 `interface` 成员 ——它叫调用签名（`call signature`）, 函数没有属性名，**它自己就是被调用的那个东西**。
+
+[24.9-call-signature.ts](./24.9-call-signature.ts)
+
+```typescript
+interface MyFn {
+  (name: string): any // ← 没有 key！这就是调用签名
+}
+
+declare const f: MyFn
+
+f("hi")
+```
+
+##### ✅️重载
+
+> 一个 interface 里堆多个无 key 的调用签名，就是函数重载
+
+```typescript
+declare const func: FBoth
+interface FBoth {
+  (name: string): boolean // 调用签名 ①
+  (path: string, handler: () => void): number // 调用签名 ②
+}
+
+func("hello") // 匹配 ①，返回 any
+func("/user", () => {}) // 匹配 ②，返回 number
+```
+
+#### 🔥函数交叉
+
+[24.9-func-intersection.ts](./24.9-func-intersection.ts)
+
+函数交叉 = 把多个调用签名堆到同一个函数上 = 重载
+
+```TypeScript
+type F1 = (name: string) => boolean
+type F2 = (path: string, handler: () => void) => number
+
+type FBoth = F1 & F2
+
+declare const f: FBoth
+
+f("hello") // ✅ 走 F1
+f("/user", () => {}) // ✅ 走 F2，返回 number
+```
+
 ## 目录
 
 - [x] Where Do External Types Come From?
 - [x] Extract Types to Extend an External Library
 - [x] Navigating Lodash's Type Definitions
 - [x] Finding Proper Type Arguments and Generics with Lodash
-- [ ] Navigating Express's Type Definitions
+- [x] Navigating Express's Type Definitions
 - [ ] Add Query Params to an Express Request
 - [ ] Browsing Zod's Types
 - [ ] Create a Runtime and Type Safe Function with Generics and Zod
