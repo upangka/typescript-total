@@ -173,7 +173,7 @@ type FormType = {
 type FormType = z.infer<typeof Form>
 ```
 
-### ✅️规则校验
+### ✅️规则校验(定义校验器)
 
 `.min()/.max()/.email()/.url()` 这些就是“校验链”，一条条串起来对字段加约束；能传自定义 message 就传，把报错文案焊死在自己手里
 
