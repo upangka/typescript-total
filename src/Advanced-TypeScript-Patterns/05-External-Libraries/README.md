@@ -64,12 +64,24 @@ declare module "./index" {
 const r = mini.自定义方法(3)
 ```
 
+## 根据Lodash提供的类型约束类型
+
+[24-lodash-groupby.test.ts](./24-lodash-groupby.test.ts)
+
+```typescript
+const groupByAge = <T extends { age: number }>(array: T[]) => {
+  // 约束过，T的元素始终有age属性
+  const grouped = _.groupBy(array, "age")
+  return grouped
+}
+```
+
 ## 目录
 
 - [x] Where Do External Types Come From?
 - [x] Extract Types to Extend an External Library
 - [x] Navigating Lodash's Type Definitions
-- [ ] Finding Proper Type Arguments and Generics with Lodash
+- [x] Finding Proper Type Arguments and Generics with Lodash
 - [ ] Navigating Express's Type Definitions
 - [ ] Add Query Params to an Express Request
 - [ ] Browsing Zod's Types
