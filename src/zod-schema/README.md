@@ -1,5 +1,9 @@
 # Zod
 
+> Zod 的看家场景——边界设卡，`unknown` 进、可信类型出,不满足条件就直接报错。
+
+不仅能够提供类型还能够进行运行时校验，设卡既能够在类型系统也能够在运行时
+
 ## 核心
 
 ### `parse`运行时检查
@@ -106,9 +110,22 @@ type FormType = {
 type FormType = z.infer<typeof Form>
 ```
 
-### 默认值
+### 🔥默认值
+
+`default()` 会让一个 `schema` 长出**两套类型**。 这是它比 `.optional()` 值钱的地方
 
 [06-default.test.ts](./06-default.test.ts)
+
+Zod 的看家场景——边界设卡，`unknown` 进、可信类型出。
+
+> 签名字面量写 unknown 还是写 FormInput，本质是“你信不信调用方”的选择，边界代码永远默认不信。
+
+`z.input`提取类型
+
+```typescript
+type FormInput = z.input<typeof Form> // { repoName: string; keywords?: string[] | undefined }
+type FormOutput = z.infer<typeof Form> // { repoName: string; keywords: string[] }
+```
 
 ```typescript
 const Form = z.object({
@@ -130,24 +147,59 @@ export const validateFormInput = (values: unknown) => {
 }
 ```
 
-#### `z.input`提取类型
+### 只允许指定的类型
 
-```typescript
+[07-union.test.ts](./07-union.test.ts)
+
+编译期自动补全只弹这两个，运行时也只放这两个，类型与校验严丝合缝
+
+1. `z.union + z.literal`
+2. `z.enum(["a", "b"])` 等价于 `z.union([z.literal("a"), z.literal("b")])`
+
+```TypeScript
+const Form = z.object({
+  repoName: z.string(),
+  privacyLevel: z.union([z.literal("private"), z.literal("public")]),
+  // 或者
+  privacyLevel: z.enum(["private", "public"]),
+})
+
 /**
-type FormInput = {
+type FormType = {
  repoName: string;
- keywords?: string[] | undefined;
+ privacyLevel: "private" | "public";
 }
 */
-type FormInput = z.input<typeof Form>
+type FormType = z.infer<typeof Form>
+```
+
+### ✅️规则校验
+
+`.min()/.max()/.email()/.url()` 这些就是“校验链”，一条条串起来对字段加约束；能传自定义 message 就传，把报错文案焊死在自己手里
+
+[08-validations.test.ts](./08-validations.test.ts)
+
+```typescript
+const Form = z.object({
+  name: z.string(),
+  phoneNumber: z
+    .string()
+    .min(5, "字符串必须至少包含5个字符")
+    .max(20, "String must contain at most 20 character(s)")
+    .optional(),
+  email: z.email("Invalid email"),
+  website: z.url("Invalid url").optional(),
+})
 
 /**
-type FormOutput = {
- repoName: string;
- keywords: string[];
+type FormType = {
+ name: string;
+ email: string;
+ phoneNumber?: string | undefined;
+ website?: string | undefined;
 }
  */
-type FormOutput = z.infer<typeof Form>
+type FormType = z.infer<typeof Form>
 ```
 
 ## 目录
@@ -158,7 +210,7 @@ type FormOutput = z.infer<typeof Form>
 - [x] Extract a Type from a Parser Object
 - [x] Make Schemas Optional
 - [x] Set a Default Value with Zod
-- [ ] Be Specific with Allowed Types
-- [ ] Complex Schema Validation
+- [x] Be Specific with Allowed Types
+- [x] Complex Schema Validation
 - [ ] Reduce Duplicated Code by Composing Schemas
 - [ ] Transform Data from Within a Schema
