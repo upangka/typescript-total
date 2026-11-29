@@ -1,25 +1,40 @@
-import express, { RequestHandler } from "express"
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import express, { type RequestHandler } from "express"
+import dayjs from "dayjs"
 
 const app = express()
 
-// /user?id=124123
+// /user/pkmer?id=20261129
 const getUser: RequestHandler<
-  any,
   {
+    // params 路径参数
     name: string
+  },
+  {
+    // response body
+    id: string
+    name: string
+    msg: string
   },
   any,
   {
+    // query 查询参数
     id: string
   }
 > = (req, res) => {
-  req.query.id
+  const id = req.query.id
+  const name = req.params.name
+  const now = dayjs()
+  const msg = now.format("YYYY-MM-DD HH:mm:ss")
+  console.log(">>>", msg)
+
+  res.send({
+    id,
+    name,
+    msg,
+  })
 }
 
-app.get("/user", (req, res) => {
-  res.send("Hello world")
-})
-
-app.post("/user", (req, res) => {})
+app.get("/user/:name", getUser)
 
 app.listen(3000)

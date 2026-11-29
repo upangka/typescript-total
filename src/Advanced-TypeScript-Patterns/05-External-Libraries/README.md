@@ -127,6 +127,58 @@ f("hello") // ✅ 走 F1
 f("/user", () => {}) // ✅ 走 F2，返回 number
 ```
 
+#### 实战
+
+[24.9-express-types.explainer.ts](./24.9-express-types.explainer.ts)
+
+通过查看`RequestHandler`的类型中的泛型参数定义，跟踪这些泛型用在哪些属性上。从而定义自己的数据
+
+```TypeScript
+// /user/pkmer?id=20261129
+const getUser: RequestHandler<
+  {
+    // params 路径参数
+    name: string
+  },
+  {
+    // response body
+    id: string
+    name: string
+    msg: string
+  },
+  any,
+  {
+    // query 查询参数
+    id: string
+  }
+> = (req, res) => {
+  const id = req.query.id
+  const name = req.params.name
+  const now = dayjs()
+  const msg = now.format("YYYY-MM-DD HH:mm:ss")
+  console.log(">>>", msg)
+
+  res.send({
+    id,
+    name,
+    msg,
+  })
+}
+
+app.get("/user/:name", getUser)
+```
+
+**`req.params`：路径参数 `req.query`：查询参数**
+
+| 特性         | `req.params`                            | `req.query`                              |
+| ------------ | --------------------------------------- | ---------------------------------------- |
+| **数据来源** | URL 路径中的动态片段（路由占位符）      | URL 中`?`后面的键值对                    |
+| **路由定义** | 必须在路由规则中显式声明，如`/user/:id` | 无需在路由中声明，属于附加的可选参数     |
+| **示例 URL** | `/user/123`                             | `/search?q=express&page=2`               |
+| **获取方式** | `req.params.id`→`"123"`                 | `req.query.q`→`"express"`                |
+| **典型用途** | 定位唯一的资源（如文章 ID、用户 ID）    | 过滤、排序、分页、搜索（非核心查询逻辑） |
+| **是否必填** | 通常为必填（缺失会导致路由无法匹配）    | 可选（不影响路由匹配）                   |
+
 ## 目录
 
 - [x] Where Do External Types Come From?
@@ -134,7 +186,7 @@ f("/user", () => {}) // ✅ 走 F2，返回 number
 - [x] Navigating Lodash's Type Definitions
 - [x] Finding Proper Type Arguments and Generics with Lodash
 - [x] Navigating Express's Type Definitions
-- [ ] Add Query Params to an Express Request
+- [x] Add Query Params to an Express Request
 - [ ] Browsing Zod's Types
 - [ ] Create a Runtime and Type Safe Function with Generics and Zod
 - [ ] Override External Library Types
