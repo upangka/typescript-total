@@ -293,7 +293,39 @@ const ObjectWithId = z.object({
 const User = ObjectWithId.extend({
   name: z.string(),
 })
+```
 
+### transform
+
+` transform`拿到 `parse` 通过后的值，把它加工成任意别的东西返回
+
+[10-transform.test.ts](./10-transform.test.ts)
+
+```TypeScript
+const StarWarsPerson = z
+  .object({
+    name: z.string().transform((name) => {
+      return `${PREFIX} ${name}`
+    }),
+  })
+  .transform((person) => ({
+    ...person,
+    nameAsArray: person.name.split(" "),
+  }))
+
+const StarWarsPeopleResults = z.object({
+  results: z.array(StarWarsPerson),
+})
+
+/**
+type StarWarsPeopleResultsType = {
+  results: {
+    nameAsArray: string[];
+    name: string;
+  }[];
+}
+ */
+type StarWarsPeopleResultsType = z.infer<typeof StarWarsPeopleResults>
 ```
 
 ## 目录
@@ -307,4 +339,4 @@ const User = ObjectWithId.extend({
 - [x] Be Specific with Allowed Types
 - [x] Complex Schema Validation
 - [x] Reduce Duplicated Code by Composing Schemas
-- [ ] Transform Data from Within a Schema
+- [x] Transform Data from Within a Schema
