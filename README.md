@@ -66,6 +66,20 @@ pnpm add @types/diff -D        # 添加依赖，写进 devDependencies
 pnpm i @types/diff -D          # 完全等价，i 就是 install 的缩写
 ```
 
+查看版本
+
+```Shell
+> pnpm ls lodash express @types/lodash @types/express
+
+dependencies:
+express 5.3.0
+lodash 4.18.1
+
+devDependencies:
+@types/express 5.0.6
+@types/lodash 4.17.28
+```
+
 # tsx直接执行ts
 
 tsx 是 TS 执行器：它内部用 esbuild 把 TS 秒转译成 JS 再用 Node 跑起来，跳过 tsc 编译那一步。你不用先 tsc 生成 .js 再 node xxx.js，直接 tsx xxx.ts 一把梭。
