@@ -133,6 +133,8 @@ f("/user", () => {}) // ✅ 走 F2，返回 number
 
 通过查看`RequestHandler`的类型中的泛型参数定义，跟踪这些泛型用在哪些属性上, 从而确定泛型**槽位**。从而定义自己的数据
 
+> **凡是声明 query/params 为精确类型，就等于对编译器撒了个“我保证运行时有”的谎，函数体第一行必须真的去验证它** 。声明越精确，运行时欠的验证债越多。 生产中一般配置zod一起使用
+
 ```TypeScript
 // /user/pkmer?id=20261129
 const getUser: RequestHandler<
