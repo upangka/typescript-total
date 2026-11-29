@@ -43,6 +43,6 @@ it("Should validate correct inputs", async () => {
 })
 
 it("Should throw when you do not include the name", async () => {
-  //  /received undefined/ 是RegExp正则
+  //  /received undefined/ 是RegExp 正则表达式字面量（RegExp literal）
   expect(() => validateFormInput({})).toThrow(/received undefined/)
 })
