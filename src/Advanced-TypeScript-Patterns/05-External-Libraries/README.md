@@ -22,11 +22,32 @@ type ReturnTypeOfFetchUserWithFullName = Awaited<ReturnType<FetchUserFunc>> & {
 }
 ```
 
+### Lodash 类型定义分析
+
+1. `import _ from "lodash"` → TS 解析到 `@types/lodash/index.d.ts`
+2. 编译器扫到文件头这串指令`/// <reference path="./common/collection.d.ts" /> ` → 把 `common/*.d.ts` 全加载进来
+3. 每个子文件执行 `declare module "../index"` + `interface LoDashStatic` 合并
+4. 合并完，`LoDashStatic` 才长齐三百多个方法
+5. 你敲 `_.` 才有补全
+
+```TypeScript
+// @types/lodash/common/util.d.ts
+import _ = require("../index");      // ← ① 把 index 当模块引进来，本文件成为模块
+
+declare module "../index" {          // ← ② 打开同一个 index 模块
+  interface LoDashStatic {           // ← ③ 声明合并：接口同名，成员累加
+    attempt(func: (...args: any[]) => TResult, ...args: any[]): TResult | Error;
+  }
+}
+```
+
+这一套的实际效果是：`@types` 把三百多个方法散在几十个文件里，每个文件各扩充一次，最后用户 `import _ from "lodash"`拿到的是一个合体完毕的`LoDashStatic`。**分治声明，合并使用。**
+
 ## 目录
 
 - [x] Where Do External Types Come From?
 - [x] Extract Types to Extend an External Library
-- [ ] Navigating Lodash's Type Definitions
+- [x] Navigating Lodash's Type Definitions
 - [ ] Finding Proper Type Arguments and Generics with Lodash
 - [ ] Navigating Express's Type Definitions
 - [ ] Add Query Params to an Express Request
