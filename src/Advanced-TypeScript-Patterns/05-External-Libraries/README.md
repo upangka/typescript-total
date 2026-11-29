@@ -131,7 +131,7 @@ f("/user", () => {}) // ✅ 走 F2，返回 number
 
 [24.9-express-types.explainer.ts](./24.9-express-types.explainer.ts)
 
-通过查看`RequestHandler`的类型中的泛型参数定义，跟踪这些泛型用在哪些属性上。从而定义自己的数据
+通过查看`RequestHandler`的类型中的泛型参数定义，跟踪这些泛型用在哪些属性上, 从而确定泛型**槽位**。从而定义自己的数据
 
 ```TypeScript
 // /user/pkmer?id=20261129
