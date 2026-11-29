@@ -278,6 +278,24 @@ type FormType = {
 type FormType = z.infer<typeof Form>
 ```
 
+### 合并属性
+
+[09-composing-objects.test.ts](./09-composing-objects.test.ts)
+
+推荐是用`extend`的形式
+
+```TypeScript
+const ObjectWithId = z.object({
+  id: z.uuid(),
+})
+
+// 推荐
+const User = ObjectWithId.extend({
+  name: z.string(),
+})
+
+```
+
 ## 目录
 
 - [x] Runtime Type Checking with Zod
@@ -288,5 +306,5 @@ type FormType = z.infer<typeof Form>
 - [x] Set a Default Value with Zod
 - [x] Be Specific with Allowed Types
 - [x] Complex Schema Validation
-- [ ] Reduce Duplicated Code by Composing Schemas
+- [x] Reduce Duplicated Code by Composing Schemas
 - [ ] Transform Data from Within a Schema

@@ -117,6 +117,10 @@ it("Infer 推导出 number", () => {
 })
 ```
 
+
+`vitest run`对于`expectTypeOf`不会生效，得使用`vitest typecheck`
+
+
 ## package.json脚本
 
 [package.json](./package.json)
