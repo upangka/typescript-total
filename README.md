@@ -117,4 +117,8 @@ pnpm test:run src/14-Designing-Your-Types
 pnpm test:run 13
 ```
 
+# 公开API
+
+[SWAPI——Star Wars API，星球大战的公开 API](https://swapi.dev/)
+
 # End
