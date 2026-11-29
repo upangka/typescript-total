@@ -98,6 +98,27 @@ npx tsx .\index.ts
 
 # vitest
 
+[zod-schema/meta-types.test.ts](./src/zod-schema/meta-types.test.ts)
+
+```TypeScript
+import { it, expect, expectTypeOf } from "vitest"
+
+
+it("NumberBox.parse 接受 number 并原样返回", () => {
+  expect(NumberBox.parse(42)).toBe(42)
+})
+
+it("NumberBox.parse 拒绝非 number 并抛错", () => {
+  expect(() => NumberBox.parse("42")).toThrow("Need number type")
+})
+
+it("Infer 推导出 number", () => {
+  expectTypeOf<R>().toEqualTypeOf<number>()
+})
+```
+
+## package.json脚本
+
 [package.json](./package.json)
 
 ```json
