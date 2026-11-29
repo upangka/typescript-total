@@ -189,6 +189,6 @@ app.get("/user/:name", getUser)
 - [x] Finding Proper Type Arguments and Generics with Lodash
 - [x] Navigating Express's Type Definitions
 - [x] Add Query Params to an Express Request
-- [ ] Browsing Zod's Types
+- [x] Browsing Zod's Types
 - [ ] Create a Runtime and Type Safe Function with Generics and Zod
 - [ ] Override External Library Types

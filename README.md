@@ -42,6 +42,14 @@
 6. [Identity Functions](./src/Advanced-TypeScript-Patterns/06-Identity-Functions/README.md)
 7. [Challenges](./src/Advanced-TypeScript-Patterns/07-Challenges/README.md)
 
+## Zod
+
+<div align="center">
+  <img src="./images/zod.png" style="width: 60%;" alt="Advanced TypeScript Patterns">
+</div>
+
+[zod](./src/zod-schema/README.md)
+
 # 快捷链接
 
 - [ts playground](https://www.typescriptlang.org/play/v2/)
