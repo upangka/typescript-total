@@ -43,6 +43,27 @@ declare module "../index" {          // ← ② 打开同一个 index 模块
 
 这一套的实际效果是：`@types` 把三百多个方法散在几十个文件里，每个文件各扩充一次，最后用户 `import _ from "lodash"`拿到的是一个合体完毕的`LoDashStatic`。**分治声明，合并使用。**
 
+#### 理解`declare module "./index"`
+
+现代方法，分治声明。[mini-modern/number.d.ts](./mini-modern/number.d.ts)
+
+```TypeScript
+import "./index"
+
+declare module "./index" {
+  interface MiniStatic {
+    inc(n: number): number
+    自定义方法(n: number): number
+  }
+}
+```
+
+现在类型提示真的有这个方法[23.declare-module.define.test.ts](./23.declare-module.define.test.ts)
+
+```typescript
+const r = mini.自定义方法(3)
+```
+
 ## 目录
 
 - [x] Where Do External Types Come From?
