@@ -64,13 +64,55 @@ ZodError: [
 ]
 ```
 
+### 数组类型
+
+[03-array.test.ts](./03-array.test.ts)
+
+```TypeScript
+const StarWarsPerson = z.object({
+  name: z.string(),
+})
+
+const StarWarsPeopleResults = z.object({
+  results: z.array(StarWarsPerson),
+})
+```
+
+### `z.infer`从Schema反推出类型
+
+[04-infer.test.ts](./04-infer.test.ts)
+
+```TypeScript
+type StarWarsPeopleResultsType = z.infer<typeof StarWarsPeopleResults>
+```
+
+### 可选属性
+
+[05-optional.test.ts](./05-optional.test.ts)
+
+```TypeScript
+const Form = z.object({
+  name: z.string(),
+  phoneNumber: z.string().optional(),
+  //                     ^ 🕵️‍♂️
+})
+
+/*
+type FormType = {
+    name: string;
+    phoneNumber?: string | undefined;
+}
+ */
+type FormType = z.infer<typeof Form>
+```
+
 ## 目录
 
 - [x] Runtime Type Checking with Zod
 - [x] Verify Unknown APIs with an Object Schema
-- [ ] Create an Array of Custom Types
-- [ ] Extract a Type from a Parser Object
-- [ ] Make Schemas Optional
+- [x] Create an Array of Custom Types
+- [x] Extract a Type from a Parser Object
+- [x] Make Schemas Optional
 - [ ] Set a Default Value with Zod
 - [ ] Be Specific with Allowed Types
 - [ ] Complex Schema Validation
