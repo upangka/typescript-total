@@ -106,6 +106,50 @@ type FormType = {
 type FormType = z.infer<typeof Form>
 ```
 
+### 默认值
+
+[06-default.test.ts](./06-default.test.ts)
+
+```typescript
+const Form = z.object({
+  repoName: z.string(),
+  keywords: z.array(z.string()).default([]), // 默认值
+})
+
+/*
+const validateFormInput: (values: unknown) => {
+    repoName: string;
+    keywords: string[];
+}
+*/
+export const validateFormInput = (values: unknown) => {
+  // 从unknown变成具体的类型
+  const parsedData = Form.parse(values)
+
+  return parsedData
+}
+```
+
+#### `z.input`提取类型
+
+```typescript
+/**
+type FormInput = {
+ repoName: string;
+ keywords?: string[] | undefined;
+}
+*/
+type FormInput = z.input<typeof Form>
+
+/**
+type FormOutput = {
+ repoName: string;
+ keywords: string[];
+}
+ */
+type FormOutput = z.infer<typeof Form>
+```
+
 ## 目录
 
 - [x] Runtime Type Checking with Zod
@@ -113,7 +157,7 @@ type FormType = z.infer<typeof Form>
 - [x] Create an Array of Custom Types
 - [x] Extract a Type from a Parser Object
 - [x] Make Schemas Optional
-- [ ] Set a Default Value with Zod
+- [x] Set a Default Value with Zod
 - [ ] Be Specific with Allowed Types
 - [ ] Complex Schema Validation
 - [ ] Reduce Duplicated Code by Composing Schemas
