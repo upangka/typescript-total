@@ -13,6 +13,13 @@
 
 [31-merge-dynamic-object-with-global.test.ts](./31-merge-dynamic-object-with-global.test.ts)
 
+`interface A extends B` 里这个 B，TS 要的不是"必须是 interface"，而是"必须是一个带静态已知成员的对象类型、或这种对象类型的交叉类型"。谁满足这个条件谁就能挂上去。能站这个位置的：
+
+1. 一个 interface ✅（最常见）
+2. 一个 class ✅
+3. 一个解析成对象类型的 type alias​ ✅（这个案例使用）
+4. 一个对象类型的交叉​ A & B ✅
+
 ```typescript
 // 管运行时
 Object.assign(window, addAllOfThisToWindow)

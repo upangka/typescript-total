@@ -11,9 +11,11 @@ const addAllOfThisToWindow = {
 // 管运行时
 Object.assign(window, addAllOfThisToWindow)
 
+class A {}
 // 管编译类型
 declare global {
   type TStuffToAdd = typeof addAllOfThisToWindow
+  //   interface Window extends TStuffToAdd, A {}
   interface Window extends TStuffToAdd {}
 }
 
