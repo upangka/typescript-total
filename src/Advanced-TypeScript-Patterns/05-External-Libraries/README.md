@@ -181,6 +181,72 @@ app.get("/user/:name", getUser)
 | **典型用途** | 定位唯一的资源（如文章 ID、用户 ID）    | 过滤、排序、分页、搜索（非核心查询逻辑） |
 | **是否必填** | 通常为必填（缺失会导致路由无法匹配）    | 可选（不影响路由匹配）                   |
 
+### Zod类型推断
+
+核心思想：把 `schema: unknown` 换成 `schema: TSchema`，让 TS 从 schema 里把类型“反解”出来。
+
+[zod-schema](../../zod-schema/README.md)
+
+[26-usage-with-zod.test.ts](./26-usage-with-zod.test.ts)
+
+```typescript
+const makeZodSafeFunction = <TValue, TResult>(
+  schema: z.ZodType<TValue>,
+  func: (arg: TValue) => TResult,
+) => {
+  return (arg: TValue) => {
+    const result = schema.parse(arg)
+    return func(result)
+  }
+}
+
+const addTwoNumbersArg = z.object({
+  a: z.number(),
+  b: z.number(),
+})
+
+const addTwoNumbers = makeZodSafeFunction(
+  addTwoNumbersArg,
+  (args) => args.a + args.b,
+)
+```
+
+```typescript
+interface ZodType<
+  out Output = unknown,        // ① 输出类型
+  out Input = unknown,         // ② 输入类型
+  out Internals extends core.$ZodTypeInternals<Output, Input>   // ③ 内部实现
+    = core.$ZodTypeInternals<Output, Input>
+>
+```
+
+1. `z.infer<typeof s>` = 拿 Output（第二个思路里的"解析后类型"）
+2. `z.input<typeof s>` = 拿 Input（"解析前类型"）
+3. `Internals` 和你无关，看不见它就行
+
+---
+
+### 模块增强
+
+覆盖已有库的函数签名类型
+
+1. [lodash](#根据lodash提供的类型约束类型) 那轮能增强成功，是因为 `LoDashStatic` 是个 `interface`（类型容器），往里塞成员是「合并」，合法。
+2. 这里要改的是 `getAnimatingState` 这个函数值的返回类型，而它在 `.ts` 源码里已存在——增强盖不动值
+
+> [fake-animation-lib](./fake-animation-lib/index.ts)是个可编辑的 `.ts` 源文件,里面已经有 getAnimatingState 这个值了。模块增强对「已存在的值」只能合并、不能重新声明一个同名 `const`
+
+[26.5-override-external-lib-types.test.ts](./26.5-override-external-lib-types.test.ts)
+
+[override-fake-animation-lib.d.ts](./override-fake-animation-lib.d.ts)原本的样子如下：(本项目中添加了别名来模仿效果)
+
+```typescript
+declare module "fake-animation-lib-solution" {
+  export type AnimatingState =
+    "before-animation" | "animating" | "after-animation"
+  export function getAnimatingState(): AnimatingState
+}
+```
+
 ## 目录
 
 - [x] Where Do External Types Come From?
@@ -190,5 +256,5 @@ app.get("/user/:name", getUser)
 - [x] Navigating Express's Type Definitions
 - [x] Add Query Params to an Express Request
 - [x] Browsing Zod's Types
-- [ ] Create a Runtime and Type Safe Function with Generics and Zod
-- [ ] Override External Library Types
+- [x] Create a Runtime and Type Safe Function with Generics and Zod
+- [x] Override External Library Types

@@ -160,6 +160,8 @@ const StarWarsPeopleResults = z.object({
 
 ### `z.infer`从Schema反推出类型
 
+[z.ZodType](../Advanced-TypeScript-Patterns/05-External-Libraries/README.md#zod类型推断)
+
 [04-infer.test.ts](./04-infer.test.ts)
 
 ```TypeScript
