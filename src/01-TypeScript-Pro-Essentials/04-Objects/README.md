@@ -4,9 +4,7 @@
 
 `Record`,`Pick`,`Omit`,`PropertyKey`,`Partial`,`Required`
 
-```
-code
-```
+[`Extract`](../../Advanced-TypeScript-Patterns/07-Challenges/README.md#extract)
 
 ## 核心总结
 
