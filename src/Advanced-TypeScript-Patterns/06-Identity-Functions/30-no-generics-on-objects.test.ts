@@ -54,7 +54,7 @@ const pickFunc = <T extends string>(arr: T[]): T => arr[0]
 
 // TS 要找一个 T，让 ["/", "/about", "/contact"] 能塞进 T[]
 const r = pickFunc(["/", "/about", "/contact"])
-
+// type rType = "/" | "/about" | "/contact"
 type rType = typeof r
 
 export { rType }
