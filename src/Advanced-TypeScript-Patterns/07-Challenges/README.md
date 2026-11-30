@@ -187,10 +187,14 @@ type E = Extract<
 > // { a: 1;extra: "something ..."; }
 ```
 
+### 类型和运行时安全
+
+[zod类型推断](../05-External-Libraries/README.md#zod类型推断)
+
 ## 目录
 
-- [x] Merge Dynamic Objects with Global Objects
-- [x] Narrowing with an Array
+- [X] Merge Dynamic Objects with Global Objects
+- [X] Narrowing with an Array
 - [ ] Create a Type-Safe Request Handler with Zod and Express
 - [ ] Building a Dynamic Reducer
 - [ ] Custom JSX Elements
