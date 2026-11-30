@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 import { expect, it } from "vitest"
 import { Equal, Expect } from "@total-typescript/helpers"
@@ -139,3 +140,21 @@ it("Should error if you pass an incorrect payload", () => {
     },
   )
 })
+
+/**
+type ReducerParams = ({
+ type: "LOG_IN";
+} & {
+ username: string;
+ password: string;
+}) | {
+ type: "LOG_OUT";
+} | ({
+ type: "UPDATE_USERNAME";
+} & {
+ username: string;
+})
+ */
+type ReducerParams = Parameters<typeof reducer.reduce>[1]
+
+export { ReducerParams }

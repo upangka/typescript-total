@@ -106,13 +106,39 @@ const printUser = printObj
 
 [154.9-evolving-any-arrays.test.ts](./154.9-evolving-any-arrays.test.ts)
 
-### 回调函数（参数比较）
+### 🔥回调函数参数数量可省略
 
 function parameter comparisons
 
 > 核心规则：传入的回调，参数可以「比要求的少」
 
 [./155-function-parameter-comparisons.test.ts](./155-function-parameter-comparisons.test.ts)
+
+TS 一条铁律： **函数参数的个数，少的能冒充多的。** 学名叫「回调函数参数数量可省略」，本质是可赋值性里对函数的一项放宽
+
+判断两个函数能不能赋值，TS 不看名字、看 **参数类型和返回值** 。但参数**个数**上有一条特殊豁免
+
+[reducer](../../Advanced-TypeScript-Patterns/07-Challenges/README.md#reducer)
+
+```TypeScript
+
+// 定义了多个参数
+type CallbackType = (
+  event: Event,
+  x: number,
+  y: number,
+  screenId: number,
+) => void
+
+const listenToEvent = (callback: CallbackType) => {}
+
+// 以下在ts中都允许
+listenToEvent(() => {})
+listenToEvent((event) => {})
+listenToEvent((event, x, y) => {})
+
+listenToEvent((event, x, y, screenId) => {})
+```
 
 #### 函数联合调用
 

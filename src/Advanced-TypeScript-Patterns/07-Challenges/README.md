@@ -262,7 +262,51 @@ function makeHandler(config: { prefix?: string }, handler: Handler): Handler {
 
 ### Reducer
 
-[Builder模式](../04-Classes/README.md#️type-safe-map实战)
+基础:
+
+1. [Builder模式](../04-Classes/README.md#️type-safe-map实战)
+2. [回调函数参数数量可省略](../../01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md#回调函数参数数量可省略)
+
+### 扫盲reducer使用场景扫盲
+
+reducer其实从设计模式的角度来说就是使用策略模式（addHandler）来进行优化`switch`冗长的结构表示
+
+| **策略模式角色**      | **这题里的东西**                                            |
+| --------------------- | ----------------------------------------------------------- |
+| **Context（上下文）** | `DynamicReducer`本体                                        |
+| **Strategy 接口**     | `(state, payload) => TState`这个 handler 签名               |
+| **具体策略**          | `LOG_IN`handler、`LOG_OUT`handler、`UPDATE_USERNAME`handler |
+| **策略注册表 / 分发** | `this.handlers`+`reduce`里`this.handlers[action.type]`      |
+| **客户端选策略**      | `action.type`决定走哪个 handler                             |
+
+**这个案例 = 策略模式（消灭 switch，handler 即策略）+ Builder Pattern（链式注册）+ TS 泛型累积（把策略注册表变成编译期判别联合）。** **真正难的、这课真正想教你的，是后面那层"动态注册的东西怎么用类型系统在编译期追明白"，那是 Java 给不了你的。**
+
+---
+
+普通 reducer 你写死一个大的 switch：
+
+```typescript
+function reducer(state, action) {
+  switch (action.type) {
+    case "LOG_IN": return {...}
+    case "LOG_OUT": return {...}
+    default: return state
+  }
+}
+```
+
+做成”插件式”：谁来都行，你自己注册你关心的 action 怎么处理，（reducer 框架）负责分发。
+
+```typescript
+const reducer = new DynamicReducer<State>()
+  .addHandler("LOG_IN", (state, payload) => { ... })   // 注册：LOG_IN 来了这么处理
+  .addHandler("LOG_OUT", (state, payload) => { ... })  // 注册：LOG_OUT 这么处理
+```
+
+1. addHandler = 往登记表里塞一个”action 类型 → 处理函数”的映射。链一次登记一个。
+2. reduce = 来了个 action，查登记表，找到对应 handler，调它拿到新状态。
+
+这就是个”可插拔的 action 分发器”。​ 谁想扩展，自己 `.addHandler` 挂一个，不用动核心代码。
 
 ## 目录
 
