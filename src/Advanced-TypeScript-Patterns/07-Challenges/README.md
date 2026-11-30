@@ -267,7 +267,49 @@ function makeHandler(config: { prefix?: string }, handler: Handler): Handler {
 1. [Builder模式](../04-Classes/README.md#️type-safe-map实战)
 2. [回调函数参数数量可省略](../../01-TypeScript-Pro-Essentials/10-The-Weird-Parts-of-TypeScript/README.md#回调函数参数数量可省略)
 
-### 扫盲reducer使用场景扫盲
+[34-dynamic-reducer.test.ts](./34-dynamic-reducer.test.ts)
+
+```typescript
+/**
+ * TPayloadContainer 中间累加，提供给reducer做可判别类型转换
+ */
+export class DynamicReducer<
+  TState,
+  TPayloadContainer extends Record<string, any> = {},
+> {
+  private handlers = {} as Record<
+    string,
+    (state: TState, payload: any) => TState
+  >
+
+  addHandler<
+    const TType extends string,
+    TPayLoad extends Record<string, any> = {},
+  >(
+    type: TType,
+    handler: (state: TState, payload: TPayLoad) => TState,
+  ): DynamicReducer<TState, TPayloadContainer & Record<TType, TPayLoad>> {
+    this.handlers[type] = handler
+
+    return this
+  }
+
+  reduce(
+    state: TState,
+    action: PayloadsToDiscriminatedUnion<TPayloadContainer>,
+  ): TState {
+    void action.type
+    const handler = this.handlers[action.type]
+    if (!handler) {
+      return state
+    }
+
+    return handler(state, action)
+  }
+}
+```
+
+#### 扫盲reducer使用场景扫盲
 
 reducer其实从设计模式的角度来说就是使用策略模式（addHandler）来进行优化`switch`冗长的结构表示
 
@@ -306,7 +348,7 @@ const reducer = new DynamicReducer<State>()
 1. addHandler = 往登记表里塞一个”action 类型 → 处理函数”的映射。链一次登记一个。
 2. reduce = 来了个 action，查登记表，找到对应 handler，调它拿到新状态。
 
-这就是个”可插拔的 action 分发器”。​ 谁想扩展，自己 `.addHandler` 挂一个，不用动核心代码。
+这就是个”可插拔的 action 分发器”。 谁想扩展，自己 `.addHandler` 挂一个，不用动核心代码。
 
 ## 目录
 

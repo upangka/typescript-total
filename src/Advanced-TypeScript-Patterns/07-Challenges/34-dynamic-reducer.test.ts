@@ -31,9 +31,7 @@ type Ex = Record<
 type Er = PayloadsToDiscriminatedUnion<Ex>
 
 /**
- * Clue:
- *
- * You'll need to add two generics here!
+ * TPayloadContainer 中间累加，提供给reducer做可判别类型转换
  */
 export class DynamicReducer<
   TState,
