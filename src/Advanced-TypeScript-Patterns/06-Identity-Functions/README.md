@@ -2,6 +2,8 @@
 
 身份函数（Identity Function）
 
+核心命题：`(x) => x` 这个函数，运行时啥也没干，但它能在类型层“锁住”字面量、控制推断行为
+
 ## 核心
 
 ### const 类型参数（const type parameter）
