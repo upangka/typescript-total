@@ -114,10 +114,91 @@ type NoInfer<T> = [T][T extends any ? 0 : never];
 1. `[T]` → 把 `T` 塞进一个元组；
 2. `[T extends any ? 0 : never]` → 索引位置。`T extends any` 对任何 T 都为真，所以结果是 0；但关键在于：把 T 放进"条件类型的索引"位置，会推迟（defer）它的推断——TS 不会用这个位置来推断 T，只会在 T 已经从别处推断出来后再拿来做检查。
 
+### 🔥泛型流
+
+[30-no-generics-on-objects.test.ts](./30-no-generics-on-objects.test.ts)
+
+**当一个对象里「A 字段的值」要约束「B 字段的键」，对象本身做不到，必须升级成身份函数——用泛型从 A 推断出联合（`TArr[number]`），再用 `Record<联合, ...>` 约束 B。** 追泛型流向就三步：**入参推断 → `[number]` 提取联合 → `Record` 下游约束**
+
+|                 | **写法A**                                                | **写法B**                                        |
+| --------------- | -------------------------------------------------------- | ------------------------------------------------ |
+| 泛型抓的是      | **整个数组** ：`TRoutes extends Array<string>`           | **单个元素** ：`TRoute extends string`           |
+| 推断结果        | `TRoutes = readonly ["/", "/about", "/contact"]`（元组） | `TRoute = "/" \| "/about" \| "/contact"`（联合） |
+| 怎么拿到联合    | `TRoutes[number]` **索引**拍平成联合                     | 本身就是联合，无需索引                           |
+| 映射类型        | `[K in TRoutes[number]]`                                 | `[K in TRoute]`                                  |
+| 需不需要`const` | **需要** （否则元组变`string[]`）                        | 通常不需要                                       |
+
+> 写法A
+
+```TypeScript
+interface Config<TRoutes extends Array<string>> {
+  routes: TRoutes
+  fetchers: {
+    [K in TRoutes[number]]?: () => any
+  }
+}
+
+function makeConfigObj<const TRoutes extends string[]>(
+  config: Config<TRoutes>,
+) {
+  return config
+}
+
+export const configObj = makeConfigObj({
+  routes: ["/", "/about", "/contact"],
+  fetchers: {
+    "/about": () => {},
+  },
+})
+```
+
+> 写法B
+
+```typescript
+interface ConfigObj<TRoute extends string> {
+  routes: TRoute[]
+  fetchers: {
+    [K in TRoute]?: () => any
+  }
+}
+
+const makeConfigObj = <TRoute extends string>(config: ConfigObj<TRoute>) =>
+  config
+
+export const configObj = makeConfigObj({
+  routes: ["/", "/about", "/contact"],
+  fetchers: {
+    "/about": () => {},
+  },
+})
+```
+
+`routes` 是 `TRoute[]`（一个 `TRoute` 的数组）。TS 拿 `["/", "/about", "/contact"] 去匹配 TRoute[]`，会把每个元素推断成字面量类型，于是：
+
+```TypeScript
+TRoute = "/" | "/about" | "/contact"   // ← 三个字面量组成的联合！
+```
+
+#### ✅️`T[]`是数组类型不是元组
+
+下面这个例子，能够更好理解`T`与`T[]`的关系：
+
+> TS 要找一个 T，让 `["/", "/about", "/contact"]` 能塞进 `T[]`
+
+```TypeScript
+const pickFunc = <T extends string>(arr: T[]): T => arr[0]
+
+// TS 要找一个 T，让 ["/", "/about", "/contact"] 能塞进 T[]
+const r = pickFunc(["/", "/about", "/contact"])
+
+// type rType = "/" | "/about" | "/contact"
+type rType = typeof r
+```
+
 ## 目录
 
 - [x] Identity Functions as an Alternative to the `as const`
 - [x] Add Constraints to an Identity Function
 - [x] Specifying Where Inference Should Not Happen
-- [ ] Find the Generic Flow of an Identity Function
+- [x] Find the Generic Flow of an Identity Function
 - [ ] Reverse Mapped Types
