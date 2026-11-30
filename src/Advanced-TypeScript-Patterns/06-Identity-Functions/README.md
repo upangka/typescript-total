@@ -348,4 +348,4 @@ TObj 一旦定型，`keyof TObj` 就有值 = `"click" | "focus" | "change"`。�
 - [x] Add Constraints to an Identity Function
 - [x] Specifying Where Inference Should Not Happen
 - [x] Find the Generic Flow of an Identity Function
-- [ ] Reverse Mapped Types
+- [x] Reverse Mapped Types

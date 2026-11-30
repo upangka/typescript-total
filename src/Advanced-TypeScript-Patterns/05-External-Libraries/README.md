@@ -2,7 +2,7 @@
 
 类型大致从四个地方流进我们的项目代码中
 
-① 自己写/推断、② TS 自带 lib.d.ts、③ 库自带 .d.ts、④ @types 社区包
+① 自己写/推断、② TS 自带 `lib.d.ts`、③ 库自带 `.d.ts`、④ @types 社区包
 
 **Lodash 练读重载，Express 练填泛型参数，Zod 练 schema 反推类型**
 
