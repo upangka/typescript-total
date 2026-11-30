@@ -260,10 +260,14 @@ function makeHandler(config: { prefix?: string }, handler: Handler): Handler {
 }
 ```
 
+### Reducer
+
+[Builder模式](../04-Classes/README.md#️type-safe-map实战)
+
 ## 目录
 
 - [x] Merge Dynamic Objects with Global Objects
 - [x] Narrowing with an Array
 - [x] Create a Type-Safe Request Handler with Zod and Express
-- [ ] Building a Dynamic Reducer
+- [x] Building a Dynamic Reducer
 - [ ] Custom JSX Elements

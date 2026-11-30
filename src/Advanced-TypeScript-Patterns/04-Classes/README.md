@@ -181,7 +181,7 @@ const map = new TypeSafeStringMap()
 
 ##### 提供默认的类型`{}`
 
-需要提供默认类型，不然`get(keyof TMap)`会失效，退化为string,而不是具体的key
+需要提供默认类型，不然`get(keyof TMap)`会失效(`{}相当于是累加器`) [Reducer](../07-Challenges/README.md#reducer)，退化为string,而不是具体的key
 
 ```typescript
 class TypeSafeStringMap<TMap extends Record<string, string> = {}>
