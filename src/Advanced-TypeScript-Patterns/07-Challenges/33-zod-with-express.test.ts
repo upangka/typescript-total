@@ -3,13 +3,15 @@ import { it } from "vitest"
 import { z, ZodError } from "zod"
 import { Equal, Expect } from "@total-typescript/helpers"
 
+const app = express()
+
 const makeTypeSafeHandler = <TQuery = any, TBody = any>(
   config: {
     query?: z.ZodType<TQuery>
     body?: z.ZodType<TBody>
   },
   handler: RequestHandler<any, any, TBody, TQuery>,
-): RequestHandler<any, any, TBody, TQuery> => {
+): RequestHandler => {
   return (req, res, next) => {
     const { query, body } = req
     if (config.query) {
@@ -26,11 +28,9 @@ const makeTypeSafeHandler = <TQuery = any, TBody = any>(
         return res.status(400).send((e as ZodError).message)
       }
     }
-    return handler(req, res, next)
+    return handler(req as Parameters<typeof handler>[0], res, next)
   }
 }
-
-const app = express()
 
 it("Should make the query AND body type safe", () => {
   app.get(

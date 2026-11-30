@@ -187,14 +187,83 @@ type E = Extract<
 > // { a: 1;extra: "something ..."; }
 ```
 
-### 类型和运行时安全
+### 🔥类型和运行时安全
 
-[zod类型推断](../05-External-Libraries/README.md#zod类型推断)
+这题的 query/body 是从 HTTP 请求来的，运行时才有值，编译期你根本不知道里面是啥。​ 靠什么焊？靠 Zod——parse 管运行时校验，z.infer 管编译期抽类型，一个 schema 身兼两职。这就是它跟 as 硬掰的本质区别：as 是你撒谎，z.infer 是 schema 说了算、还附赠运行时真去验。
+
+基本上基于`z.ZodType`[zod类型推断](../05-External-Libraries/README.md#zod类型推断) 先提取类型，如果因为`query?: z.ZodType<TQuery>`提取不出TQuery类型的时候，使用默认值any，就能通过第二个测试。
+
+> `z.ZodType<提取类型>` + 泛型默认值
+
+先弄清楚这个**高阶函数/装饰器模式**的核心结构： `makeTypeSafeHandler` 本身不是一个 handler，它是一个"handler 工厂"——你喂给它一个 handler，它吐出一个新的 handler。
+
+```typescript
+const makeTypeSafeHandler = (config, handler) => {
+  return (req, res, next) => {
+    // 1. 先用 config 里的 zod schema 校验 req.query / req.body
+    // 2. 校验通过后，再调用传入的 handler
+  }
+}
+
+app.get(
+  "/users",
+  makeTypeSafeHandler(   // ← 注意这里直接调用了！调用后返回一个 RequestHandler
+    { query: ..., body: ... },   // 第一个参数：配置
+    (req, res) => { ... }        // 第二个参数：你的业务 handler
+  )
+)
+```
+
+---
+
+解决方案： [33-zod-with-express.test.ts](./33-zod-with-express.test.ts)
+
+```typescript
+const makeTypeSafeHandler = <TQuery = any, TBody = any>(
+  config: {
+    query?: z.ZodType<TQuery>
+    body?: z.ZodType<TBody>
+  },
+  handler: RequestHandler<any, any, TBody, TQuery>,
+): RequestHandler => {
+  return (req, res, next) => {
+    const { query, body } = req
+    if (config.query) {
+      try {
+        config.query.parse(query)
+      } catch (e) {
+        return res.status(400).send((e as ZodError).message)
+      }
+    }
+    if (config.body) {
+      try {
+        config.body.parse(body)
+      } catch (e) {
+        return res.status(400).send((e as ZodError).message)
+      }
+    }
+    return handler(req as Parameters<typeof handler>[0], res, next)
+  }
+}
+```
+
+#### 装饰函数
+
+[33.1-decorator-func.ts](./33.1-decorator-func.ts)
+
+```TypeScript
+function makeHandler(config: { prefix?: string }, handler: Handler): Handler {
+  return (text) => {
+    const finalText = config.prefix ? config.prefix + text : text
+    return handler(finalText)
+  }
+}
+```
 
 ## 目录
 
-- [X] Merge Dynamic Objects with Global Objects
-- [X] Narrowing with an Array
-- [ ] Create a Type-Safe Request Handler with Zod and Express
+- [x] Merge Dynamic Objects with Global Objects
+- [x] Narrowing with an Array
+- [x] Create a Type-Safe Request Handler with Zod and Express
 - [ ] Building a Dynamic Reducer
 - [ ] Custom JSX Elements
