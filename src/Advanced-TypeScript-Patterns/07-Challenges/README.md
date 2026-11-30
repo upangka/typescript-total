@@ -189,7 +189,7 @@ type E = Extract<
 
 ### 🔥类型和运行时安全
 
-这题的 query/body 是从 HTTP 请求来的，运行时才有值，编译期你根本不知道里面是啥。​ 靠什么焊？靠 Zod——parse 管运行时校验，z.infer 管编译期抽类型，一个 schema 身兼两职。这就是它跟 as 硬掰的本质区别：as 是你撒谎，z.infer 是 schema 说了算、还附赠运行时真去验。
+这里的 `query/body` 是从 HTTP 请求来的，运行时才有值，编译期你根本不知道里面是啥。 靠什么焊？靠 Zod——parse 管运行时校验，z.infer 管编译期抽类型，一个 schema 身兼两职。这就是它跟 as 硬掰的本质区别：as 是你撒谎，z.infer 是 schema 说了算、还附赠运行时真去验。
 
 基本上基于`z.ZodType`[zod类型推断](../05-External-Libraries/README.md#zod类型推断) 先提取类型，如果因为`query?: z.ZodType<TQuery>`提取不出TQuery类型的时候，使用默认值any，就能通过第二个测试。
 
