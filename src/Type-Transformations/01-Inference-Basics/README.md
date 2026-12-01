@@ -1,5 +1,7 @@
 # Inference Basics
 
+## 核心
+
 ## 目录
 
 - [ ] Type Transformations Workshop Welcome
