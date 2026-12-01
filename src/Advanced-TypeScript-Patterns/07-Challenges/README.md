@@ -260,7 +260,7 @@ function makeHandler(config: { prefix?: string }, handler: Handler): Handler {
 }
 ```
 
-### Reducer
+### 🔥Reducer
 
 基础:
 
@@ -350,10 +350,45 @@ const reducer = new DynamicReducer<State>()
 
 这就是个”可插拔的 action 分发器”。 谁想扩展，自己 `.addHandler` 挂一个，不用动核心代码。
 
+### 自定义JSX Elements
+
+[38-challenge-custom-jsx-element.test.tsx](./38-challenge-custom-jsx-element.test.tsx)
+
+```
+"react" 模块  ←──export =──  namespace React
+    ↑                            └── namespace JSX
+    │                                   └── interface IntrinsicElements
+    │
+declare module "react" {     ← 你凭「包名」进门
+  namespace JSX {            ← 进门后，借 export = 的绳子摸到 JSX
+    interface IntrinsicElements { ... }  ← 合并
+  }
+}
+```
+
+模块扩充(增强)与环境声明(会覆盖)
+
+```
+同一个 declare module "react" {...}，语义由文件身份决定：
+
+【.ts，有 import】        【.d.ts，无 import/export】      【.d.ts，有 import/export】
+文件是 module             文件是全局脚本(ambient)           文件是 module ← 你现在的解
+        │                          │                              │
+        ▼                          ▼                              ▼
+  declare module "react"     declare module "react"        declare module "react"
+  = 模块扩充 augmentation     = 环境模块声明 ambient decl     = 模块扩充 augmentation
+        │                          │                              │
+  打开真 react，合并进去 ✅    凭空造假 react，盖掉真的 ❄      打开真 react，合并进去 ✅
+        │                          │                              │
+  React 靠 import 有名 ✅      React 靠 UMD 全局(脚本里能喊)    React 靠 import 有名 ✅
+        │                          │                              │
+  custom-element 进表 ✅       原文件找不到合并目标→报错         custom-element 进表 ✅
+```
+
 ## 目录
 
 - [x] Merge Dynamic Objects with Global Objects
 - [x] Narrowing with an Array
 - [x] Create a Type-Safe Request Handler with Zod and Express
 - [x] Building a Dynamic Reducer
-- [ ] Custom JSX Elements
+- [x] Custom JSX Elements
