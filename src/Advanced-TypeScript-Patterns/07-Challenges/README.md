@@ -1,5 +1,7 @@
 # Challenges
 
+泛型贯通，捕获值类型
+
 ## 核心
 
 ### Global对象上添加动态属性
@@ -461,7 +463,7 @@ onClick={() => alert("hi")}
 
 props 是你喂给组件的原料，attributes 是组件（或 React）最终吐给浏览器的成品。中间隔着一层“翻译”
 
-> pkmer-element 这个标签，能接受所有标准 HTML 属性（class、id、style、onClick、data-_、aria-_……），外加 React 的 `ref/key/children` 这些。跟 `<div>``` 能吃的属性一模一样。
+> pkmer-element 这个标签，能接受所有标准 HTML 属性（class、id、style、onClick、data-_、aria-_……），外加 React 的 `ref/key/children` 这些。跟 `<div>` 能吃的属性一模一样。
 
 ## 目录
 

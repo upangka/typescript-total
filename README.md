@@ -28,6 +28,25 @@
 
 ---
 
+## Type Transformations
+
+<div align="center">
+  <img src="./images/type-transformations.png" style="width: 60%;" alt="Type Transformations">
+</div>
+
+1. [Inference Basics](./src/Type-Transformations/01-Inference-Basics/README.md)
+2. [Unions and Indexing](./src/Type-Transformations/02-Unions-and-Indexing/README.md)
+
+---
+
+## TypeScript Generics
+
+<div align="center">
+  <img src="./images/typescript-generics.png" style="width: 60%;" alt="TypeScript Generics">
+</div>
+
+---
+
 ## Advanced TypeScript Patterns
 
 <div align="center">
@@ -117,9 +136,7 @@ it("Infer 推导出 number", () => {
 })
 ```
 
-
 `vitest run`对于`expectTypeOf`不会生效，得使用`vitest typecheck`
-
 
 ## package.json脚本
 
