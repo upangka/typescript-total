@@ -36,6 +36,11 @@
 
 1. [Inference Basics](./src/Type-Transformations/01-Inference-Basics/README.md)
 2. [Unions and Indexing](./src/Type-Transformations/02-Unions-and-Indexing/README.md)
+3. [Template Literals](./src/Type-Transformations/03-Template-Literals/README.md)
+4. [Type Helpers](./src/Type-Transformations/04-Type-Helpers/README.md)
+5. [Conditional Types and Infer](./src/Type-Transformations/05-Conditional-Types-and-Infer/README.md)
+6. [Mapped Types](./src/Type-Transformations/06-Mapped-Types/README.md)
+7. [Challenges](./src/Type-Transformations/07-Challenges/README.md)
 
 ---
 
