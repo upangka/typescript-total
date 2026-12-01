@@ -19,8 +19,13 @@ export type ProgramModeEnumMapType = typeof programModeEnumMap
 //   | "PLANNED_SELF_DIRECTED"]
 
 // 比较优秀的写法
+// export type IndividualProgram = Exclude<
+//   ProgramModeEnumMapType[keyof ProgramModeEnumMapType],
+//   ProgramModeEnumMapType["GROUP" | "ANNOUNCEMENT"]
+// >
+type ValueOf<T> = T[keyof T]
 export type IndividualProgram = Exclude<
-  ProgramModeEnumMapType[keyof ProgramModeEnumMapType],
+  ValueOf<ProgramModeEnumMapType>,
   ProgramModeEnumMapType["GROUP" | "ANNOUNCEMENT"]
 >
 

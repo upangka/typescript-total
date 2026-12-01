@@ -36,6 +36,16 @@ type IndividualProgram = Exclude<
 >
 ```
 
+甚至可以创建一个泛型工具类进行提取:
+
+```TypeScript
+type ValueOf<T> = T[keyof T]
+export type IndividualProgram = Exclude<
+  ValueOf<ProgramModeEnumMapType>,
+  ProgramModeEnumMapType["GROUP" | "ANNOUNCEMENT"]
+>
+```
+
 ## 目录
 
 - [x] Understand The Terminology Around Unions
