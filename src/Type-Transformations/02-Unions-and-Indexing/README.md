@@ -1,5 +1,9 @@
 # Unions and Indexing
 
+联合类型就像是一个多元宇宙，代表了代码不同的可能性，每一个值都会分支出去不同的方向
+
+![1796112821255](image/README/1796112821255.png)
+
 ## 目录
 
 - [ ] Understand The Terminology Around Unions

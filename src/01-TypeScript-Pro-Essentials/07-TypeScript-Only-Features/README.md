@@ -48,6 +48,9 @@ class CanvasNode {
 const Method = { GET: "GET", POST: "POST" } as const
 type Method = (typeof Method)[keyof typeof Method] // "GET" | "POST"
 Method.GET
+
+//  左边类型系统   右边值系统
+const t: Method = Method.GET
 ```
 
 ## 目录

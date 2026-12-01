@@ -30,3 +30,5 @@ const Method = { GET: "GET", POST: "POST" } as const
 type Method = (typeof Method)[keyof typeof Method] // "GET" | "POST"
 void Method.GET
 // type Method = "GET" | "POST"
+//  左边类型系统   右边值系统
+const t: Method = Method.GET
