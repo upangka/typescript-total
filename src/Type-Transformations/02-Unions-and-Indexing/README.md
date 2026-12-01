@@ -2,6 +2,16 @@
 
 联合类型就像是一个多元宇宙，代表了代码不同的可能性，每一个值都会分支出去不同的方向 `Exclude 和 Extract`都是处理联合类型的，他两功能正好想法
 
+```TypeScript
+// type Ex = string | number | symbol
+type Ex = keyof any
+
+
+type Record<K extends keyof any, T> = {
+    [P in K]: T;
+};
+```
+
 ## 核心
 
 | 内容                                                   | 代码                                                                                                 | 备注       |
