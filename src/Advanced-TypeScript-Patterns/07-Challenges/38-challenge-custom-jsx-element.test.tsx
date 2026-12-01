@@ -16,10 +16,15 @@
 //         children?: React.ReactNode
 //         wow: "pkemr" | "22°のBlue"
 //       }
+//       "pkmer-element": React.DetailedHTMLProps<
+//         React.DetailsHTMLAttributes<HTMLElement>,
+//         HTMLElement
+//       >
 //     }
 //   }
 // }
 
 const element = <custom-element wow="22°のBlue">hello world</custom-element>
+const pkmerel = <pkmer-element>hello world</pkmer-element>
 
-export { element }
+export { element, pkmerel }

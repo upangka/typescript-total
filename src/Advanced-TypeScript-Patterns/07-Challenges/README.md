@@ -352,7 +352,31 @@ const reducer = new DynamicReducer<State>()
 
 ### 自定义JSX Elements
 
+> JSX 里每个标签能不能写、接受啥属性，全由 `JSX.IntrinsicElements` 这张表说了算
+
 [38-challenge-custom-jsx-element.test.tsx](./38-challenge-custom-jsx-element.test.tsx)
+
+[react-custom-jsx-elements.d.ts](./react-custom-jsx-elements.d.ts) 抽离出来`.d.ts`
+
+```typescript
+import type React from "react" // 扶正成 module + 引入 React 名字
+
+// 模块增强
+declare module "react" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "custom-element": {
+        children?: React.ReactNode
+        wow: "pkemr" | "22°のBlue"
+      }
+      "pkmer-element": React.DetailedHTMLProps<
+        React.DetailsHTMLAttributes<HTMLElement>,
+        HTMLElement
+      >
+    }
+  }
+}
+```
 
 ```
 "react" 模块  ←──export =──  namespace React
@@ -384,6 +408,60 @@ declare module "react" {     ← 你凭「包名」进门
         │                          │                              │
   custom-element 进表 ✅       原文件找不到合并目标→报错         custom-element 进表 ✅
 ```
+
+#### props与attributes
+
+`Attributes` 是 HTML 那头的词，`Props` 是 React 这头的词。
+
+```TypeScript
+"pkmer-element": React.DetailedHTMLProps<
+        React.DetailsHTMLAttributes<HTMLElement>,
+        HTMLElement
+      >
+div: React.DetailedHTMLProps<
+        React.HTMLAttributes<HTMLDivElement>,
+        HTMLDivElement>;
+```
+
+比如自定义的React组件
+
+```JSX
+// 你自己的组件
+function Avatar({ name, size, onClick }) {
+  return (
+    <div
+      className={`avatar avatar-${size}`}
+      data-user={name}
+      onClick={onClick}
+    >
+      {name[0]}
+    </div>
+  )
+}
+
+// 用的时候
+<Avatar name="Pkmer" size="large" onClick={() => alert("hi")} />
+```
+
+Props 层:
+
+```JSX
+name="Pkmer"
+size="large"
+onClick={() => alert("hi")}
+```
+
+浏览器最终收到的（Attributes 层）：
+
+```JSX
+<div class="avatar avatar-large" data-user="Pkmer">
+  P
+</div>
+```
+
+props 是你喂给组件的原料，attributes 是组件（或 React）最终吐给浏览器的成品。中间隔着一层“翻译”
+
+> pkmer-element 这个标签，能接受所有标准 HTML 属性（class、id、style、onClick、data-_、aria-_……），外加 React 的 `ref/key/children` 这些。跟 `<div>``` 能吃的属性一模一样。
 
 ## 目录
 
