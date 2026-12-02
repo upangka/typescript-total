@@ -3,6 +3,8 @@
 关于泛型：捕获（Value），贯通(锁死传递)，提取（infer）
 Template Literal Type能够很好与Conditional Type协同工作
 
+**条件类型是“延迟求值”**
+
 ## 核心
 
 | 内容                                                       | 代码                                                                                           | 等级 |
