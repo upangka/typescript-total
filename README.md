@@ -10,6 +10,8 @@ ascii全景图，捕获，提取，贯通
 
 对照表，规律
 
+单一事实来源(Single Source Of Truth SSOT), 收拢
+
 # Toc
 
 ## TypeScript Pro Essential
