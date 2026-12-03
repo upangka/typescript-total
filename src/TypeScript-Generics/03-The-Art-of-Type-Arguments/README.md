@@ -1,8 +1,40 @@
 # The Art of Type Arguments
 
-下钻
+下钻，捕获整体，下钻直接提取
+
+[Generics in a Class Names Creator/Tailwindcss](./16-class-names-creator.test.ts)
+
+```TypeScript
+// 捕获整体
+const createClassNamesFactory =
+  <TContainer extends Record<string, string>>(classes: TContainer) =>
+  (type: keyof TContainer, ...otherClasses: string[]) => {
+    const classList = [classes[type], ...otherClasses]
+    return classList.join(" ")
+  }
+
+// 下钻直接提取，联合类型
+const createClassNamesFactory =
+  <TKey extends string>(classes: Record<TKey, string>) =>
+  (type: TKey, ...otherClasses: string[]) => {
+    const classList = [classes[type], ...otherClasses]
+    return classList.join(" ")
+  }
+```
 
 ## 核心
+
+| 内容                                                           | 代码                                                                                                                     | 等级 |
+| :------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- | ---- |
+| ✅️Generics at Different Levels                                 | [12-generics-at-different-levels.test.ts](./12-generics-at-different-levels.test.ts)                                     | 5    |
+| ✅️Typed Object Keys                                            | [13-typed-object-keys.test.ts](./13-typed-object-keys.test.ts)                                                           | 5    |
+| ✅️Make a Generic Wrapper for a Function                        | [14-safe-function.test.ts](./14-safe-function.test.ts) `<br>` [14.1-safe-function.test.ts](./14.1-safe-function.test.ts) | 5    |
+| ✅️Understand Literal Inference in Generics                     | [14.5-literal-inference.test.ts](./14.5-literal-inference.test.ts)                                                       | 4    |
+| ✅️Understand Generic Inference When Using Objects as Arguments | [14.6-literal-inference-on-arguments.test.ts](./14.6-literal-inference-on-arguments.test.ts)                             | 4    |
+| ✅️Inferring Literal Types from any Basic Type                  | [14.7-string-number-union.test.ts](./14.7-string-number-union.test.ts)                                                   | 5    |
+| ✅️Infer the Type of an Array Member                            | [15-array-or-array-member-in-generics.test.ts](./15-array-or-array-member-in-generics.test.ts)                           | 5    |
+| ✅️Generics in a Class Names Creator                            | [16-class-names-creator.test.ts](./16-class-names-creator.test.ts)                                                       | 5    |
+| ✅️Generics in React Query                                      |                                                                                                                          |      |
 
 ### 🔥下钻提取类型
 
@@ -43,6 +75,8 @@ const typedObjectKeys = <TKey extends string>(obj: Record<TKey, any>) => {
   return Object.keys(obj) as Array<TKey>
 }
 ```
+
+Record<TKey,any>这里的TKey能推断出来和[#推断数组元素类型](#推断数组元素类型)原理一样
 
 ```typescript
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -171,6 +205,97 @@ const makeSafe =
         error: e as Error,
       }
     }
+  }
+```
+
+### ✅️Literal Inference in Generics
+
+**规律：**
+
+> **裸返回类型参数 → 保字面量；包装进对象/数组（落到可变属性位）→ 拓宽；但只要给类型参数加上原始类型约束（`extends string`/`number`/`boolean`），哪怕包在对象里，也会重新收窄回字面量**。
+> [01-Intro-to-Generics#extends收窄](../01-Intro-to-Generics/README.md)
+
+[14.5-literal-inference.test.ts](./14.5-literal-inference.test.ts)
+
+| **函数**                               | **返回形态** | **约束**         | **结果**             |
+| -------------------------------------- | ------------ | ---------------- | -------------------- |
+| `returnsValueOnly`                     | 裸`T`        | 无               | `"a"`✅ 保留         |
+| `returnsValueInAnObject`               | 包进对象属性 | 无               | `{t: string}`⚠️ 拓宽 |
+| `returnsValueInAnObjectWithConstraint` | 包进对象属性 | `extends string` | `{t: "abc"}`✅ 保留  |
+
+#### 对象obj作为参数的推断
+
+[14.6-literal-inference-on-arguments.test.ts](./14.6-literal-inference-on-arguments.test.ts)
+
+| **函数 / 调用**                                            | **T 被推断的位置**        | **约束在哪**                              | **`as const`** | **结果**          |
+| ---------------------------------------------------------- | ------------------------- | ----------------------------------------- | -------------- | ----------------- |
+| `acceptsValueOnly("a")`                                    | 裸参数位                  | 无                                        | 无             | `"a"`✅ 保留      |
+| `acceptsValueInAnObject({input:"abc"})`                    | 对象**属性位**`obj.input` | 无                                        | 无             | `string`⚠️ 拓宽   |
+| `acceptsValueInAnObject({input:"abc"} as const)`           | 同上，但实参被锁          | 无                                        | ✅             | `"abc"`✅ 保留    |
+| `acceptsValueInAnObjectFieldWithConstraint({input:"abc"})` | 对象属性位                | **`T extends string`** （钉在字段上）     | 无             | `"abc"`✅ 保留    |
+| `acceptsValueWithObjectConstraint({input:"abc"})`          | 整个对象`T`               | `T extends {input: string}`（钉在对象上） | 无             | `string`⚠️ 拓宽   |
+| `acceptsValueWithObjectConstraint({...} as const)`         | 同上                      | 同上                                      | ✅             | `string`⚠️ 仍拓宽 |
+
+### 🔥推断数组元素类型
+
+[15-array-or-array-member-in-generics.test.ts](./15-array-or-array-member-in-generics.test.ts)
+
+与上面[typed-object-keys使用Recordtkey,any](#typed-object-keys)差不多，**直接泛型占位能够赋值给数组的元素的联合类型**
+
+```TypeScript
+// 直接泛型占位能够赋值给数组的元素的联合类型，和Record那里差不多
+const makeStatus = <TElement extends string>(statuses: TElement[]) => {
+  return statuses
+}
+// const statuses: ("INFO" | "DEBUG" | "ERROR" | "WARNING")[]
+const statuses = makeStatus(["INFO", "DEBUG", "ERROR", "WARNING"])
+```
+
+### 🔥Tailwindcss
+
+[Generics in a Class Names Creator](./16-class-names-creator.test.ts) - 本质上也是高阶函数/(闭包很明显)
+
+模拟Tailwind的味道
+
+1. 味道一：变体（variant）映射。 Tailwind 组件库里你常写 variant: { primary: "bg-blue-500", secondary: "bg-gray-500" }，然后 getBg("primary") 取出对应类名。这题的 classes 对象就是这个变体字典：
+
+```typescript
+createClassNamesFactory({
+  primary: "bg-blue-500", // ← 变体名 → 类名，跟 cva 的 variants 一个形状
+  secondary: "bg-gray-500",
+})
+```
+
+2. 味道二：基础类名 + 附加类名拼接。 Tailwind 里 cn("bg-blue-500", "text-white", "rounded") 这种拼 class 的操作（clsx/twMerge 干的事），这题用 ...otherClasses + join(" ") 复刻了：
+
+```typescript
+getBg("primary", "text-white", "rounded", "p-4")
+// → "bg-blue-500 text-white rounded p-4"   ← 变体类名打底，后面随便追加
+```
+
+[16-class-names-creator.test.ts](./16-class-names-creator.test.ts)
+
+直接`TContainer`整体捕获`classes: TContainer`，再`keyof TContainer`提取细节,比较直观
+
+```TypeScript
+const createClassNamesFactory =
+  <TContainer extends Record<string, string>>(classes: TContainer) =>
+  (type: keyof TContainer, ...otherClasses: string[]) => {
+    const classList = [classes[type], ...otherClasses]
+    return classList.join(" ")
+  }
+```
+
+---
+
+`classes: Record<TKey, string>` 直接下钻内部，直接捕获所有key的联合类型，一步到位
+
+```typescript
+const createClassNamesFactory =
+  <TKey extends string>(classes: Record<TKey, string>) =>
+  (type: TKey, ...otherClasses: string[]) => {
+    const classList = [classes[type], ...otherClasses]
+    return classList.join(" ")
   }
 ```
 

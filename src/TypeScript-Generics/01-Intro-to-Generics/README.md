@@ -61,7 +61,7 @@ Typing Independent Parameters
 
 [03-multiple-generics.test.ts](./03-multiple-generics.test.ts)
 
-extends 给编译器下了「往窄了推」的指令
+extends 给编译器下了「往窄了推」的指令 [03-The-Art-of-Type-Arguments#literal-inference-in-generics](../03-The-Art-of-Type-Arguments/README.md)
 
 `extends string / extends number` 这种原始类型约束，像一个「保留字面量」的开关：它告诉编译器「往最窄的合法类型推」，于是 "a" 保成 "a"、1 保成 1。去掉约束，编译器没这个指令，在构造对象返回值的场景里就默认拓宽成 `string/number`。
 
