@@ -32,4 +32,8 @@ type t = Expect<
   >
 >
 
-// type P = Partial<[string, number]>
+type P = Partial<{
+  persons: {
+    name: string
+  }[]
+}>

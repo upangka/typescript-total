@@ -2,12 +2,9 @@
 
 学「用类型系统精确表达业务约束」这件事，类型建模才是终点
 
-
-
 ## 关键词
 
 ascii全景图，捕获，提取，贯通
-
 
 # Toc
 
@@ -56,6 +53,13 @@ ascii全景图，捕获，提取，贯通
 <div align="center">
   <img src="./images/typescript-generics.png" style="width: 60%;" alt="TypeScript Generics">
 </div>
+
+1. [Intro to Generics](./src/TypeScript-Generics/01-Intro-to-Generics/README.md)
+2. [Passing Type Arguments](./src/TypeScript-Generics/02-Passing-Type-Arguments/README.md)
+3. [The Art of Type Arguments](./src/TypeScript-Generics/03-The-Art-of-Type-Arguments/README.md)
+4. [Advanced Generics](./src/TypeScript-Generics/04-Advanced-Generics/README.md)
+5. [Function Overloads](./src/TypeScript-Generics/05-Function-Overloads/README.md)
+6. [Challenges](./src/TypeScript-Generics/07-Challenges/README.md)
 
 ---
 
