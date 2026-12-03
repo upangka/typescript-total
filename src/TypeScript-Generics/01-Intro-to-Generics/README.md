@@ -78,14 +78,44 @@ const returnBothOfWhatIPassIn2 = <
 }
 ```
 
+---
+
+### Approaches for Typing Object Parameters
+
+给对象参数声明泛型
+
+[04-multiple-generics-per-object.test.ts](./04-multiple-generics-per-object.test.ts)
+
+```typescript
+const returnBothOfWhatIPassIn = <T, K>(params: { a: T; b: K }) => {
+  return {
+    first: params.a,
+    second: params.b,
+  }
+}
+
+// 抽离出一个Type Helper
+type Params<T1, T2> = {
+  a: T1
+  b: T2
+}
+
+const returnBothOfWhatIPassIn = <T, K>(params: Params<T, K>) => {
+  return {
+    first: params.a,
+    second: params.b,
+  }
+}
+```
+
 ## 目录
 
 - [x] TypeScript Generics Workshop Welcome
 - [x] Typing Functions with Generics
-- [ ] Restricting Generic Argument Types
-- [ ] Typing Independent Parameters
-- [ ] Approaches for Typing Object Parameters
-- [ ] Generic Functions in Excalidraw
+- [x] Restricting Generic Argument Types
+- [x] Typing Independent Parameters
+- [x] Approaches for Typing Object Parameters
+- [x] Generic Functions in Excalidraw
 - [ ] Generics in Classes
 - [ ] Generic Mapper Function
 - [ ] The Importance of Generics in TypeScript
