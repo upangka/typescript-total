@@ -21,6 +21,114 @@ function youSayGoodbyeISayHello<T extends "hello" | "goodbye">(greeting: T) {
 }
 ```
 
+---
+
+### 🔥Cache泛型接口+泛型函数
+
+a generic method declared on a generic interface. 「容器装 `T`，方法现场变出 `U`、返回一个装 `U` 的新容器」的形状，
+
+[19-generic-interfaces-with-functions.test.ts](./19-generic-interfaces-with-functions.test.ts)
+
+```typescript
+export interface Cache<T> {
+  get: (key: string) => T | undefined
+  set: (key: string, value: T) => void
+  // 📌重点
+  clone: <U>(transform: (elem: T) => U) => Cache<U>
+}
+
+// 工厂函数
+const createCache = <T>(initialCache?: Record<string, T>): Cache<T> => {
+  const cache: Record<string, T> = initialCache || {}
+
+  // 这里只是定义，而不是调用（clone里面有一个：createCache，不是无限递归）
+  return {
+    get: (key) => cache[key],
+    set: (key, value) => {
+      cache[key] = value
+    },
+    clone: (transform) => {
+      const newCache: Record<string, any> = {} //  ← 这里用了 any！
+
+      for (const key in cache) {
+        newCache[key] = transform(cache[key])
+      }
+      return createCache(newCache)
+    },
+  }
+}
+```
+
+注意clone方法的签名`Cache<number>.clone: <string>(transform: (elem: number) => string) => Cache<string>`
+
+```TypeScript
+/*
+const numberCache: {
+ get: (key: string) => number | undefined;
+ set: (key: string, value: number) => void;
+ clone: <U>(transform: (elem: number) => U) => Cache<U>;
+}
+*/
+// 此时numerCache的clone的U还没有推断出来，直到下面具体调用
+const numberCache = createCache<number>()
+
+
+// Cache<number>.clone: <string>(transform: (elem: number) => string) => Cache<string>
+// const stringCache: Cache<string>
+const stringCache = numberCache.clone((elem) => {
+  return String(elem)
+})
+```
+
+#### 关于定义与递归
+
+```TypeScript
+const createCache = <T>(initialCache?: Record<string, T>): Cache<T> => {
+  ...
+  return {
+    ...
+    clone: (transform) => {
+      ...
+      return createCache(newCache)
+    },
+  }
+}
+```
+
+```TypeScript
+createCache(newCache)
+        │
+        │ ① 执行 createCache 函数体：
+        │      const cache = newCache || {}
+        ▼
+  ┌───────────────────────────────────────────────────────┐
+  │  return {                                               │
+  │    get:    (key) => ...,        ← 只是【定义】，没跑    │
+  │    set:    (key,value) => ...,  ← 只是【定义】，没跑    │
+  │    clone:  (transform) => {...} ← 只是【定义】，没跑！  │
+  │  }                                                       │
+  └───────────────────────────────────────────────────────┘
+        │
+        │ ② return 完，createCache 就【结束了】
+        │     —— 它从头到尾没调用 clone
+        ▼
+  ✅ 拿到一个新的 Cache 对象，函数返回。没有下一环。
+```
+
+#### 泛型贯通
+
+```TypeScript
+Cache<T> 上的 T：整个缓存「装什么」——numberCache 是 Cache<number>，T = number
+        │
+        │  clone 被调用时，现场开一个【新的】类型参数 U
+        ▼
+  clone: <U>(transform: (elem: T) => U) => Cache<U>
+        │            └── 入参 transform：(elem: T) => U ──┘
+        │                T 进、U 出，U 从 transform 的返回位被推断
+        ▼
+  返回 Cache<U>：一个装 U 的【全新】缓存，跟原来的 Cache<T> 脱钩
+```
+
 ## 目录
 
 - [x] Generics with Conditional Types
