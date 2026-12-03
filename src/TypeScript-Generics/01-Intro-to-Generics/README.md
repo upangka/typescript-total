@@ -2,6 +2,18 @@
 
 ## 核心
 
+| 内容                                       | 代码                                                                                 | 等级 |
+| :----------------------------------------- | :----------------------------------------------------------------------------------- | ---- |
+| ✅️TypeScript Generics Workshop Welcome     |                                                                                      |      |
+| ✅️Typing Functions with Generics           | [01-return-what-i-pass-in.test.ts](./01-return-what-i-pass-in.test.ts)               | 5    |
+| ✅️Restricting Generic Argument Types       | [02-generic-constraints.test.ts](./02-generic-constraints.test.ts)                   | 2    |
+| ✅️Typing Independent Parameters            | [03-multiple-generics.test.ts](./03-multiple-generics.test.ts)                       | 5    |
+| ✅️Approaches for Typing Object Parameters  | [04-multiple-generics-per-object.test.ts](./04-multiple-generics-per-object.test.ts) | 3    |
+| ✅️Generic Functions in Excalidraw          |                                                                                      |      |
+| ✅️Generics in Classes                      | [05-generics-in-classes.test.ts](./05-generics-in-classes.test.ts)                   | 2    |
+| ✅️Generic Mapper Function                  | [06-generic-mapper.test.ts](./06-generic-mapper.test.ts)                             | 3    |
+| ✅️The Importance of Generics in TypeScript |                                                                                      |      |
+
 ### Typing Functions with Generics
 
 [01-return-what-i-pass-in.test.ts](./01-return-what-i-pass-in.test.ts)
@@ -116,6 +128,6 @@ const returnBothOfWhatIPassIn = <T, K>(params: Params<T, K>) => {
 - [x] Typing Independent Parameters
 - [x] Approaches for Typing Object Parameters
 - [x] Generic Functions in Excalidraw
-- [ ] Generics in Classes
-- [ ] Generic Mapper Function
-- [ ] The Importance of Generics in TypeScript
+- [x] Generics in Classes
+- [x] Generic Mapper Function
+- [x] The Importance of Generics in TypeScript

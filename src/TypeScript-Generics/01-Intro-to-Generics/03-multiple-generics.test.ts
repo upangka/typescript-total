@@ -7,7 +7,7 @@ const returnBothOfWhatIPassIn = <TFirst, TSecond>(a: TFirst, b: TSecond) => {
     b,
   }
 }
-
+// 收窄类型
 const returnBothOfWhatIPassIn2 = <
   TFirst extends string,
   TSecond extends number,
