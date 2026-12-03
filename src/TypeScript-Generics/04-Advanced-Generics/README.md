@@ -25,7 +25,7 @@ function youSayGoodbyeISayHello<T extends "hello" | "goodbye">(greeting: T) {
 
 ### 🔥Cache泛型接口+泛型函数
 
-a generic method declared on a generic interface. 「容器装 `T`，方法现场变出 `U`、返回一个装 `U` 的新容器」的形状，
+a generic method declared on a generic interface. 「容器装 `T`，方法现场变出 `U`、返回一个装 `U` 的新容器」的形状，(两层泛型)
 
 [19-generic-interfaces-with-functions.test.ts](./19-generic-interfaces-with-functions.test.ts)
 
@@ -127,6 +127,33 @@ Cache<T> 上的 T：整个缓存「装什么」——numberCache 是 Cache<numbe
         │                T 进、U 出，U 从 transform 的返回位被推断
         ▼
   返回 Cache<U>：一个装 U 的【全新】缓存，跟原来的 Cache<T> 脱钩
+```
+
+### ✅️必不可少的泛型
+
+[20-spotting-useless-generics.test.ts](./20-spotting-useless-generics.test.ts)
+
+```TypeScript
+// 放宽key的类型
+const getValue = <TObj>(obj: TObj, key: keyof TObj) => {
+  return obj[key]
+}
+
+// 优化： extends 收窄
+const getValue = <T, TKey extends keyof T>(obj: T, key: TKey) => {
+  return obj[key]
+}
+```
+
+原理如下：
+
+```TypeScript
+// type TObj = {a: number;b: string;c: boolean;}
+type TObj = typeof obj
+// type Ex = string | number | boolean
+type Ex = TObj[keyof TObj]
+// type Ex2 = [string, boolean, number]
+type Ex2 = [TObj["b"], TObj["c"], TObj["a"]]
 ```
 
 ## 目录
