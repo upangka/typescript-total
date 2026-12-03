@@ -4,12 +4,12 @@
 
 ## 目录
 
-- [ ] Generics at Different Levels
-- [ ] Typed Object Keys
-- [ ] Make a Generic Wrapper for a Function
-- [ ] Understand Literal Inference in Generics
-- [ ] Understand Generic Inference When Using Objects as Arguments
-- [ ] Inferring Literal Types from any Basic Type
-- [ ] Infer the Type of an Array Member
-- [ ] Generics in a Class Names Creator
-- [ ] Generics in React Query
+- [x] Generics at Different Levels
+- [x] Typed Object Keys
+- [x] Make a Generic Wrapper for a Function
+- [x] Understand Literal Inference in Generics
+- [x] Understand Generic Inference When Using Objects as Arguments
+- [x] Inferring Literal Types from any Basic Type
+- [x] Infer the Type of an Array Member
+- [x] Generics in a Class Names Creator
+- [x] Generics in React Query
