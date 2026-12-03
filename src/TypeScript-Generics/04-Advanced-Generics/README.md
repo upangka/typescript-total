@@ -131,7 +131,9 @@ Cache<T> 上的 T：整个缓存「装什么」——numberCache 是 Cache<numbe
 
 ### ✅️必不可少的泛型
 
-[20-spotting-useless-generics.test.ts](./20-spotting-useless-generics.test.ts)
+Spotting Missing Generics(发现必不可少的泛型)
+
+[20.5-spotting-missing-generics.test.ts](./20.5-spotting-missing-generics.test.ts)
 
 ```TypeScript
 // 放宽key的类型
@@ -148,12 +150,48 @@ const getValue = <T, TKey extends keyof T>(obj: T, key: TKey) => {
 原理如下：
 
 ```TypeScript
-// type TObj = {a: number;b: string;c: boolean;}
-type TObj = typeof obj
-// type Ex = string | number | boolean
-type Ex = TObj[keyof TObj]
-// type Ex2 = [string, boolean, number]
-type Ex2 = [TObj["b"], TObj["c"], TObj["a"]]
+export type TObj = typeof obj              // {a:number; b:string; c:boolean}
+export type Ex  = TObj[keyof TObj]         // number | string | boolean  ← 就是旧版返回值
+export type Ex2 = [TObj["b"], TObj["c"], TObj["a"]]  // [string, boolean, number]
+```
+
+| 对比维度         | 旧版`key: keyof TObj`         | 新版`TKey extends keyof T`           |
+| ---------------- | ----------------------------- | ------------------------------------ |
+| key 的身份       | 一个「联合类型」的入参        | 一个「独立类型参数」                 |
+| 记不记得哪个 key | ❌ 忘了，只剩联合             | ✅ 记住了字面量`"a"` / `"b"` / `"c"` |
+| 索引访问结果     | `TObj[keyof T]` = **大联合**  | `T[TKey]` = **精确那一个**           |
+| 返回精度         | `number \| string \| boolean` | `number` / `string` / `boolean`      |
+
+### 🎯去掉不必要的泛型
+
+从「按字段各开一个坑」变成「整个对象一把抓、再按索引拆」
+
+核心动作：把「两个类型参数 `T1`/`T2`」合并成「一个类型参数 `TParams`」，字段类型不再靠独立泛型记，而是靠 `TParams["a"]` / `TParams["b"]` 索引访问现取。 **单一事实来源（Single Source Of Truth ）SSOT**
+
+当你发现同一个东西的类型/状态在好几个地方各存了一份、还得手动保持同步，那就是 SSOT 被破坏了，该考虑「收拢成一处 + 其余派生」
+
+[20-spotting-useless-generics.test.ts](./20-spotting-useless-generics.test.ts)
+
+```typescript
+// 待优化
+const returnBothOfWhatIPassIn = <T1, T2>(params: {
+  a: T1
+  b: T2
+}): [T1, T2] => {
+  return [params.a, params.b]
+}
+
+// 去掉多余的泛型
+const returnBothOfWhatIPassIn = <
+  TParams extends {
+    a: unknown
+    b: unknown
+  },
+>(
+  params: TParams,
+): [TParams["a"], TParams["b"]] => {
+  return [params.a, params.b]
+}
 ```
 
 ## 目录
