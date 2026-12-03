@@ -2,6 +2,27 @@
 
 ## 核心
 
+### 🔥下钻提取类型
+
+Generics at Different Levels
+
+[12-generics-at-different-levels.test.ts](./12-generics-at-different-levels.test.ts)
+
+```TypeScript
+const getHomePageFeatureFlags = <THomePageConfig>(
+  config: {
+    rawConfig: {
+      featureFlags: {
+        homePage: THomePageConfig // 下钻到底层做类型提取
+      }
+    }
+  },
+  override: (flags: THomePageConfig) => THomePageConfig,
+) => {
+  return override(config.rawConfig.featureFlags.homePage)
+}
+```
+
 ## 目录
 
 - [x] Generics at Different Levels
