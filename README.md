@@ -61,7 +61,7 @@ ascii全景图，捕获，提取，贯通
 3. [The Art of Type Arguments](./src/TypeScript-Generics/03-The-Art-of-Type-Arguments/README.md)
 4. [Advanced Generics](./src/TypeScript-Generics/04-Advanced-Generics/README.md)
 5. [Function Overloads](./src/TypeScript-Generics/05-Function-Overloads/README.md)
-6. [Challenges](./src/TypeScript-Generics/07-Challenges/README.md)
+6. [Challenges](./src/TypeScript-Generics/06-Challenges/README.md)
 
 ---
 
