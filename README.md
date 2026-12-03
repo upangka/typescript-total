@@ -6,6 +6,8 @@
 
 ascii全景图，捕获，提取，贯通
 
+收窄，拓宽
+
 # Toc
 
 ## TypeScript Pro Essential

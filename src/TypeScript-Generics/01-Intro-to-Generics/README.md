@@ -32,7 +32,7 @@ type tests = [
   Expect<Equal<typeof person, { name: string }>>, // 注意这里拓宽了
 ]
 
-// 泛型type helper
+// 泛型type helper 这里更体现泛型工具类像一个函数一样，吃进去一个类型，吐出一个类型
 type ReturnWhatIPassIn<T> = T
 
 type tests2 = [
@@ -43,10 +43,45 @@ type tests2 = [
 ]
 ```
 
+### `extends`收窄
+
+Typing Independent Parameters
+
+[03-multiple-generics.test.ts](./03-multiple-generics.test.ts)
+
+extends 给编译器下了「往窄了推」的指令
+
+`extends string / extends number` 这种原始类型约束，像一个「保留字面量」的开关：它告诉编译器「往最窄的合法类型推」，于是 "a" 保成 "a"、1 保成 1。去掉约束，编译器没这个指令，在构造对象返回值的场景里就默认拓宽成 `string/number`。
+
+```typescript
+returnBothOfWhatIPassIn("a", 1) // 无约束   → { a: string; b: number }
+returnBothOfWhatIPassIn2("a", 1) // 有约束   → { a: "a";   b: 1      }
+
+const returnBothOfWhatIPassIn = <TFirst, TSecond>(a: TFirst, b: TSecond) => {
+  return {
+    a,
+    b,
+  }
+}
+
+const returnBothOfWhatIPassIn2 = <
+  TFirst extends string,
+  TSecond extends number,
+>(
+  a: TFirst,
+  b: TSecond,
+) => {
+  return {
+    a,
+    b,
+  }
+}
+```
+
 ## 目录
 
-- [ ] TypeScript Generics Workshop Welcome
-- [ ] Typing Functions with Generics
+- [x] TypeScript Generics Workshop Welcome
+- [x] Typing Functions with Generics
 - [ ] Restricting Generic Argument Types
 - [ ] Typing Independent Parameters
 - [ ] Approaches for Typing Object Parameters
