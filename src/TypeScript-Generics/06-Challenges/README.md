@@ -2,9 +2,46 @@
 
 ## 核心
 
+### 🔥`...args: T[]`vs `...args: [T]`
+
+**值层（运行时）的 `...args`** ：把传进来的实参 **收集成一个真数组**
+
+**类型层（编译期）的 `...args`** ：出现在元组类型里，是个 **元组展开位置** ——`[string, ...number[]]` 说的是“第一个是 string，后面跟任意多个 number”。
+
+```TypeScript
+...args: Events[TEvent][]
+...args: Events[TEvent] extends undefined ? [] : [Events[TEvent]]
+
+// 抽象为
+...args: T[]    // 开放数组：0 个、1 个、N 个 T，都放行
+...args: [T]    // 精确元组：有且仅有 1 个 T，多了少了都报错
+...args: T extends undefined ? [] : [T] // 条件元组：T 是 undefined 走 []（0 个），否则走 [T]（恰好 1 个）；0 或 1 二选一，2 个以上仍报错
+```
+
+| **写法**                                  | **本质**     | **允许传几个**                              | **不传** | **传 1 个** | **传 2+** |
+| ----------------------------------------- | ------------ | ------------------------------------------- | -------- | ----------- | --------- |
+| `...args: T[]`                            | 开放数组     | 0 / 1 / 2 … N                               | ✅       | ✅          | ✅        |
+| `...args: [T]`                            | 长度 1 元组  | **恰好 1 个**                               | ❌       | ✅          | ❌        |
+| `...args: [T?]`                           | 可选元组元素 | 0 或 1 个                                   | ✅       | ✅          | ❌        |
+| `...args: []`                             | 空元组       | **恰好 0 个**                               | ✅       | ❌          | ❌        |
+| `...args: T extends undefined ? [] : [T]` | 条件元组     | **随 T 变：T 是 undefined→0 个；否则→1 个** | 看 T     | 看 T        | ❌        |
+
+[29-infinite-scroll.test.ts](./29-infinite-scroll.test.ts)
+
+```TypeScript
+const sendEvent = <TEvent extends keyof Events>(
+  event: TEvent,
+  ...args: Events[TEvent] extends undefined
+    ? []                          // focus：没有 payload → 第二个参数不允许存在
+    : [payload: Events[TEvent]]   // click：有 payload → 必须传一个对应形状的对象
+) => {
+  // Send the event somewhere!
+}
+```
+
 ## 目录
 
-- [ ] Make An Infinite Scroll Function Generic with Correct Type Inference
+- [x] Make An Infinite Scroll Function Generic with Correct Type Inference
 - [ ] Create a Function with a Dynamic Number of Arguments
 - [ ] Create a Pick Function
 - [ ] Create a Form Validation Library
