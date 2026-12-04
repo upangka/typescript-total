@@ -1,6 +1,6 @@
 # Function Overloads
 
-不同入参形态对应不同返回类型
+不同入参形态对应不同**返回类型**，当需要返回不同的类型的时候，多个函数签名（Function overloads）就是最好的选择
 
 重载的匹配规则就一条：从上往下，谁先接住算谁的，后面的直接不看。
 
@@ -74,6 +74,77 @@ const anchorElement = document.querySelector("a") // 匹配 1️⃣
 const divElement2 = document.querySelector<HTMLDivElement>("div.foo") // 匹配 3️⃣
 ```
 
+### 🔥useData
+
+这里的**返回值类型不同** 一个要求是`T` 一个是`T | undefined`，而函数重载正是解决这个问题的良方
+
+[27-use-data-hook.test.ts](./27-use-data-hook.test.ts)
+
+```TypeScript
+type FetchDataFunc<TData> = () => Promise<TData>
+function useData<T>(params: { fetchData: FetchDataFunc<T> }): {
+  getData: () => T | undefined // 这里返回值不同
+}
+function useData<T>(params: { fetchData: FetchDataFunc<T>; initialData: T }): {
+  getData: () => T	// 这里返回值不同
+}
+function useData<T>(params: { fetchData: FetchDataFunc<T>; initialData?: T }): {
+  getData: () => T | undefined
+} {
+  let data = params.initialData
+
+  params.fetchData().then((d) => {
+    data = d
+  })
+
+  return {
+    // () => data 是个「活」的读取器，不是快照
+    getData: () => data,
+  }
+}
+```
+
+#### 确定性
+
+[27.1-live-data-simulation.ts](./27.1-live-data-simulation.ts)
+
+确定性/引用透明视角：getData **不是** 「纯」的: `getData`返回值会随时间变：
+
+```TypeScript
+function f(data = 10) {
+  let interval: ReturnType<typeof setInterval> | null
+  const intervalFn = () => {
+    if (interval) {
+      return
+    }
+    interval = setInterval(() => {
+      data++
+    }, 1000)
+  }
+
+  intervalFn()
+  return {
+    getData: () => data,
+    cancel() {
+      if (interval) {
+        clearInterval(interval)
+        console.log("interval取消成功")
+        interval = null
+        return
+      }
+      console.log("没有interval")
+    },
+    resume: intervalFn,
+  }
+}
+const obj = f(7)
+// 多次、跨时间观察
+console.log(obj.getData())           // 立刻：7
+setTimeout(() => console.log(obj.getData()), 1000)  // 1秒后：8
+setTimeout(() => console.log(obj.getData()), 2000)  // 2秒后：9
+setTimeout(() => console.log(obj.getData()), 3000)  // 3秒后：10
+```
+
 ## 目录
 
 - [x] What is a Function Overload?
@@ -82,5 +153,5 @@ const divElement2 = document.querySelector<HTMLDivElement>("div.foo") // 匹配 
 - [x] Function Overloads vs. Union Types
 - [x] Generics in Function Overloads
 - [x] Solving an Inference Mystery
-- [ ] Use Function Overloads to Infer Initial Data
+- [x] Use Function Overloads to Infer Initial Data
 - [ ] The "Instantiated with Subtype" Error
