@@ -10,7 +10,9 @@ ascii全景图，捕获，提取，贯通
 
 对照表，规律
 
-单一事实来源(Single Source Of Truth SSOT), 收拢
+单一事实来源(Single Source Of Truth SSOT)，收拢
+
+泛型接口+泛型函数，类型参数预填充
 
 # Toc
 

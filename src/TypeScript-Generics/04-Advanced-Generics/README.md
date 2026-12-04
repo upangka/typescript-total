@@ -1,6 +1,22 @@
 # Advanced Generics
 
+泛型接口+泛型函数
+
+类型参数预填充
+
 ## 核心
+
+| 内容                                     | 代码                                                                                                 | 等级       |
+| :--------------------------------------- | :--------------------------------------------------------------------------------------------------- | ---------- |
+| ✅️Generics with Conditional Types        | [17-you-say-goodbye-i-say-hello.test.ts](./17-you-say-goodbye-i-say-hello.test.ts)                   | 5          |
+| ✅️Fixing Errors in Generic Functions     | [17.5-inference-inside-generic-functions.test.ts](./17.5-inference-inside-generic-functions.test.ts) | 5          |
+| ✅️Generic Function Currying              | [18-generic-currying.test.ts](./18-generic-currying.test.ts)                                         | 5          |
+| ✅️Generic Interfaces with Functions      | [19-generic-interfaces-with-functions.test.ts](./19-generic-interfaces-with-functions.test.ts)       | 10夯爆💥了 |
+| ✅️Spotting Useless Generics              | [20-spotting-useless-generics.test.ts](./20-spotting-useless-generics.test.ts)                       | 5          |
+| ✅️Spotting Missing Generics              | [20.5-spotting-missing-generics.test.ts](./20.5-spotting-missing-generics.test.ts)                   | 5          |
+| ✅️How tRPC Handles Inheritable Generics  |                                                                                                      |            |
+| ✅️Refactoring Generics for a Cleaner API | [20.6-reusable-context.test.ts](./20.6-reusable-context.test.ts)                                     | 10夯爆💥了 |
+| ✅️The Partial Inference Problem          | [20.7-working-around-partial-inference.test.ts](./20.7-working-around-partial-inference.test.ts)     | 5          |
 
 ### Generics with Conditional Types
 
@@ -192,6 +208,127 @@ const returnBothOfWhatIPassIn = <
 ): [TParams["a"], TParams["b"]] => {
   return [params.a, params.b]
 }
+```
+
+---
+
+### 🔥Partial Type Argument Inference（部分类型参数推断）
+
+「 **注入源类型参数** 」这个词，其实是一个正经模式——它常叫：
+
+- **Partial Type Argument Inference（部分类型参数推断）** 的手动挡版本：TS 没法「只指定一部分泛型、剩下让编译器推」，你就用「外层函数钉死某几个泛型、内层函数推断其余」来手动实现。
+- 或者叫 **type injection / 类型参数预填充** ：外层把类型「注进去」，内层拿着这个已知类型去推。
+
+TS 不支持「只指定一部分泛型、剩下的让编译器推」——要不全推、要不全给。**注入式设计**是绕开这个限制的 **手动实现** ：外层把「该固定死的类型」提前填好（预填充），内层在这个已知前提下只负责推剩下的。**你把「类型信息的流向」主动拆成了两段：先注入、后推断。**
+
+[20.6-reusable-context.test.ts](./20.6-reusable-context.test.ts)
+
+```typescript
+// 这里不是从值从推断出TTheme,而是注入源类型参数，用于在下游推断出各种内容
+// 工厂函数
+const makeUseStyled = <TTheme = {}>() => {
+  return (func: (theme: TTheme) => CSSProperties) => {
+    // Imagine that this function hooks into a global theme
+    // and returns the CSSProperties
+    return {} as CSSProperties
+  }
+}
+
+// 注入源类型参数的位置(类型预填充)：在顶层传递类型参数，并在下游各处进行推断
+const useStyled = makeUseStyled<MyTheme>() // // ← 显式注入
+
+// 使用的时候useStyled此时已经有了MyTheme的类型
+const buttonStyle = useStyled((theme) => ({
+  color: theme.color.primary,
+  fontSize: theme.fontSize.small,
+}))
+
+const divStyle = useStyled((theme) => ({
+  color: theme.color.primary,
+  fontSize: theme.fontSize.small,
+}))
+```
+
+`useStyled`的使用场景
+
+```
+你（调用方）                    useStyled 内部                    func
+       │                                │                             │
+       │  useStyled(fn)  ────────────▶  │                             │
+       │  只传 func，不传 theme          │                             │
+       │                                │                             │
+       │                         【theme 从这来】                      │
+       │                    从全局主题/hook 拿到 theme                  │
+       │                                │                             │
+       │                                │  fn(theme)  ─────────────▶ │
+       │                                │  用全局 theme 调 func        │ 收到 theme，
+       │                                │                             │ 返回样式
+       ◀────────────────────────  CSSProperties                       │
+```
+
+大概长这样:
+
+```TypeScript
+const useStyled = <TTheme = {}>(func: (theme: TTheme) => CSSProperties) => {
+  const theme = useTheme<TTheme>()   // ← theme 从全局 hook 来，不是从参数来
+  return func(theme)                 // ← useStyled 内部「替你」把 theme 喂给 func
+}
+```
+
+#### 🔥实战
+
+[20.7-working-around-partial-inference.test.ts](./20.7-working-around-partial-inference.test.ts)
+
+不够精确:
+
+```TypeScript
+const makeSelectors = <TSource>(
+  selectors: Record<string, (source: TSource) => any>,
+) => {
+  return selectors
+}
+
+// const selectors: Record<string, (source: Source) => any>
+const selectors = makeSelectors<Source>({
+  getFullName: (source) =>
+    `${source.firstName} ${source.middleName} ${source.lastName}`,
+  getFirstAndLastName: (source) => `${source.firstName} ${source.lastName}`,
+  getFirstNameLength: (source) => source.firstName.length,
+})
+```
+
+精确推导:
+
+```TypeScript
+注入 Source ──焊死──▶ 返回 innerFn ──传对象──▶ TSelectors 推断
+                                              （source 已是 Source）
+                                                    │
+                                                    ▼
+                                        返回精确对象类型，测试全过
+```
+
+```TypeScript
+//  精确推导
+const makeSelectors =
+  <Source>() =>
+  <TSelectors extends Record<string, (source: Source) => any>>(
+    selectors: TSelectors,
+  ) =>
+    selectors
+
+/*
+const selectors: {
+ getFullName: (source: Source) => string;
+ getFirstAndLastName: (source: Source) => string;
+ getFirstNameLength: (source: Source) => number;
+}
+*/
+const selectors = makeSelectors<Source>()({
+  getFullName: (source) =>
+    `${source.firstName} ${source.middleName} ${source.lastName}`,
+  getFirstAndLastName: (source) => `${source.firstName} ${source.lastName}`,
+  getFirstNameLength: (source) => source.firstName.length,
+})
 ```
 
 ## 目录
