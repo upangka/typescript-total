@@ -22,6 +22,8 @@ ascii全景图，捕获，提取，贯通
 
 泛型接口+泛型函数，类型参数预填充(Partial Inference部分类型推断)
 
+诊断(diagnosis)，掌控力
+
 # Toc
 
 ## TypeScript Pro Essential

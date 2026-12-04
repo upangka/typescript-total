@@ -1,10 +1,24 @@
 # Function Overloads
 
-不同入参形态对应不同**返回类型**，当需要返回不同的类型的时候，多个函数签名（Function overloads）就是最好的选择
+不同入参形态对应不同**返回类型**:
+
+1. 当需要返回不同的类型的时候，多个函数签名（Function overloads）就是最好的选择
+2. 默认值不参与类型推断
 
 重载的匹配规则就一条：从上往下，谁先接住算谁的，后面的直接不看。
 
 ## 核心
+
+| 内容                                           | 代码                                                                                                                                   | 等级       |
+| :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| ✅️What is a Function Overload?                 | [21-what-is-a-function-overload.test.ts](./21-what-is-a-function-overload.test.ts)                                                     | 3          |
+| ✅️Function Overloads vs. Conditional Types     | [22-function-overloads-vs-conditional-types.test.ts](./22-function-overloads-vs-conditional-types.test.ts)                             | 3          |
+| ✅️Debugging Overloaded Functions               | [23-function-overload-implementation.test.ts](./23-function-overload-implementation.test.ts)                                           | 5          |
+| ✅️Function Overloads vs. Union Types           | [24-function-overloads-vs-union-types.test.ts](./24-function-overloads-vs-union-types.test.ts)                                         | 3          |
+| ✅️Generics in Function Overloads               | [25-generics-in-function-overloads.test.ts](./25-generics-in-function-overloads.test.ts)                                               | 3          |
+| ✅️Solving an Inference Mystery                 | [26-document.querySelector-example.test.ts](./26-document.querySelector-example.test.ts)                                               | 5          |
+| ✅️Use Function Overloads to Infer Initial Data | [27-use-data-hook.test.ts](./27-use-data-hook.test.ts) <br /> [27.1-live-data-simulation.test.ts](./27.1-live-data-simulation.test.ts) | 10夯爆💥了 |
+| ✅️The "Instantiated with Subtype" Error        | [28-could-be-instantiated-with-subtype-of.test.ts](./28-could-be-instantiated-with-subtype-of.test.ts)                                 | 5          |
 
 ### Functions Overload vs Union
 
@@ -145,6 +159,30 @@ setTimeout(() => console.log(obj.getData()), 2000)  // 2秒后：9
 setTimeout(() => console.log(obj.getData()), 3000)  // 3秒后：10
 ```
 
+### ✅️默认值不参与类型推断
+
+有问题的代码如下：由于默认值“a”不参与类型推断，key还是联合类型`"a" | "b" | "c"`,导致返回值类型`1 | 2| 3`
+
+[28-could-be-instantiated-with-subtype-of.test.ts](./28-could-be-instantiated-with-subtype-of.test.ts)
+
+```TypeScript
+const obj = {a: 1,b: 2,c: 3} as const
+type ObjKey = keyof typeof obj
+
+// 参数的默认值，不参与泛型推断 默认值 = "a" 只管运行时，不管类型推断
+// const getObjValue = <TKey extends ObjKey>(key: TKey = "a") => {
+//   return obj[key]
+// }
+// const oneByDefault: 1 | 2 | 3
+// const oneByDefault = getObjValue()
+
+function getObjValue(): (typeof obj)["a"]
+function getObjValue<T extends keyof typeof obj>(key: T): (typeof obj)[T]
+function getObjValue<T extends keyof typeof obj>(key?: T) {
+  return key === undefined ? obj["a"] : obj[key]
+}
+```
+
 ## 目录
 
 - [x] What is a Function Overload?
@@ -154,4 +192,4 @@ setTimeout(() => console.log(obj.getData()), 3000)  // 3秒后：10
 - [x] Generics in Function Overloads
 - [x] Solving an Inference Mystery
 - [x] Use Function Overloads to Infer Initial Data
-- [ ] The "Instantiated with Subtype" Error
+- [x] The "Instantiated with Subtype" Error
