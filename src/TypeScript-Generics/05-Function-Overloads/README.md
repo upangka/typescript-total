@@ -2,6 +2,8 @@
 
 不同入参形态对应不同返回类型
 
+重载的匹配规则就一条：从上往下，谁先接住算谁的，后面的直接不看。
+
 ## 核心
 
 ### Functions Overload vs Union
@@ -40,13 +42,45 @@ function runGenerator<R>(generator: GeneratorType<R>) {
 }
 ```
 
+### querySelectors
+
+看`lib.dom.d.ts`分析接口重载方法：源码诊断和掌控力
+
+[26-document.queryselctor-example.test.ts](./26-document.queryselctor-example.test.ts)
+
+```typescript
+"div"  ──────► 1️⃣ HTML 重载 ──────► HTMLDivElement | null
+"a"    ──────► 1️⃣ HTML 重载 ──────► HTMLAnchorElement | null
+"div.foo" + HTMLDivElement
+       ──────► 3️⃣ 兜底泛型 ──────► HTMLDivElement | null
+```
+
+```TypeScript
+/**
+lib.dom.d.ts interface下的方法重载
+
+ interface xxx{
+    // 1️⃣
+    querySelector<K extends keyof HTMLElementTagNameMap>(selectors: K): HTMLElementTagNameMap[K] | null;
+    // 2️⃣
+    querySelector<K extends keyof SVGElementTagNameMap>(selectors: K): SVGElementTagNameMap[K] | null;
+    // 3️⃣
+    querySelector<E extends Element = Element>(selectors: string): E | null;
+ }
+ */
+
+const divElement = document.querySelector("div") // 匹配 1️⃣
+const anchorElement = document.querySelector("a") // 匹配 1️⃣
+const divElement2 = document.querySelector<HTMLDivElement>("div.foo") // 匹配 3️⃣
+```
+
 ## 目录
 
 - [x] What is a Function Overload?
 - [x] Function Overloads vs. Conditional Types
 - [x] Debugging Overloaded Functions
 - [x] Function Overloads vs. Union Types
-- [ ] Generics in Function Overloads
-- [ ] Solving an Inference Mystery
+- [x] Generics in Function Overloads
+- [x] Solving an Inference Mystery
 - [ ] Use Function Overloads to Infer Initial Data
 - [ ] The "Instantiated with Subtype" Error
