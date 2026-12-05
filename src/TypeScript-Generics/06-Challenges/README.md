@@ -1,5 +1,7 @@
 # Challenges
 
+捕获值的类型，当个T一次捕获全部
+
 ## 核心
 
 ### 配置驱动工厂
@@ -95,11 +97,27 @@ const sendEvent = <TEvent extends keyof Events>(
 }
 ```
 
+### 🔥Pick
+
+[29.5-pick.test.ts](./29.5-pick.test.ts)，内部基于已经捕获的泛型类型，再次进行变换`Pick<T, TKey>`
+
+```TypeScript
+const pick = <T, TKey extends keyof T>(obj: T, picked: TKey[]) => {
+  return picked.reduce(
+    (acc, key) => {
+      acc[key] = obj[key]
+      return acc
+    },
+    {} as Pick<T, TKey>, // 告诉编译器「这空壳最终会长成 Pick」
+  )
+}
+```
+
 ## 目录
 
 - [x] Make An Infinite Scroll Function Generic with Correct Type Inference
 - [x] Create a Function with a Dynamic Number of Arguments
-- [ ] Create a Pick Function
+- [x] Create a Pick Function
 - [ ] Create a Form Validation Library
 - [ ] Improve a Fetch Function to Handle Missing Type Arguments
 - [ ] Typing a Function Composition with Overloads and Generics
