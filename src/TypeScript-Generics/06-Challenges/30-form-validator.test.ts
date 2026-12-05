@@ -1,16 +1,39 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { expect, it } from "vitest"
 import { Equal, Expect } from "@total-typescript/helpers"
 
+// const makeFormValidatorFactory =
+//   <TValidators extends Record<string, (value: any) => string | undefined>>(
+//     validators: TValidators,
+//   ) =>
+//   <TConfig extends Record<string, (keyof TValidators)[]>>(config: TConfig) => {
+//     // return <TKey extends keyof TConfig>(values: Record<TKey, any>) => {
+//     return (values: Record<keyof TConfig, any>) => {
+//       const errors = {} as Record<keyof TConfig, string | undefined>
+
+//       for (const key in config) {
+//         for (const validator of config[key]) {
+//           const error = validators[validator](values[key])
+//           if (error) {
+//             errors[key] = error
+//             break
+//           }
+//         }
+//       }
+
+//       return errors
+//     }
+//   }
+
+// 直接提取联合建
 const makeFormValidatorFactory =
-  <TValidators extends Record<string, (value: any) => string | undefined>>(
-    validators: TValidators,
+  <TValidatorKeys extends string>(
+    validators: Record<TValidatorKeys, (value: string) => string | void>,
   ) =>
-  <TConfig extends Record<string, (keyof TValidators)[]>>(config: TConfig) => {
-    // return <TKey extends keyof TConfig>(values: Record<TKey, any>) => {
-    return (values: Record<keyof TConfig, any>) => {
-      const errors = {} as Record<keyof TConfig, string | undefined>
+  <TObjKeys extends string>(
+    config: Record<TObjKeys, Array<TValidatorKeys>>,
+  ) => {
+    return (values: Record<TObjKeys, string>) => {
+      const errors = {} as Record<TObjKeys, string | undefined>
 
       for (const key in config) {
         for (const validator of config[key]) {

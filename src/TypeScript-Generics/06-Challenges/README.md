@@ -188,6 +188,34 @@ const makeFormValidatorFactory =
   }
 ```
 
+上面的`keyof`太多，下面这一版直接提取key的联合类型
+
+```TypeScript
+const makeFormValidatorFactory =
+  <TValidatorKeys extends string>(
+    validators: Record<TValidatorKeys, (value: string) => string | void>
+  ) =>
+  <TObjKeys extends string>(
+    config: Record<TObjKeys, Array<TValidatorKeys>>
+  ) => {
+    return (values: Record<TObjKeys, string>) => {
+      const errors = {} as Record<TObjKeys, string | undefined>;
+
+      for (const key in config) {
+        for (const validator of config[key]) {
+          const error = validators[validator](values[key]);
+          if (error) {
+            errors[key] = error;
+            break;
+          }
+        }
+      }
+
+      return errors;
+    };
+  };
+```
+
 #### 普通函数与泛型函数带约束
 
 `Record<keyof TConfig, any>` 里那个 `TConfig` 是从第二层“飘”下来的泛型参数，眼睛一扫就容易把第三层也当泛型。但边界其实只有一条铁律:
