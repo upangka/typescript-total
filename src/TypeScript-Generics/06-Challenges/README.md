@@ -29,7 +29,9 @@ function createStatefulTable<T>(config: { fetchData: () => Promise<T[]> }) {
 }
 ```
 
-#### make infinite scroll
+#### ✅️make infinite scroll
+
+下钻结构，直接推断数据类型
 
 [29-infinite-scroll.test.ts](./29-infinite-scroll.test.ts)
 
