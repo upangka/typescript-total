@@ -6,6 +6,16 @@
 
 ## 核心
 
+| 内容                                                                   | 代码                                                                                 | 等级<br />(设计思想) |
+| :--------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | -------------------- |
+| ✅️Make An Infinite Scroll Function Generic with Correct Type Inference | [29-infinite-scroll.test.ts](./29-infinite-scroll.test.ts)                           | 夯爆💥了10           |
+| ✅️Create a Function with a Dynamic Number of Arguments                 | [29.2-dynamic-function-arguments.test.ts](./29.2-dynamic-function-arguments.test.ts) | 夯爆💥了10           |
+| ✅️Create a Pick Function                                               | [29.5-pick.test.ts](./29.5-pick.test.ts)                                             | 夯爆💥了10           |
+| ✅️Create a Form Validation Library                                     | [30-form-validator.test.ts](./30-form-validator.test.ts)                             | 夯爆💥了10           |
+| ✅️Improve a Fetch Function to Handle Missing Type Arguments            | [32-data-fetcher-with-warning.test.ts](./32-data-fetcher-with-warning.test.ts)       | 夯爆💥了10           |
+| ✅️Typing a Function Composition with Overloads and Generics            | [33-compose.test.ts](./33-compose.test.ts)                                           | 夯爆💥了10           |
+| ✅️Dynamically Typing Arguments                                         | [34-internationalization.test.ts](./34-internationalization.test.ts)                 | 夯爆💥了10           |
+
 ### 配置驱动工厂
 
 #### 配置驱动概念(扫盲)

@@ -28,6 +28,10 @@ ascii全景图，捕获，提取，贯通
 
 # Toc
 
+<div align="center">
+  <img src="./images/typescript-learntime.png" style="width: 60%;" alt="TypeScript Learning Times">
+</div>
+
 ## TypeScript Pro Essential
 
 <div align="center">
