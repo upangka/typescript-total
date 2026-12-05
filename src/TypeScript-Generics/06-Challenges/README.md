@@ -4,9 +4,57 @@
 
 ### 配置驱动工厂
 
+#### 配置驱动概念(扫盲)
+
 带闭包私有状态的「配置驱动工厂」
 
-- [ ]
+1. 工厂函数：吃配置，吐接口
+2. 闭包内部状态
+3. 命令/查询分离(CQS)
+4. 异步增量累积
+
+[29.1-config-driver-factory.ts](./29.1-config-driver-factory.ts)
+
+```TypeScript
+function createStatefulTable<T>(config: { fetchData: () => Promise<T[]> }) {
+  const data: T[] = []
+
+  return {
+    scrollCmd: async () => {
+      const elements = await config.fetchData()
+      data.push(...elements)
+    },
+    getElementsQuery: () => data,
+  }
+}
+```
+
+#### make infinite scroll
+
+[29-infinite-scroll.test.ts](./29-infinite-scroll.test.ts)
+
+```typescript
+interface Param<TRow> {
+  key: keyof TRow
+  initialRows?: TRow[]
+  fetchRows: () => Promise<TRow[]>
+}
+
+// 定义好结构架子，类型推导下钻到结构中
+const makeInfiniteScroll = <TRow>(params: Param<TRow>) => {
+  const data: TRow[] = params.initialRows || []
+
+  const scroll = async () => {
+    const rows = await params.fetchRows()
+    data.push(...rows)
+  }
+
+  return {
+    scroll,
+    getRows: () => data,
+  }
+}
+```
 
 ### 🔥`...args: T[]`vs `...args: [T]`
 
