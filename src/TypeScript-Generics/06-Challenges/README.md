@@ -41,7 +41,7 @@ const sendEvent = <TEvent extends keyof Events>(
 
 ## 目录
 
-- [x] Make An Infinite Scroll Function Generic with Correct Type Inference
+- [ ] Make An Infinite Scroll Function Generic with Correct Type Inference
 - [ ] Create a Function with a Dynamic Number of Arguments
 - [ ] Create a Pick Function
 - [ ] Create a Form Validation Library
