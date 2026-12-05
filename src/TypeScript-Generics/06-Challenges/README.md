@@ -113,12 +113,125 @@ const pick = <T, TKey extends keyof T>(obj: T, picked: TKey[]) => {
 }
 ```
 
+对比：给**泛型传类型参数 ≠ 把值断言成那个类型**。
+
+```TypeScript
+const pick = <T, TKey extends keyof T>(obj: T, picked: TKey[]) => {
+  // 这里是声明泛型参数
+  return picked.reduce<Pick<T, TKey>>((acc, key) => {
+    acc[key] = obj[key]
+    return acc
+  }, {})
+}
+```
+
+| **动作**                         | **编译器态度**                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| `reduce<Pick>(fn, {})`传类型参数 | 「行，`acc`按 Pick 算。那你这个`{}`得**真的能赋给** Pick 才收」→ 检查`{}`→ 不满足 → 拒 |
+| `{} as Pick<T, TKey>`断言        | 「闭嘴，我说了算，这个`{}`你就**当它是** Pick」→ 跳过赋值检查 → 放行                   |
+
+### Form validation
+
+设计思路
+
+```TypeScript
+makeFormValidatorFactory(validators)  // 第 1 层：注入「校验规则的字典」
+    → (config) =>                     // 第 2 层：给「具体某个表单」配字段→规则
+        (values) => errors            // 第 3 层：拿「用户填的值」跑一遍，吐错误
+```
+
+调用它长这样，三步走：
+
+```TypeScript
+// 第 1 步：定规则库（一次，全局一份）
+const createFormValidator = makeFormValidatorFactory({
+  required: (v) => v === "" ? "Required" : undefined,
+  minLength: (v) => v.length < 5 ? "Minimum length is 5" : undefined,
+  email: (v) => !v.includes("@") ? "Invalid email" : undefined,
+})
+
+// 第 2 步：用规则库造「某个表单」的校验器（每个表单一份）
+const validateUser = createFormValidator({
+  id: ["required"],
+  username: ["required", "minLength"],
+  email: ["required", "email"],
+})
+
+// 第 3 步：拿用户填的值跑（每次提交跑一次）
+const errors = validateUser({ id: "1", username: "john", email: "Blah" })
+```
+
+[30-form-validator.test.ts](./30-form-validator.test.ts) validators 的形状 → 钓出合法 validator 名 → 锁住 config → 钓出 config 的键 → 锁住 values 的键 + 决定 errors 的键**。** 三层泛型一层咬一层
+
+```typescript
+const makeFormValidatorFactory =
+  <TValidators extends Record<string, (value: any) => string | undefined>>(
+    validators: TValidators,
+  ) =>
+  <TConfig extends Record<string, (keyof TValidators)[]>>(config: TConfig) => {
+    // return <TKey extends keyof TConfig>(values: Record<TKey, any>) => {
+    return (values: Record<keyof TConfig, any>) => {
+      const errors = {} as Record<keyof TConfig, string | undefined>
+
+      for (const key in config) {
+        for (const validator of config[key]) {
+          const error = validators[validator](values[key])
+          if (error) {
+            errors[key] = error
+            break
+          }
+        }
+      }
+
+      return errors
+    }
+  }
+```
+
+#### 普通函数与泛型函数带约束
+
+`Record<keyof TConfig, any>` 里那个 `TConfig` 是从第二层“飘”下来的泛型参数，眼睛一扫就容易把第三层也当泛型。但边界其实只有一条铁律:
+
+> 这一层函数签名自己有没有 `<...>` 类型参数列表。
+
+```TypeScript
+<TConfig extends Record<string, (keyof TValidators)[]>>(config: TConfig) => {
+  // 注意这里是一个普通函数，只是 TConfig 是从第二层“飘”下来的泛型参数
+  return (values: Record<keyof TConfig, any>) => {
+```
+
+传值的对比效果
+
+```TypeScript
+// 普通函数（非泛型）
+// 固定住key
+function f1(values: Record<"name" | "city",string>){
+
+}
+
+f1({ name: "Pkmer", city: "深圳" })  // ✅ 必须齐
+f1({})
+f1({ name: "Pkmer" })               // ❌ 缺 city
+f1({ name: "x", city: "y", age: 1 })// ❌ 多 age（对象字面量多余属性检查）
+
+// 泛型函数 + 泛型约束
+// 这里只是指定上界
+function f2<TKey extends "name" | "city">(values: Record<TKey,string>){
+
+}
+
+f2({})  // ✅ 允许 此时类型f2<never>(values: Record<never, string>)
+f2({ name: "Pkmer", city: "深圳" })  // ✅ 齐
+f2({ name: "Pkmer" })               // ✅ 允许 city
+f2({ name: "x", city: "y", age: 1 })// ❌ 多 age（对象字面量多余属性检查）
+```
+
 ## 目录
 
 - [x] Make An Infinite Scroll Function Generic with Correct Type Inference
 - [x] Create a Function with a Dynamic Number of Arguments
 - [x] Create a Pick Function
-- [ ] Create a Form Validation Library
+- [x] Create a Form Validation Library
 - [ ] Improve a Fetch Function to Handle Missing Type Arguments
 - [ ] Typing a Function Composition with Overloads and Generics
 - [ ] Dynamically Typing Arguments
