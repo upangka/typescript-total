@@ -86,6 +86,12 @@ const makeInfiniteScroll = <TRow>(params: Param<TRow>) => {
 | `...args: []`                             | 空元组       | **恰好 0 个**                               | ✅       | ❌          | ❌        |
 | `...args: T extends undefined ? [] : [T]` | 条件元组     | **随 T 变：T 是 undefined→0 个；否则→1 个** | 看 T     | 看 T        | ❌        |
 
+[29.1-args.ts](./29.1-args.ts)
+
+![](./images/args.png)
+
+---
+
 [29-infinite-scroll.test.ts](./29-infinite-scroll.test.ts)
 
 ```TypeScript
@@ -328,6 +334,72 @@ return funcs.reduce<unknown>((acc, fn) => fn(acc), input)
 | **Compose** （数学传统`(f∘g)(x) = f(g(x))`） | **从右到左** | 最右边的函数先跑 |
 | **Pipeline / Pipe**                          | **从左到右** | 最左边的函数先跑 |
 
+### 🔥替换
+
+[34-internationalization.test.ts](./34-internationalization.test.ts)
+
+```TypeScript
+type GetParamKeys<TTranslation extends string> = TTranslation extends ""
+  ? []
+  : TTranslation extends `${string}{${infer Param}}${infer Tail}`
+    ? [Param, ...GetParamKeys<Tail>]
+    : [] // 无参数：一个都不许传
+
+const translate = <T extends Record<string, string>, K extends keyof T>(
+  translations: T,
+  key: K,
+  ...args: GetParamKeys<T[K]> extends [string, ...string[]]
+    ? [Record<GetParamKeys<T[K]>[number], any>]
+    : []
+) => {
+  const translation = translations[key]
+  const params: any = args[0] || {}
+
+  return translation.replace(/{(\w+)}/g, (_, key) => params[key])
+}
+```
+
+优化版本:
+
+1. 抽离复杂类型推断
+2. 优化条件类型，判断是否可赋值为空元组`extends []`
+
+```TypeScript
+type ArgsFor<TTranslation extends string> =
+  GetParamKeys<TTranslation> extends []
+    ? []
+    : [params: Record<GetParamKeys<TTranslation>[number], any>]
+
+const translate = <T extends Record<string, string>, K extends keyof T>(
+  translations: T,
+  key: K,
+  ...args: ArgsFor<T[K]>
+) => {
+  const translation = translations[key]
+  const params: any = args[0] || {}
+
+  return translation.replace(/{(\w+)}/g, (_, key) => params[key])
+}
+```
+
+#### `replace(match,callback)`
+
+```JavaScript
+const params = {
+  name: 'Pkmer',
+  age: 25,
+  city: 'Guilin'
+};
+
+const template = '我叫{name}，今年{age}岁，来自{city}。';
+const result = template.replace(/{(\w+)}/g, (_, key) => params[key]);
+
+// 我叫Pkmer，今年25岁，来自Guilin。
+console.log(result);
+```
+
+---
+
 ## 目录
 
 - [x] Make An Infinite Scroll Function Generic with Correct Type Inference
@@ -336,4 +408,4 @@ return funcs.reduce<unknown>((acc, fn) => fn(acc), input)
 - [x] Create a Form Validation Library
 - [x] Improve a Fetch Function to Handle Missing Type Arguments
 - [x] Typing a Function Composition with Overloads and Generics
-- [ ] Dynamically Typing Arguments
+- [x] Dynamically Typing Arguments
