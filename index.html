@@ -44,11 +44,104 @@
         font-family: var(--mono);
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        position: relative;
+        overflow-x: hidden;
       }
 
-      /* ============ 纸张卡片 ============ */
+      /* ============ 代码背景层（磨砂玻璃之下） ============ */
+      .code-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        /* 玻璃模糊：只作用在背后的代码上 */
+        -webkit-backdrop-filter: blur(7px) saturate(1.15);
+        backdrop-filter: blur(7px) saturate(1.15);
+        /* 蒙一层暗色磨砂，压低对比度 */
+        background-color: rgba(18, 14, 11, 0.42);
+      }
+
+      .code-bg::after {
+        /* 边缘渐隐，避免代码铺得太满 */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          120% 100% at 50% 45%,
+          transparent 36%,
+          rgba(13, 11, 9, 0.85) 82%
+        );
+      }
+
+      .code-bg pre {
+        position: absolute;
+        margin: 0;
+        font-family: var(--mono);
+        font-size: clamp(13px, 1.5vw, 17px);
+        line-height: 1.9;
+        letter-spacing: 0.02em;
+        white-space: pre;
+        color: #d4c4a6;
+        opacity: 0.55;
+        transform: rotate(-0.35deg);
+      }
+
+      .code-bg pre.code-col-1 {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-0.35deg);
+      }
+      .code-bg pre.code-col-2 {
+        top: 16%;
+        left: -7%;
+        opacity: 0.38;
+      }
+      .code-bg pre.code-col-3 {
+        top: 64%;
+        left: 4%;
+        opacity: 0.3;
+      }
+      .code-bg pre.code-col-4 {
+        top: 12%;
+        right: -6%;
+        opacity: 0.4;
+      }
+      .code-bg pre.code-col-5 {
+        top: 58%;
+        right: -3%;
+        opacity: 0.32;
+      }
+      .code-bg pre.code-col-6 {
+        top: 84%;
+        right: 8%;
+        opacity: 0.24;
+      }
+
+      /* ---- TS 语法高亮（VS Code 暗色主题配色） ---- */
+      .tok-kw {
+        color: #c586c0;
+      } /* 关键字 type/extends/const/keyof/any/return */
+      .tok-type {
+        color: #4ec9b0;
+      } /* 类型名 */
+      .tok-str {
+        color: #ce9178;
+      } /* 字符串 */
+      .tok-fn {
+        color: #dcdcaa;
+      } /* 函数名 */
+      .tok-num {
+        color: #b5cea8;
+      } /* 数字 */
+      .tok-punc {
+        color: #9a8f7a;
+      } /* 标点 */
+
+      /* ============ 纸张卡片（保持原效果） ============ */
       .card {
         position: relative;
+        z-index: 1;
         width: min(740px, 100%);
         padding: 48px 52px 40px;
         color: var(--ink);
@@ -80,13 +173,29 @@
       }
 
       /* ============ 头部 ============ */
-      .log-label {
+      .log-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
         margin: 0 0 18px;
+      }
+
+      .log-label {
+        margin: 0;
         font-size: 11px;
         letter-spacing: 0.26em;
         text-transform: uppercase;
         color: var(--ink-faint);
         min-height: 1.4em;
+      }
+
+      .sign {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--rust);
+        white-space: nowrap;
       }
 
       h1 {
@@ -224,6 +333,9 @@
         .log-label {
           letter-spacing: 0.18em;
         }
+        .code-bg pre {
+          opacity: 0.32;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -235,8 +347,89 @@
     </style>
   </head>
   <body>
+    <!-- 玻璃磨砂之下的高亮代码背景层 -->
+    <div class="code-bg" aria-hidden="true">
+      <pre
+        class="code-col-1"
+      ><span class="tok-kw">type</span> <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">TTranslation</span> <span class="tok-kw">extends</span> <span class="tok-type">string</span>&gt; =
+  <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">TTranslation</span>&gt; <span class="tok-kw">extends</span> []
+    ? []
+    : [params: <span class="tok-type">Record</span>&lt;<span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">TTranslation</span>&gt;[<span class="tok-kw">number</span>], <span class="tok-kw">any</span>&gt;]
+
+<span class="tok-kw">const</span> <span class="tok-fn">translate</span> = &lt;<span class="tok-type">T</span> <span class="tok-kw">extends</span> <span class="tok-type">Record</span>&lt;<span class="tok-type">string</span>, <span class="tok-type">string</span>&gt;, <span class="tok-type">K</span> <span class="tok-kw">extends</span> <span class="tok-type">keyof</span> <span class="tok-type">T</span>&gt;(
+  translations: <span class="tok-type">T</span>,
+  key: <span class="tok-type">K</span>,
+  ...args: <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">T</span>[<span class="tok-type">K</span>]&gt;
+) =&gt; {
+  <span class="tok-kw">const</span> translation = translations[key]
+  <span class="tok-kw">const</span> params: <span class="tok-kw">any</span> = args[<span class="tok-num">0</span>] || {}
+
+  <span class="tok-kw">return</span> translation.<span class="tok-fn">replace</span>(<span class="tok-str">/{(\\w+)}/g</span>, (_, key) =&gt; params[key])
+}</pre>
+      <pre
+        class="code-col-2"
+        aria-hidden="true"
+      ><span class="tok-kw">type</span> <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">TTranslation</span> <span class="tok-kw">extends</span> <span class="tok-type">string</span>&gt; =
+  <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">TTranslation</span>&gt; <span class="tok-kw">extends</span> []
+    ? []
+    : [params: <span class="tok-type">Record</span>&lt;<span class="tok-type">string</span>, <span class="tok-kw">any</span>&gt;]
+
+<span class="tok-kw">const</span> <span class="tok-fn">translate</span> = &lt;<span class="tok-type">T</span>, <span class="tok-type">K</span>&gt;(...) =&gt; {
+  <span class="tok-kw">return</span> translation.<span class="tok-fn">replace</span>(<span class="tok-str">/{(\\w+)}/g</span>, ...)
+}</pre>
+      <pre
+        class="code-col-3"
+        aria-hidden="true"
+      ><span class="tok-kw">type</span> <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">T</span>&gt; =
+  <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">T</span>&gt; <span class="tok-kw">extends</span> [] ? [] : [params: <span class="tok-kw">any</span>]
+
+<span class="tok-kw">const</span> <span class="tok-fn">translate</span> = (translations, key, ...args) =&gt; {
+  <span class="tok-kw">const</span> params = args[<span class="tok-num">0</span>] || {}
+  <span class="tok-kw">return</span> translation.<span class="tok-str">replace</span>(<span class="tok-str">/{(\\w+)}/g</span>, ...)
+}</pre>
+      <pre
+        class="code-col-4"
+        aria-hidden="true"
+      ><span class="tok-kw">type</span> <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">TTranslation</span> <span class="tok-kw">extends</span> <span class="tok-type">string</span>&gt; =
+  <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">TTranslation</span>&gt; <span class="tok-kw">extends</span> []
+    ? []
+    : [params: <span class="tok-type">Record</span>&lt;<span class="tok-type">string</span>, <span class="tok-kw">any</span>&gt;]
+
+<span class="tok-kw">const</span> <span class="tok-fn">translate</span> = &lt;<span class="tok-type">T</span>, <span class="tok-type">K</span>&gt;(...) =&gt; {
+  <span class="tok-kw">const</span> translation = translations[key]
+  <span class="tok-kw">return</span> translation.<span class="tok-fn">replace</span>(<span class="tok-str">/{(\\w+)}/g</span>, ...)
+}</pre>
+      <pre
+        class="code-col-5"
+        aria-hidden="true"
+      ><span class="tok-kw">type</span> <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">T</span>&gt; =
+  <span class="tok-type">T</span> <span class="tok-kw">extends</span> `${<span class="tok-kw">string</span>}{<span class="tok-type">infer</span> <span class="tok-type">K</span>}${<span class="tok-type">infer</span> <span class="tok-type">R</span>}`
+    ? <span class="tok-type">K</span> | <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">R</span>&gt; : []
+
+<span class="tok-kw">const</span> <span class="tok-fn">translate</span> = (t, key, ...args) =&gt; {
+  <span class="tok-kw">const</span> params: <span class="tok-kw">any</span> = args[<span class="tok-num">0</span>] || {}
+  <span class="tok-kw">return</span> t[key].<span class="tok-fn">replace</span>(<span class="tok-str">/\\w+/g</span>, ...)
+}</pre>
+      <pre
+        class="code-col-6"
+        aria-hidden="true"
+      ><span class="tok-kw">type</span> <span class="tok-type">ArgsFor</span>&lt;<span class="tok-type">T</span>&gt; =
+  <span class="tok-type">GetParamKeys</span>&lt;<span class="tok-type">T</span>&gt; <span class="tok-kw">extends</span> [] ? [] : [<span class="tok-kw">any</span>]
+
+<span class="tok-kw">const</span> <span class="tok-fn">fn</span> = (translations, key) =&gt; {
+  <span class="tok-kw">return</span> translations[key]
+}</pre>
+    </div>
+
     <article class="card" id="card">
-      <p class="log-label type" data-text="学习记录 · 2026" data-speed="44"></p>
+      <div class="log-head">
+        <p
+          class="log-label type"
+          data-text="学习记录 · 2026"
+          data-speed="44"
+        ></p>
+        <span class="sign type" data-text="22°のBlue" data-speed="30"></span>
+      </div>
 
       <h1 class="type" data-text="TypeScript 学习历程" data-speed="62"></h1>
 
