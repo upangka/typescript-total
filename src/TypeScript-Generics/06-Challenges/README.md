@@ -1,6 +1,8 @@
 # Challenges
 
-捕获值的类型，当个T一次捕获全部
+捕获值的类型，当个T一次捕获全部,
+
+钓整个对象类型，钓键的联合
 
 ## 核心
 
@@ -254,12 +256,84 @@ f2({ name: "Pkmer" })               // ✅ 允许 city
 f2({ name: "x", city: "y", age: 1 })// ❌ 多 age（对象字面量多余属性检查）
 ```
 
+### 默认类型当warning
+
+小而美的贴心设计, 只是DX体验优化 [32-data-fetcher-with-warning.test.ts](./32-data-fetcher-with-warning.test.ts)
+
+```TypeScript
+const fetchData = async <
+  TResult = "Tip: You must pass a type argument to fetchData",
+>(
+  url: string,
+): Promise<TResult> => {
+  const data = (await fetch(url).then((response) => response.json())) as TResult
+  return data
+}
+```
+
+### 🔥Pipeline
+
+参数类型直接有输入输出之间的关系 [33-compose.test.ts](./33-compose.test.ts)
+
+```TypeScript
+// 不同的输入和输出很适合使用Function overloads
+type Func<P, R> = (input: P) => R
+
+function compose<T1, T2>(f1: Func<T1, T2>): Func<T1, T2>
+function compose<T1, T2, T3>(f1: Func<T1, T2>, f2: Func<T2, T3>): Func<T1, T3>
+function compose<T1, T2, T3, T4>(
+  f1: Func<T1, T2>,
+  f2: Func<T2, T3>,
+  f3: Func<T3, T4>,
+): Func<T1, T4>
+function compose<T1, T2, T3, T4, T5>(
+  f1: Func<T1, T2>,
+  f2: Func<T2, T3>,
+  f3: Func<T3, T4>,
+  f4: Func<T4, T5>,
+): Func<T1, T5>
+function compose(...funcs: Array<(input: any) => any>) {
+  return (input: any) => {
+    return funcs.reduce<unknown>((acc, fn) => fn(acc), input)
+  }
+}
+```
+
+```TypeScript
+/**  hover on compose
+function compose<string, number, number, number, string>
+      (f1: Func<string, number>,
+       f2: Func<number, number>,
+       f3: Func<number, number>,
+       f4: Func<number, string>): Func<string, string>
+*/
+const f = compose(parseInt, addOne, addOne, String)
+```
+
+> 补充补充
+
+**Pipeline（管道）** 的定义就一句话：**一串函数从左到右串起来，前一个的输出喂给后一个的输入，数据像水流过管道一样一级级过去。**
+
+```TypeScript
+// 不用像f(g(x))嵌套调用，直接使用数组的reduce合并归一的形式
+return funcs.reduce<unknown>((acc, fn) => fn(acc), input)
+```
+
+调 `compose(addOne, addOne, String)`，数据走的是 `4 → 5 → 6 → "6"`， **书写顺序 = 执行顺序 = 阅读顺序** ，全是左到右。这是 pipeline 的标志性长相
+
+函数式那边，`compose` 和 `pipe`/`pipeline` 是一对孪生兄弟， **区别就在一个方向** ：
+
+|                                              | **执行方向** | **书写顺序**     |
+| -------------------------------------------- | ------------ | ---------------- |
+| **Compose** （数学传统`(f∘g)(x) = f(g(x))`） | **从右到左** | 最右边的函数先跑 |
+| **Pipeline / Pipe**                          | **从左到右** | 最左边的函数先跑 |
+
 ## 目录
 
 - [x] Make An Infinite Scroll Function Generic with Correct Type Inference
 - [x] Create a Function with a Dynamic Number of Arguments
 - [x] Create a Pick Function
 - [x] Create a Form Validation Library
-- [ ] Improve a Fetch Function to Handle Missing Type Arguments
-- [ ] Typing a Function Composition with Overloads and Generics
+- [x] Improve a Fetch Function to Handle Missing Type Arguments
+- [x] Typing a Function Composition with Overloads and Generics
 - [ ] Dynamically Typing Arguments
