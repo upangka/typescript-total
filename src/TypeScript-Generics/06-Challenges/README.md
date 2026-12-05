@@ -2,6 +2,12 @@
 
 ## 核心
 
+### 配置驱动工厂
+
+带闭包私有状态的「配置驱动工厂」
+
+- [ ]
+
 ### 🔥`...args: T[]`vs `...args: [T]`
 
 **值层（运行时）的 `...args`** ：把传进来的实参 **收集成一个真数组**
@@ -41,8 +47,8 @@ const sendEvent = <TEvent extends keyof Events>(
 
 ## 目录
 
-- [ ] Make An Infinite Scroll Function Generic with Correct Type Inference
-- [ ] Create a Function with a Dynamic Number of Arguments
+- [x] Make An Infinite Scroll Function Generic with Correct Type Inference
+- [x] Create a Function with a Dynamic Number of Arguments
 - [ ] Create a Pick Function
 - [ ] Create a Form Validation Library
 - [ ] Improve a Fetch Function to Handle Missing Type Arguments
