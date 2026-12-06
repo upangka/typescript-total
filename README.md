@@ -201,7 +201,7 @@ pnpm test:run 13
 
 # 公开API
 
-[SWAPI——Star Wars API，星球大战的公开 API](https://swapi.dev/)
-[JSONPlaceholder 假数据 REST API](https://jsonplaceholder.typicode.com/)
+1. [SWAPI——Star Wars API，星球大战的公开 API](https://swapi.dev/)
+2. [JSONPlaceholder 假数据 REST API](https://jsonplaceholder.typicode.com/)
 
 # End
