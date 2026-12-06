@@ -115,6 +115,7 @@ ascii全景图，捕获，提取，贯通
 - [totaltypescript/workshop](https://www.totaltypescript.com/workshops)
 - [The Modern JavaScript](https://javascript.info/)
 - [My Gitee Repo](https://gitee.com/pkmer/typescript-total)
+- [My Github Repo](https://github.com/upangka/typescript-total)
 
 # vscode常用command
 
@@ -203,5 +204,24 @@ pnpm test:run 13
 
 1. [SWAPI——Star Wars API，星球大战的公开 API](https://swapi.dev/)
 2. [JSONPlaceholder 假数据 REST API](https://jsonplaceholder.typicode.com/)
+
+## 备注
+
+```Shell
+> git remote -v
+github  https://github.com/upangka/typescript-total.git (fetch)
+github  https://github.com/upangka/typescript-total.git (push)
+origin  https://gitee.com/pkmer/typescript-total.git (fetch)
+origin  https://gitee.com/pkmer/typescript-total.git (push)
+
+origin  → gitee  （主仓库，默认 push/pull）
+github  → github （备份仓库，手动推送）
+```
+
+| 目的             | 命令                   |
+| ---------------- | ---------------------- |
+| 推到 gitee（主） | `git push`             |
+| 从 gitee 拉取    | `git pull`             |
+| 备份到 github    | `git push github main` |
 
 # End
