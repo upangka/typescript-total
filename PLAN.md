@@ -1,15 +1,6 @@
-# TypeScript Pro Essentials
-
-2026-11-21开始到2026-11-26结束： 30小时27分
-
-# Advanced TypeScript Pattern
-
-2026-11-27开始到2026-12-01结束: 20小时30分
-
-# Type Transformations
-
-2026-12-01开始到2026-12-02结束: 7小时
-
-# Advance Generics
-
-2026-12-03开始到2026-12-05结束：12小时35分
+| 课程名称                    | 开始日期   | 结束日期   | 时长       |
+| --------------------------- | ---------- | ---------- | ---------- |
+| TypeScript Pro Essentials   | 2026-11-21 | 2026-11-26 | 30小时27分 |
+| Advanced TypeScript Pattern | 2026-11-27 | 2026-12-01 | 20小时30分 |
+| Type Transformations        | 2026-12-01 | 2026-12-02 | 7小时      |
+| Advance Generics            | 2026-12-03 | 2026-12-05 | 12小时35分 |
